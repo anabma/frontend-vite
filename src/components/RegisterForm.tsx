@@ -2,6 +2,7 @@ import { Input, Form, Button } from "@heroui/react";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useLocation } from "react-router-dom";
 
 type Inputs = z.infer<typeof formSchema>;
 
@@ -12,6 +13,9 @@ const formSchema = z.object({
 });
 
 export default function Login() {
+  const location = useLocation();
+  const email = location.state?.email;
+
   const {
     register,
     handleSubmit,
@@ -39,7 +43,7 @@ export default function Login() {
         <Input
           isRequired
           className="w-72"
-          defaultValue=""
+          defaultValue={email ? email : ""}
           label="Email"
           type="email"
           {...register("email")}

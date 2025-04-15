@@ -12,6 +12,7 @@ import { link as linkStyles } from "@heroui/theme";
 import clsx from "clsx";
 
 import { siteConfig } from "@/config/site";
+import { Button } from "@heroui/react";
 
 export default function Component() {
   return (
@@ -38,6 +39,7 @@ export default function Component() {
             </NavbarItem>
           ))}
         </ul>
+        <Button className="ml-auto">Login</Button>
       </NavbarContent>
 
       {/* <NavbarContent
