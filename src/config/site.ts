@@ -2,7 +2,7 @@ export type SiteConfig = typeof siteConfig;
 
 export const siteConfig = {
   name: "The Players Academy",
-  description: "Make beautiful websites regardless of your design experience.",
+  description: "Varför Players Academy?",
   navItems: [
     {
       label: "Contact",
