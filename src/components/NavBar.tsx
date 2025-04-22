@@ -13,9 +13,9 @@ import clsx from "clsx";
 import LoginButton from "./LoginButton";
 
 import { siteConfig } from "@/config/site";
-import { Button } from "@heroui/react";
 
 export default function Component() {
+
   return (
     <HeroUINavbar maxWidth="xl" position="sticky">
       <NavbarContent className="basis-1/5 sm:basis-full" justify="start">

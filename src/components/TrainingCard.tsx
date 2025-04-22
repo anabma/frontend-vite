@@ -9,21 +9,13 @@ import {
   Button,
 } from "@heroui/react";
 
-type TrainingCardProps = {
-  title: string;
-  description: string;
-  tags: string[];
-  link: string;
-  progress: number;
-};
-
 export default function TrainingCard({
   title,
   description,
   tags,
   link,
   progress,
-}: TrainingCardProps) {
+}: ITrainingCard) {
   return (
     <Card className="w-full max-w-[400px]">
       <CardHeader className="flex flex-col items-start">

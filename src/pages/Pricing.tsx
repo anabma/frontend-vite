@@ -1,13 +1,10 @@
 import { useState } from "react";
-
-import DefaultLayout from "@/layouts/DefaultLayout";
 import { ModuleCard } from "@/components/ModuleCard";
 
 export default function Page() {
   const [selectedModule, setSelectedModule] = useState<string | null>(null);
 
   return (
-    <DefaultLayout>
       <div className="flex flex-col items-center justify-center min-h-screen py-2">
         <h1 className="text-4xl font-bold mb-8">Modules</h1>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -37,6 +34,5 @@ export default function Page() {
           />
         </div>
       </div>
-    </DefaultLayout>
   );
 }

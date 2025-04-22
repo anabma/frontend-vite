@@ -1,23 +1,13 @@
 import TrainingCard from "@/components/TrainingCard";
 import { useState, useEffect } from "react";
 import WelcomeUser from "@/components/WelcomeUser";
-import { OrgProfileProps } from "@/components/WelcomeUser";
-import AdminDashboard from "@/components/AdminInterface/AdminDashboard";
-
-type userType = {
-  email: string;
-  firstName: string;
-  lastName: string;
-  password: string;
-  organizationId: string;
-  role: string;
-};
 
 export default function Page() {
-  const [user, setUser] = useState<userType | null>(null);
-  const userId = "04895bef-f142-4d4f-abd4-eb179e3345a4";
-  const orgId = "2863138a-20bf-4853-8bfc-2c42109c9fbb";
-  const [orgProfile, setOrgProfile] = useState<OrgProfileProps | null>(null);
+
+  const [user, setUser] = useState<IUser | null>(null)
+  const userId = "00f57706-d7c1-4ad4-aa42-0741b452a905"
+  const orgId = "22bb5ea5-1b87-4b19-aeb3-56d77c12fdd6"
+  const [orgProfile, setOrgProfile] = useState<IOrgProfile | null>(null);
 
   useEffect(() => {
     fetchUser();

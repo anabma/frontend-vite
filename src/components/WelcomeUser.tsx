@@ -1,13 +1,6 @@
 import { Button } from "@heroui/react"
 
-export interface OrgProfileProps {
-
-    introText: string,
-    colors?: string,
-    logo: string
-}
-
-export default function WelcomeUser ({logo, introText}: OrgProfileProps) {
+export default function WelcomeUser ({logo, introText}: IOrgProfile) {
 
     return (
         <div>
