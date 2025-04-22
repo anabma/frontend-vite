@@ -2,25 +2,16 @@ import { useForm, SubmitHandler } from "react-hook-form";
 import { Form, Input, Button, Textarea } from "@heroui/react";
 
 import { title } from "@/components/primitives";
-import DefaultLayout from "@/layouts/DefaultLayout";
 
-interface FormInputTypes {
-  name: string;
-  email: string;
-  förening: string;
-  phone: number;
-  message: string;
-}
 
 export default function Page() {
-  const { register, handleSubmit } = useForm<FormInputTypes>();
+  const { register, handleSubmit } = useForm<IFormInput>();
 
-  const onSubmit: SubmitHandler<FormInputTypes> = (data) => {
+  const onSubmit: SubmitHandler<IFormInput> = (data) => {
     console.log(data);
   };
 
   return (
-    <DefaultLayout>
       <div className="flex flex-col gap-4">
         <h1 className={title()}>Intresseanmälan</h1>
         <div className="w-full max-w-2xl p-6 rounded-lg border border-white/40">
@@ -98,6 +89,5 @@ export default function Page() {
           </Form>
         </div>
       </div>
-    </DefaultLayout>
   );
 }

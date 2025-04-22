@@ -23,7 +23,6 @@ export default function OnboardingForm() {
     handleSubmit,
     formState: { errors },
     setValue,
-    watch,
   } = useForm<Inputs>({
     resolver: zodResolver(formSchema),
     defaultValues: {

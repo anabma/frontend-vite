@@ -1,11 +1,5 @@
 
-
-interface BoxProps {
-    title: string;
-    description?: string;
-}
-
-export default function ContainerBox({title, description}: BoxProps) {
+export default function ContainerBox({title, description}: IBox) {
 
     return (
         <div className=" bg-slate-400 border-2 border-solid border-gray-800 w-32 h-32 flex flex-col justify-center">
