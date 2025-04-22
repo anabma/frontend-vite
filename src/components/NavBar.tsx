@@ -10,6 +10,7 @@ import {
 } from "@heroui/react";
 import { link as linkStyles } from "@heroui/theme";
 import clsx from "clsx";
+import LoginButton from "./LoginButton";
 
 import { siteConfig } from "@/config/site";
 import { Button } from "@heroui/react";
@@ -39,7 +40,7 @@ export default function Component() {
             </NavbarItem>
           ))}
         </ul>
-        <Button className="ml-auto">Login</Button>
+        <LoginButton /> 
       </NavbarContent>
 
       {/* <NavbarContent
