@@ -1,6 +1,7 @@
 import TrainingCard from "@/components/TrainingCard";
 import { useState, useEffect } from "react";
 import WelcomeUser from "@/components/WelcomeUser";
+import testHelper from "@/hooks/testHelper"
 
 export default function Page() {
 
@@ -10,47 +11,11 @@ export default function Page() {
   const [orgProfile, setOrgProfile] = useState<IOrgProfile | null>(null);
 
   useEffect(() => {
-    fetchUser();
-    fetchOrgProfile();
+    testHelper(userId, "GET", "users", setUser)
+    testHelper(orgId, "GET", "orgprofiles", setOrgProfile)
   }, []);
 
-  const fetchUser = async () => {
-    try {
-      const response = await fetch(`http://localhost:3000/users/${userId}`, {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-        },
-      });
-      if (response.ok) {
-        const { data } = await response.json();
-        console.log("Data: ", data);
-        setUser(data);
-      }
-    } catch (error) {
-      console.error("Error: ", error);
-    }
-  };
-  const fetchOrgProfile = async () => {
-    try {
-      const response = await fetch(
-        `http://localhost:3000/orgprofiles/${orgId}`,
-        {
-          method: "GET",
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
-      if (response.ok) {
-        const { data } = await response.json();
-        console.log("orgProfile", data);
-        setOrgProfile(data);
-      }
-    } catch (error) {
-      console.error("Error: ", error);
-    }
-  };
+
   return (
     <div className="flex flex-col gap-4">
       <h1>Ditt konto</h1>
