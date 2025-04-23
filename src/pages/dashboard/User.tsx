@@ -1,13 +1,15 @@
-import TrainingCard from "@/components/TrainingCard";
 import { useState, useEffect } from "react";
+
+import TrainingCard from "@/components/TrainingCard";
 import WelcomeUser from "@/components/WelcomeUser";
+import useUserStore from "@/store/useUserStore";
+import { IOrgProfile } from "@/types";
 
 export default function Page() {
-
-  const [user, setUser] = useState<IUser | null>(null)
-  const userId = "00f57706-d7c1-4ad4-aa42-0741b452a905"
-  const orgId = "22bb5ea5-1b87-4b19-aeb3-56d77c12fdd6"
+  const userId = "00f57706-d7c1-4ad4-aa42-0741b452a905";
+  const orgId = "22bb5ea5-1b87-4b19-aeb3-56d77c12fdd6";
   const [orgProfile, setOrgProfile] = useState<IOrgProfile | null>(null);
+  const { setUser, user } = useUserStore();
 
   useEffect(() => {
     fetchUser();
@@ -22,9 +24,10 @@ export default function Page() {
           "Content-Type": "application/json",
         },
       });
+
       if (response.ok) {
         const { data } = await response.json();
-        console.log("Data: ", data);
+
         setUser(data);
       }
     } catch (error) {
@@ -40,17 +43,19 @@ export default function Page() {
           headers: {
             "Content-Type": "application/json",
           },
-        }
+        },
       );
+
       if (response.ok) {
         const { data } = await response.json();
-        console.log("orgProfile", data);
+
         setOrgProfile(data);
       }
     } catch (error) {
       console.error("Error: ", error);
     }
   };
+
   return (
     <div className="flex flex-col gap-4">
       <h1>Ditt konto</h1>

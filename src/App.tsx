@@ -1,5 +1,7 @@
 import { Route, Routes } from "react-router-dom";
 
+import DefaultLayout from "@/layouts/DefaultLayout";
+import DashboardLayout from "@/layouts/DashboardLayout";
 import Index from "@/pages/Index";
 import Contact from "@/pages/Contact";
 import Dashboard from "@/pages/dashboard/Index";
@@ -12,15 +14,21 @@ import PaymentSuccess from "@/pages/PaymentSuccess";
 function App() {
   return (
     <Routes>
-      <Route element={<Index />} path="/" />
-      <Route element={<Contact />} path="/contact" />
-      <Route element={<Dashboard />} path="/dashboard">
+      {/* DefaultLayout */}
+      <Route element={<DefaultLayout />} path="/">
+        <Route index element={<Index />} />
+        <Route element={<Contact />} path="contact" />
+        <Route element={<Pricing />} path="pricing" />
+        <Route element={<Register />} path="register" />
+        <Route element={<PaymentPage />} path="payment-page" />
+        <Route element={<PaymentSuccess />} path="payment-success" />
+      </Route>
+
+      {/* DashboardLayout */}
+      <Route element={<DashboardLayout />} path="/dashboard">
+        <Route index element={<Dashboard />} />
         <Route element={<UserDashboard />} path="user" />
       </Route>
-      <Route element={<Pricing />} path="/pricing" />
-      <Route element={<Register />} path="/register" />
-      <Route element={<PaymentPage />} path="/payment-page" />
-      <Route element={<PaymentSuccess />} path="/payment-success" />
     </Routes>
   );
 }
