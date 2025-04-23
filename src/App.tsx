@@ -10,6 +10,8 @@ import Pricing from "@/pages/Pricing";
 import Register from "@/pages/Register";
 import PaymentPage from "@/pages/PaymentPage";
 import PaymentSuccess from "@/pages/PaymentSuccess";
+import AdminDashboard from "@/pages/dashboard/AdminTemporary"
+import Login from "@/pages/Login"
 
 function App() {
   return (
@@ -28,7 +30,13 @@ function App() {
       <Route element={<DashboardLayout />} path="/dashboard">
         <Route index element={<Dashboard />} />
         <Route element={<UserDashboard />} path="user" />
+        <Route element={<AdminDashboard />} path="admin" />
       </Route>
+      <Route element={<Pricing />} path="/pricing" />
+      <Route element={<Register />} path="/register" />
+      <Route element={<PaymentPage />} path="/payment-page" />
+      <Route element={<PaymentSuccess />} path="/payment-success" />
+      <Route element={<Login />} path="/login" />
     </Routes>
   );
 }
