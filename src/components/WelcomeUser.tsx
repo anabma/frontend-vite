@@ -1,19 +1,20 @@
-import { Button } from "@heroui/react"
+import { Button } from "@heroui/react";
 
-export default function WelcomeUser ({logo, introText}: IOrgProfile) {
+import { IOrgProfile } from "@/types";
 
-    return (
-        <div>
-            <h2>föreningsnamn</h2>
-            <div>
-                <img src={logo} alt="deras logga" />
-                <h3>välkomna !</h3>
-                <p>{introText}</p>
-            </div>
-            <div>
-                <Button>Våra lag</Button>
-                <Button>Våra tränare</Button>
-            </div>
-        </div>
-    )
+export default function WelcomeUser({ logo, introText }: IOrgProfile) {
+  return (
+    <div>
+      <h2>föreningsnamn</h2>
+      <div>
+        <img src={logo} alt="deras logga" />
+        <h3>välkomna !</h3>
+        <p>{introText}</p>
+      </div>
+      <div>
+        <Button>Våra lag</Button>
+        <Button>Våra tränare</Button>
+      </div>
+    </div>
+  );
 }

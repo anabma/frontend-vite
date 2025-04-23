@@ -1,55 +1,85 @@
 export type SiteConfig = typeof siteConfig;
+import { SiteSection } from "@/types";
 
 export const siteConfig = {
   name: "The Players Academy",
   description: "Varför Players Academy?",
-  navItems: [
-    {
-      label: "Contact",
-      href: "/contact",
-    },
-    {
-      label: "Pricing",
-      href: "/pricing",
-    },
-    {
-      label: "Register",
-      href: "/register",
-    },
-  ],
-  navMenuItems: [
-    {
-      label: "Profile",
-      href: "/profile",
-    },
-    {
-      label: "Dashboard",
-      href: "/dashboard",
-    },
-    {
-      label: "Projects",
-      href: "/projects",
-    },
-    {
-      label: "Team",
-      href: "/team",
-    },
-    {
-      label: "Calendar",
-      href: "/calendar",
-    },
-    {
-      label: "Settings",
-      href: "/settings",
-    },
-    {
-      label: "Help & Feedback",
-      href: "/help-feedback",
-    },
-    {
-      label: "Logout",
-      href: "/logout",
-    },
-  ],
-
+  frontPage: {
+    navItems: [
+      { label: "Varför?", href: "/why" },
+      { label: "Priser", href: "/pricing" },
+      { label: "Kontakta oss", href: "/contact" },
+      { label: "Skapa konto", href: "/register", alignment: "right" },
+      {
+        label: "Logga in",
+        href: "/login",
+        variant: "button",
+        alignment: "right",
+      },
+    ],
+    mobileNavItems: [
+      { label: "Priser", href: "/pricing" },
+      { label: "Kontakta oss", href: "/contact" },
+      { label: "Skapa konto", href: "/register" },
+      { label: "Logga in", href: "/login" },
+    ],
+  } as SiteSection,
+  userDashboard: {
+    navItems: [
+      { label: "Dashboard", href: "/dashboard" },
+      { label: "Våra tränare", href: "/organization/coaches" },
+      { label: "Våra lag", href: "/organization/teams" },
+      { label: "Namn", variant: "welcome-user", alignment: "right" },
+      {
+        label: "Mitt konto",
+        href: "#",
+        variant: "dropdown",
+        alignment: "right",
+        children: [
+          { label: "Min profil", href: "/my-account/profile" },
+          { label: "Inställningar", href: "/my-account/settings" },
+          { label: "Logga ut", href: "/logout", variant: "danger" },
+        ],
+      },
+    ],
+  } as SiteSection,
+  adminDashboard: {
+    navItems: [
+      { label: "Dashboard", href: "/dashboard" },
+      { label: "Våra tränare", href: "/organization/coaches" },
+      { label: "Våra lag", href: "/organization/teams" },
+      { label: "Namn", variant: "welcome-user", alignment: "right" },
+      {
+        label: "Mitt konto",
+        href: "#",
+        variant: "dropdown",
+        alignment: "right",
+        children: [
+          { label: "Min profil", href: "/my-account/profile" },
+          { label: "Inställningar", href: "/my-account/settings" },
+          { label: "Logga ut", href: "/logout", variant: "danger" },
+        ],
+      },
+    ],
+  } as SiteSection,
+  superAdminDashboard: {
+    navItems: [
+      { label: "Dashboard", href: "/dashboard" },
+      { label: "Föreningar", href: "/admin/organizations" },
+      { label: "Ändra sidor", href: "/admin/edit-pages" },
+      { label: "Ändra kurser", href: "/admin/edit-courses" },
+      { label: "Namn", variant: "welcome-user", alignment: "right" },
+      {
+        label: "Mitt konto",
+        href: "#",
+        variant: "dropdown",
+        alignment: "right",
+        children: [
+          { label: "Min profil", href: "/my-account/profile" },
+          { label: "Inställningar", href: "/my-account/settings" },
+          { label: "Logga ut", href: "/logout", variant: "danger" },
+        ],
+      },
+    ],
+  } as SiteSection,
 };

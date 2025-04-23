@@ -1,0 +1,68 @@
+import { Link, Button } from "@heroui/react";
+import { link as linkStyles } from "@heroui/theme";
+import clsx from "clsx";
+
+import DropdownNavItem from "./DropdownNavItem";
+
+import { SiteHeaderNavItem } from "@/types";
+import useUserStore from "@/store/useUserStore";
+
+interface NavItemProps {
+  item: SiteHeaderNavItem;
+}
+
+export default function NavItem({ item }: NavItemProps) {
+  const { user } = useUserStore();
+
+  // Handle dropdown variant
+  if (item.variant === "dropdown" && item.children?.length) {
+    return <DropdownNavItem item={item} />;
+  }
+
+  // Handle other variants
+  switch (item.variant) {
+    case "button":
+      return (
+        <Button as={Link} color="primary" href={item.href} variant="bordered">
+          {item.label}
+        </Button>
+      );
+    case "highlight":
+      return (
+        <Link
+          className={clsx(linkStyles({ color: "primary" }), "font-medium")}
+          href={item.href}
+        >
+          {item.label}
+        </Link>
+      );
+    case "danger":
+      return (
+        <Link
+          className={clsx(linkStyles({ color: "danger" }), "font-medium")}
+          href={item.href}
+        >
+          {item.label}
+        </Link>
+      );
+    case "welcome-user":
+      return (
+        <div>
+          Hej <b>{user?.firstName}</b>!
+        </div>
+      );
+    default:
+      return (
+        <Link
+          className={clsx(
+            linkStyles({ color: "foreground" }),
+            "data-[active=true]:text-primary data-[active=true]:font-medium"
+          )}
+          color="foreground"
+          href={item.href}
+        >
+          {item.label}
+        </Link>
+      );
+  }
+}

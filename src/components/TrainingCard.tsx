@@ -9,6 +9,8 @@ import {
   Button,
 } from "@heroui/react";
 
+import { ITrainingCard } from "@/types";
+
 export default function TrainingCard({
   title,
   description,

@@ -1,16 +1,18 @@
-import Navbar from "@/components/NavBar";
-import Footer from "@/components/Footer";
+import { Outlet } from "react-router-dom";
 
-export default function Layout({ children }: { children: React.ReactNode }) {
+import Header from "@/components/site/SiteHeader/index";
+import Footer from "@/components/site/SiteFooter";
+
+export default function Layout() {
   return (
     <div className="relative flex flex-col h-screen">
-      <Navbar />
+      <Header />
       <main className="container mx-auto max-w-7xl pt-16 px-6 flex-grow">
-        <section className="flex flex-col items-center justify-center gap-4 py-8 md:py-10">
+        <div className="flex flex-col items-center justify-center gap-4 py-8 md:py-10">
           <div className="inline-block text-center justify-center">
-            {children}
+            <Outlet />
           </div>
-        </section>
+        </div>
       </main>
       <Footer />
     </div>
