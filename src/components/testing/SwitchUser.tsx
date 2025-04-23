@@ -2,20 +2,25 @@ import { Button } from "@heroui/react";
 
 import useUserStore from "@/store/useUserStore";
 import { user, admin, superadmin } from "@/utils/dummyUsers.ts";
+import { useNavigate } from "react-router-dom";
 
 export default function SwitchUser() {
   const { setUser, clearUser } = useUserStore();
+  const navigate = useNavigate();
 
   const handleSetUser = (userType: string) => {
     switch (userType) {
       case "user":
         setUser({ ...user, role: "user" });
+        navigate("/dashboard/user")
         break;
       case "admin":
         setUser({ ...admin, role: "admin" });
+        navigate("/dashboard/admin")
         break;
       case "superadmin":
         setUser({ ...superadmin, role: "superadmin" });
+        navigate("/dashboard/superadmin")
         break;
       case "guest":
       default:
