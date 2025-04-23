@@ -29,6 +29,7 @@ export const siteConfig = {
       { label: "Dashboard", href: "/dashboard/user" },
       { label: "Våra tränare", href: "/organization/coaches" },
       { label: "Våra lag", href: "/organization/teams" },
+      { label: "Admin", href: "/dashboard/admin" },
       { label: "Namn", variant: "welcome-user", alignment: "right" },
       {
         label: "Mitt konto",

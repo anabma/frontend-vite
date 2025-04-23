@@ -6,8 +6,8 @@ import useUserStore from "@/store/useUserStore";
 import { IOrgProfile } from "@/types";
 
 export default function Page() {
-  const userId = "0017aece-9147-4481-ade6-8c727e6dccef";
-  const orgId = "d3399486-e7b0-444b-a7ef-956e19305494";
+  const userId = "646dad4c-523d-457b-b5a5-3e48a1febb48";
+  const orgId = "22bb5ea5-1b87-4b19-aeb3-56d77c12fdd6";
   const [orgProfile, setOrgProfile] = useState<IOrgProfile | null>(null);
   const { setUser, user } = useUserStore();
 
