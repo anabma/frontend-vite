@@ -13,7 +13,13 @@ import PaymentSuccess from "@/pages/PaymentSuccess";
 import AdminDashboard from "@/pages/dashboard/AdminTemporary";
 import Login from "@/pages/Login";
 import Logout from "./pages/LogoutPage";
-import TeamPage from "./components/TeamInterface/TeamPage";
+import Why from "@/pages/Why"
+import Coaches from "@/pages/organization/Coaches"
+import Teams from "@/pages/organization/Teams"
+import SuperAdminDashboard from "@/pages/dashboard/SuperAdmin"
+import EditCourses from "@/pages/superadmin/Edit-Courses"
+import EditPages from "@/pages/superadmin/Edit-Pages"
+import Organizations from "@/pages/superadmin/Organizations"
 
 function App() {
   return (
@@ -26,6 +32,13 @@ function App() {
         <Route element={<Register />} path="register" />
         <Route element={<PaymentPage />} path="payment-page" />
         <Route element={<PaymentSuccess />} path="payment-success" />
+        <Route element={<Login />} path="login" />
+        <Route element={<Why />} path="why" />
+        <Route element={<Coaches />} path="organization/coaches" />
+        <Route element={<Teams />} path="organization/teams" />
+        <Route element={<EditCourses />} path="superadmin/edit-courses" />
+        <Route element={<EditPages />} path="superadmin/edit-pages" />
+        <Route element={<Organizations />} path="superadmin/organizations" />
       </Route>
 
       {/* DashboardLayout */}
@@ -33,14 +46,9 @@ function App() {
         <Route index element={<Dashboard />} />
         <Route element={<UserDashboard />} path="user" />
         <Route element={<AdminDashboard />} path="admin" />
+        <Route element={<SuperAdminDashboard />} path="superadmin" />
       </Route>
-      <Route element={<Pricing />} path="/pricing" />
-      <Route element={<Register />} path="/register" />
-      <Route element={<PaymentPage />} path="/payment-page" />
-      <Route element={<PaymentSuccess />} path="/payment-success" />
-      <Route element={<Login />} path="/login" />
       <Route element={<Logout />} path="/logout" />
-      <Route element={<TeamPage />} path="/dashboard/team" />
     </Routes>
   );
 }

@@ -26,7 +26,7 @@ export const siteConfig = {
   } as SiteSection,
   userDashboard: {
     navItems: [
-      { label: "Dashboard", href: "/dashboard" },
+      { label: "Dashboard", href: "/dashboard/user" },
       { label: "Våra tränare", href: "/organization/coaches" },
       { label: "Våra lag", href: "/organization/teams" },
       { label: "Namn", variant: "welcome-user", alignment: "right" },
@@ -45,7 +45,7 @@ export const siteConfig = {
   } as SiteSection,
   adminDashboard: {
     navItems: [
-      { label: "Dashboard", href: "/dashboard" },
+      { label: "Dashboard", href: "/dashboard/admin" },
       { label: "Våra tränare", href: "/organization/coaches" },
       { label: "Våra lag", href: "/organization/teams" },
       { label: "Namn", variant: "welcome-user", alignment: "right" },
@@ -64,10 +64,10 @@ export const siteConfig = {
   } as SiteSection,
   superAdminDashboard: {
     navItems: [
-      { label: "Dashboard", href: "/dashboard" },
-      { label: "Föreningar", href: "/admin/organizations" },
-      { label: "Ändra sidor", href: "/admin/edit-pages" },
-      { label: "Ändra kurser", href: "/admin/edit-courses" },
+      { label: "Dashboard", href: "/dashboard/superadmin" },
+      { label: "Föreningar", href: "/superadmin/organizations" },
+      { label: "Ändra sidor", href: "/superadmin/edit-pages" },
+      { label: "Ändra kurser", href: "/superadmin/edit-courses" },
       { label: "Namn", variant: "welcome-user", alignment: "right" },
       {
         label: "Mitt konto",

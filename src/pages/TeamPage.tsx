@@ -1,4 +1,4 @@
-import TeamList from "./TeamList";
+import TeamList from "../components/TeamInterface/TeamList";
 import { Button } from "@heroui/react";
 import { Select, SelectItem } from "@heroui/react";
 import { useEffect, useState } from "react";
