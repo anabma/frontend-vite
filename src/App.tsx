@@ -20,6 +20,7 @@ import SuperAdminDashboard from "@/pages/dashboard/SuperAdmin"
 import EditCourses from "@/pages/superadmin/Edit-Courses"
 import EditPages from "@/pages/superadmin/Edit-Pages"
 import Organizations from "@/pages/superadmin/Organizations"
+import PageNotFound from "@/components/PageNotFound"
 
 function App() {
   return (
@@ -27,6 +28,7 @@ function App() {
       {/* DefaultLayout */}
       <Route element={<DefaultLayout />} path="/">
         <Route index element={<Index />} />
+        <Route element={<PageNotFound />} path="*" />
         <Route element={<Contact />} path="contact" />
         <Route element={<Pricing />} path="pricing" />
         <Route element={<Register />} path="register" />
