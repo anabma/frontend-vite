@@ -10,8 +10,9 @@ import Pricing from "@/pages/Pricing";
 import Register from "@/pages/Register";
 import PaymentPage from "@/pages/PaymentPage";
 import PaymentSuccess from "@/pages/PaymentSuccess";
-import AdminDashboard from "@/pages/dashboard/AdminTemporary"
-import Login from "@/pages/Login"
+import AdminDashboard from "@/pages/dashboard/AdminTemporary";
+import Login from "@/pages/Login";
+import TeamPage from "./components/TeamInterface/TeamPage";
 
 function App() {
   return (
@@ -37,6 +38,7 @@ function App() {
       <Route element={<PaymentPage />} path="/payment-page" />
       <Route element={<PaymentSuccess />} path="/payment-success" />
       <Route element={<Login />} path="/login" />
+      <Route element={<TeamPage />} path="/dashboard/team" />
     </Routes>
   );
 }
