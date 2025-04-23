@@ -1,0 +1,35 @@
+import { Button } from "@heroui/react";
+
+import useUserStore from "@/store/useUserStore";
+import { user, admin, superadmin } from "@/utils/dummyUsers.ts";
+
+export default function SwitchUser() {
+  const { setUser, clearUser } = useUserStore();
+
+  const handleSetUser = (userType: string) => {
+    switch (userType) {
+      case "user":
+        setUser({ ...user, role: "user" });
+        break;
+      case "admin":
+        setUser({ ...admin, role: "admin" });
+        break;
+      case "superadmin":
+        setUser({ ...superadmin, role: "superadmin" });
+        break;
+      case "guest":
+      default:
+        clearUser();
+        break;
+    }
+  };
+
+  return (
+    <div className="flex mb-4 gap-2 justify-center">
+      <Button onPress={() => handleSetUser("guest")}>guest</Button>
+      <Button onPress={() => handleSetUser("user")}>user</Button>
+      <Button onPress={() => handleSetUser("admin")}>admin</Button>
+      <Button onPress={() => handleSetUser("superadmin")}>superadmin</Button>
+    </div>
+  );
+}
