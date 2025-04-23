@@ -11,20 +11,21 @@ export default function SwitchUser() {
   const handleSetUser = (userType: string) => {
     switch (userType) {
       case "user":
-        setUser({ ...user, role: "user" });
-        navigate("/dashboard/user")
+        setUser({ ...user, role: "USER" });
+        navigate("/dashboard/user");
         break;
       case "admin":
-        setUser({ ...admin, role: "admin" });
-        navigate("/dashboard/admin")
+        setUser({ ...admin, role: "ADMIN" });
+        navigate("/dashboard/admin");
         break;
       case "superadmin":
-        setUser({ ...superadmin, role: "superadmin" });
-        navigate("/dashboard/superadmin")
+        setUser({ ...superadmin, role: "SUPERADMIN" });
+        navigate("/dashboard/superadmin");
         break;
       case "guest":
       default:
         clearUser();
+        navigate("/");
         break;
     }
   };
