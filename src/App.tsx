@@ -12,6 +12,7 @@ import PaymentPage from "@/pages/PaymentPage";
 import PaymentSuccess from "@/pages/PaymentSuccess";
 import AdminDashboard from "@/pages/dashboard/AdminTemporary";
 import Login from "@/pages/Login";
+import Logout from "./pages/LogoutPage";
 import TeamPage from "./components/TeamInterface/TeamPage";
 
 function App() {
@@ -38,6 +39,7 @@ function App() {
       <Route element={<PaymentPage />} path="/payment-page" />
       <Route element={<PaymentSuccess />} path="/payment-success" />
       <Route element={<Login />} path="/login" />
+      <Route element={<Logout />} path="/logout" />
       <Route element={<TeamPage />} path="/dashboard/team" />
     </Routes>
   );
