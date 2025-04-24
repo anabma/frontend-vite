@@ -2,7 +2,6 @@ import { Button } from "@heroui/react";
 import { useNavigate } from "react-router-dom";
 
 import useUserStore from "@/store/useUserStore";
-import { user, admin, superadmin } from "@/utils/dummyUsers.ts";
 
 export default function SwitchUser() {
   const { setUser, clearUser } = useUserStore();

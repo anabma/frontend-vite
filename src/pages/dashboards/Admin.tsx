@@ -6,7 +6,7 @@ import UserListItem from "@/components/AdminInterface/UserListItem";
 import useUserStore from "@/store/useUserStore";
 import { ITrainer } from "@/types";
 
-export default function AdminDashboard() {
+export default function Page() {
   const { user } = useUserStore();
   const [trainers, setTrainers] = useState<ITrainer[]>();
 
@@ -25,12 +25,14 @@ export default function AdminDashboard() {
 
         if (response.ok) {
           const { users } = await response.json();
+
           setTrainers(users);
         }
       } catch (error) {
         console.error("Error: ", error);
       }
     };
+
     fetchTrainers();
   }, []);
 

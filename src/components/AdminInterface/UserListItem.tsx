@@ -21,7 +21,7 @@ export default function UserListItem({
             <li key={team.gender + " " + team.year}>
               {team.gender} {team.year}
             </li>
-         ))}
+          ))}
         </ul>
       </div>
       <Button>Se profil</Button>
