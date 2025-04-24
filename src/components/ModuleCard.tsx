@@ -36,6 +36,7 @@ export function ModuleCard({
 
   const handleTrainerChange = (keys: Selection) => {
     const value = Array.from(keys)[0];
+
     if (!isNaN(Number(value))) {
       setSelectedPlan(Number(value));
     }

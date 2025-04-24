@@ -33,6 +33,17 @@
     }
   },
   "rules": {
+    "no-warning-comments": [
+      "warn",
+      {
+        "terms": [
+          "todo",
+          "fixme",
+          "xxx"
+        ],
+        "location": "anywhere"
+      }
+    ],
     "no-console": "warn",
     "react/prop-types": "off",
     "react/jsx-uses-react": "off",

@@ -19,7 +19,7 @@ export default function Login() {
   const {
     register,
     handleSubmit,
-    formState: { },
+    formState: {},
   } = useForm<Inputs>({ resolver: zodResolver(formSchema) });
 
   const onSubmit: SubmitHandler<Inputs> = (data) => {

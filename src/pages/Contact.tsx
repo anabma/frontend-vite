@@ -16,8 +16,8 @@ export default function Page() {
       <h1 className={title()}>Intresseanmälan</h1>
       <div className="w-full max-w-2xl p-6 rounded-lg border border-white/40">
         <Form
-          onSubmit={handleSubmit(onSubmit)}
           className="w-full flex flex-col gap-4 "
+          onSubmit={handleSubmit(onSubmit)}
         >
           <div className="flex gap-4">
             <Input
@@ -66,12 +66,12 @@ export default function Page() {
           <Textarea
             disableAnimation
             isRequired
-            errorMessage="Please enter a message"
             classNames={{
               base: "w-full",
               input: "resize-y min-h-[100px] ",
               label: "text-left",
             }}
+            errorMessage="Please enter a message"
             label="Meddelande"
             labelPlacement="outside"
             placeholder="Enter your message"

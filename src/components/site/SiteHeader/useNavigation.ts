@@ -8,11 +8,11 @@ export function useNavigation() {
     if (!user) return siteConfig.frontPage.navItems;
 
     switch (user.role) {
-      case "admin":
+      case "ADMIN":
         return siteConfig.adminDashboard.navItems;
-      case "superadmin":
+      case "SUPERADMIN":
         return siteConfig.superAdminDashboard.navItems;
-      case "user":
+      case "USER":
       default:
         return siteConfig.userDashboard.navItems;
     }
@@ -26,17 +26,17 @@ export function useNavigation() {
     }
 
     switch (user.role) {
-      case "admin":
+      case "ADMIN":
         return (
           siteConfig.adminDashboard.mobileNavItems ||
           siteConfig.adminDashboard.navItems
         );
-      case "superadmin":
+      case "SUPERADMIN":
         return (
           siteConfig.superAdminDashboard.mobileNavItems ||
           siteConfig.superAdminDashboard.navItems
         );
-      case "user":
+      case "USER":
       default:
         return (
           siteConfig.userDashboard.mobileNavItems ||

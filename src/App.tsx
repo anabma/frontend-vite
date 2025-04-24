@@ -1,5 +1,6 @@
 import { Route, Routes } from "react-router-dom";
 
+import Logout from "@/pages/LogoutPage";
 import DefaultLayout from "@/layouts/DefaultLayout";
 import DashboardLayout from "@/layouts/DashboardLayout";
 import Index from "@/pages/Index";
@@ -12,15 +13,14 @@ import PaymentPage from "@/pages/PaymentPage";
 import PaymentSuccess from "@/pages/PaymentSuccess";
 import AdminDashboard from "@/pages/dashboard/AdminTemporary";
 import Login from "@/pages/Login";
-import Logout from "./pages/LogoutPage";
-import Why from "@/pages/Why"
-import Coaches from "@/pages/organization/Coaches"
-import Teams from "@/pages/organization/Teams"
-import SuperAdminDashboard from "@/pages/dashboard/SuperAdmin"
-import EditCourses from "@/pages/superadmin/Edit-Courses"
-import EditPages from "@/pages/superadmin/Edit-Pages"
-import Organizations from "@/pages/superadmin/Organizations"
-import PageNotFound from "@/components/PageNotFound"
+import Why from "@/pages/Why";
+import Coaches from "@/pages/organization/Coaches";
+import Teams from "@/pages/organization/Teams";
+import SuperAdminDashboard from "@/pages/dashboard/SuperAdmin";
+import EditCourses from "@/pages/superadmin/Edit-Courses";
+import EditPages from "@/pages/superadmin/Edit-Pages";
+import Organizations from "@/pages/superadmin/Organizations";
+import PageNotFound from "@/components/PageNotFound";
 
 function App() {
   return (

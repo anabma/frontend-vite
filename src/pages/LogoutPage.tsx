@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+
 import useUserStore from "@/store/useUserStore";
 
 export default function LogoutPage() {
@@ -12,6 +13,7 @@ export default function LogoutPage() {
     const timeout = setTimeout(() => {
       navigate("/");
     }, 1500);
+
     return () => clearTimeout(timeout);
   }, [clearUser, navigate]);
 

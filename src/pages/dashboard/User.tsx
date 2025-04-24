@@ -6,38 +6,17 @@ import useUserStore from "@/store/useUserStore";
 import { IOrgProfile } from "@/types";
 
 export default function Page() {
-  const userId = "646dad4c-523d-457b-b5a5-3e48a1febb48";
-  const orgId = "22bb5ea5-1b87-4b19-aeb3-56d77c12fdd6";
   const [orgProfile, setOrgProfile] = useState<IOrgProfile | null>(null);
-  const { setUser, user } = useUserStore();
+  const { user } = useUserStore();
 
   useEffect(() => {
-    fetchUser();
     fetchOrgProfile();
   }, []);
 
-  const fetchUser = async () => {
-    try {
-      const response = await fetch(`http://localhost:3000/users/${userId}`, {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-        },
-      });
-
-      if (response.ok) {
-        const { data } = await response.json();
-
-        setUser(data);
-      }
-    } catch (error) {
-      console.error("Error: ", error);
-    }
-  };
   const fetchOrgProfile = async () => {
     try {
       const response = await fetch(
-        `http://localhost:3000/orgprofiles/${orgId}`,
+        `http://localhost:3000/orgprofiles/${user?.organizationId}`,
         {
           method: "GET",
           headers: {
@@ -63,8 +42,8 @@ export default function Page() {
         <p>Hej {user ? user?.firstName + " " + user?.lastName : "no user"}</p>
       </div>
       <WelcomeUser
-        logo={orgProfile ? orgProfile.logo : "deras sdasdlogga"}
         introText={orgProfile ? orgProfile.introText : "intro om förening"}
+        logo={orgProfile ? orgProfile.logo : "deras sdasdlogga"}
       />
       <TrainingCard
         description="Fördjupa dina kunskaper i speluppbyggnad, press och positionsspel"
