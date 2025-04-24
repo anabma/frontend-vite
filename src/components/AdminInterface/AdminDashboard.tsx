@@ -2,8 +2,7 @@ import { Input } from "@heroui/react";
 import { Button } from "@heroui/react";
 import { useEffect, useState } from "react";
 
-import UserListItem from "@/UserListItem";
-
+import UserListItem from "@/components/AdminInterface/UserListItem";
 import useUserStore from "@/store/useUserStore";
 import { ITrainer } from "@/types";
 
