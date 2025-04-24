@@ -1,6 +1,14 @@
 import { Button } from "@heroui/react";
 
-export default function UserListItem({name, email, teams}: {name: string, email: string, teams: ITeam[]}) {
+export default function UserListItem({
+  name,
+  email,
+  teams,
+}: {
+  name: string;
+  email: string;
+  teams: ITeam[];
+}) {
   return (
     <li className="border-2 list-none flex items-center justify-between">
       <div>
@@ -9,8 +17,10 @@ export default function UserListItem({name, email, teams}: {name: string, email:
       </div>
       <div className="flex">
         <ul className="flex gap-2">
-         {teams.map(team => (
-          <li>{team.gender} {team.year}</li>
+          {teams.map((team) => (
+            <li key={team.gender + " " + team.year}>
+              {team.gender} {team.year}
+            </li>
          ))}
         </ul>
       </div>

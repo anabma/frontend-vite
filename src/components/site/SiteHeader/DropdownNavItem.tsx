@@ -17,14 +17,14 @@ export default function DropdownNavItem({ item }: DropdownNavItemProps) {
   return (
     <Dropdown className="ml-auto">
       <DropdownTrigger>
-        <Button variant="bordered" className="bg-transparent">
+        <Button className="bg-transparent" variant="bordered">
           {item.label}
         </Button>
       </DropdownTrigger>
       <DropdownMenu aria-label={`${item.label} Options`}>
-        {item.children?.map((child: SiteHeaderNavItem) => (
+        {item.children?.map((child: SiteHeaderNavItem, index: number) => (
           <DropdownItem
-            key={child.href}
+            key={`${item.label}-${child.href}-${child.label}-${index}`}
             href={child.href}
             className={clsx({
               "text-primary font-medium": child.variant === "highlight",

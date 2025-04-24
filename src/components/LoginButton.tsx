@@ -10,7 +10,7 @@ export default function LoginButton() {
   return (
     <Dropdown>
       <DropdownTrigger>
-        <Button variant="bordered" className="ml-auto">
+        <Button className="ml-auto" variant="bordered">
           Login
         </Button>
       </DropdownTrigger>

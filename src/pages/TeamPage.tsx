@@ -1,7 +1,8 @@
-import TeamList from "../components/TeamInterface/TeamList";
 import { Button } from "@heroui/react";
 import { Select, SelectItem } from "@heroui/react";
 import { useEffect, useState } from "react";
+
+import TeamList from "@/components/TeamInterface/TeamList";
 
 export default function TeamPage() {
   const [teams, setTeams] = useState<ITeam[]>([]);
@@ -16,8 +17,10 @@ export default function TeamPage() {
             "Content-Type": "application/json",
           },
         });
+
         if (response.ok) {
           const { data } = await response.json();
+
           console.log("Data: ", data);
           setTeams(data.slice(0, 20));
         }
@@ -25,6 +28,7 @@ export default function TeamPage() {
         console.error("Error: ", error);
       }
     };
+
     fetchTeams();
   }, []);
 
@@ -37,18 +41,18 @@ export default function TeamPage() {
       <h2>Hammarby IK</h2>
       <div className="flex gap-4">
         <Button
-          onPress={() => setSelectedGender("Pojkar")}
           className={
             selectedGender === "Pojkar" ? "bg-blue-500 text-white" : ""
           }
+          onPress={() => setSelectedGender("Pojkar")}
         >
           Pojkar
         </Button>
         <Button
-          onPress={() => setSelectedGender("Flickor")}
           className={
             selectedGender === "Flickor" ? "bg-blue-500 text-white" : ""
           }
+          onPress={() => setSelectedGender("Flickor")}
         >
           Flickor
         </Button>

@@ -1,16 +1,15 @@
 import { Input } from "@heroui/react";
 import { Button } from "@heroui/react";
 import { useEffect, useState } from "react";
+
+import UserListItem from "@/UserListItem";
+
 import useUserStore from "@/store/useUserStore";
-import UserListItem from "./UserListItem";
 import { ITrainer } from "@/types";
 
 export default function AdminDashboard() {
-
-
-
   const { user } = useUserStore();
-  const [trainers, setTrainers] = useState<ITrainer[]>()
+  const [trainers, setTrainers] = useState<ITrainer[]>();
 
   useEffect(() => {
     const fetchTrainers = async () => {
@@ -22,9 +21,9 @@ export default function AdminDashboard() {
             headers: {
               "Content-Type": "application/json",
             },
-          }
+          },
         );
-        
+
         if (response.ok) {
           const { users } = await response.json();
           setTrainers(users);
@@ -38,7 +37,8 @@ export default function AdminDashboard() {
 
   useEffect(() => {
     console.log(trainers);
-  }, [trainers])
+  }, [trainers]);
+
   return (
     <div>
       <h1>Tränare</h1>
@@ -49,10 +49,15 @@ export default function AdminDashboard() {
         <Input isRequired className="max-w-xs" label="Email" type="email" />
         <Button>Lägg till</Button>
       </div>
-      {trainers?.map(trainer => {
+      {trainers?.map((trainer) => {
         return (
-            <UserListItem key={trainer.firstName + " " + trainer.lastName} name={trainer.firstName + trainer.lastName} email={trainer.email} teams={trainer.teams} />
-        )
+          <UserListItem
+            key={trainer.firstName + " " + trainer.lastName}
+            email={trainer.email}
+            name={trainer.firstName + trainer.lastName}
+            teams={trainer.teams}
+          />
+        );
       })}
     </div>
   );

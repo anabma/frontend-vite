@@ -1,10 +1,9 @@
 import { title } from "@/components/primitives";
 
 export default function Page() {
-
-    return (
-        <>
-            <h1 className={title()}>Edit Pages</h1>
-        </>
-    )
+  return (
+    <>
+      <h1 className={title()}>Edit Pages</h1>
+    </>
+  );
 }

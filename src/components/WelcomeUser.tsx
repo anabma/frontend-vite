@@ -7,7 +7,7 @@ export default function WelcomeUser({ logo, introText }: IOrgProfile) {
     <div>
       <h2>föreningsnamn</h2>
       <div>
-        <img src={logo} alt="deras logga" />
+        <img alt="deras logga" src={logo} />
         <h3>välkomna !</h3>
         <p>{introText}</p>
       </div>
