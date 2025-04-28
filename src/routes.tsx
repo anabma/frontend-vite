@@ -19,6 +19,7 @@ import UserDashboard from "@/pages/dashboards/User";
 import AdminDashboard from "@/pages/dashboards/Admin";
 import SuperAdminDashboard from "@/pages/dashboards/SuperAdmin";
 import PageNotFound from "@/components/PageNotFound";
+import FreeMaterial from "@/pages/FreeMaterial";
 
 export const routes = [
   {
@@ -39,6 +40,7 @@ export const routes = [
       { path: "superadmin/edit-courses", element: <EditCourses /> },
       { path: "superadmin/edit-pages", element: <EditPages /> },
       { path: "superadmin/organizations", element: <Organizations /> },
+      { path: "free-material", element: <FreeMaterial /> },
     ],
   },
   {
