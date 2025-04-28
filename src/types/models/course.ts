@@ -1,6 +1,7 @@
 export interface ICourse {
-  title: string;
+  id: string;
+  name: string;
   description: string;
-  format: string;
-  introtext: string;
+  learnifierId: string;
+  gameFormatId?: string;
 }

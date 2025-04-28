@@ -1,5 +1,6 @@
 import { IOrganization } from "./organization";
 import { ICourse } from "./course";
+import { IOrgCourse } from "./orgCourse";
 
 export interface IUser {
   email: string;
@@ -10,4 +11,5 @@ export interface IUser {
   organization?: IOrganization;
   role: string;
   courses?: ICourse[];
+  OrgCourse: IOrgCourse[];
 }
