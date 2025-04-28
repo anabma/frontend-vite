@@ -1,18 +1,42 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
+import { useEffect, useState } from "react";
 
-import Header from "@/components/site/SiteHeader/index";
+import Header from "@/components/site/SiteHeader";
 import Footer from "@/components/site/SiteFooter";
 
 export default function Layout() {
+  const location = useLocation();
+  const { pathname } = location;
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  const transparentHeaderRoutes = ["/"];
+  const shouldBeTransparent = transparentHeaderRoutes.includes(pathname);
+
+  // Track scroll position
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrolled = window.scrollY > 10;
+
+      setIsScrolled(scrolled);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  // Determine the current background
+  const headerBg =
+    shouldBeTransparent && !isScrolled ? "transparent" : undefined;
+
   return (
     <div className="relative flex flex-col h-screen">
-      <Header />
-      <main className="container mx-auto max-w-7xl pt-16 px-6 flex-grow">
-        <div className="flex flex-col items-center justify-center gap-4 py-8 md:py-10">
-          <div className="inline-block text-center justify-center">
-            <Outlet />
-          </div>
-        </div>
+      <Header bg={headerBg} className="transition-colors duration-300" />
+      <main className="flex-1">
+        <Outlet />
       </main>
       <Footer />
     </div>

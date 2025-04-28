@@ -4,7 +4,92 @@
 
 /* font-family: 'Inter Variable', sans-serif; */
 /* font-family: 'Fira Sans', sans-serif; */
+/* font-family: 'Barlow', sans-serif; */
+/* font-family: 'Barlow Semi Condensed', sans-serif; */
 
 body {
-  font-family: 'Inter Variable', sans-serif;
+  font-family: 'Barlow', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Barlow Semi Condensed', sans-serif;
+  font-weight: 600;
+}
+
+h1 { font-size: 3.5rem; }
+h2 { font-size: 2.9rem; }
+h3 { font-size: 2.4rem; }
+h4 { font-size: 1.9rem; }
+h5 { font-size: 1.3rem; }
+h6 { font-size: 1.1rem; font-style: italic; }
+
+/* SITE LAYOUT --------------------------------------- */
+
+.site-header, .site-footer {
+  color: white;
+}
+
+/* LAYOUT COMPONENTS --------------------------------- */
+
+.section {
+
+  .inner-container {
+
+  }
+}
+
+.hero {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .title {
+
+  }
+
+  &.top {
+    margin-top: -4rem;
+    padding-top: 8rem;
+    padding-bottom: 4rem;
+  }
+}
+
+/* COMMON COMPONENTS --------------------------------- */
+
+.feature-card {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: .3rem;
+  border-radius: 8px;
+  text-align: center;
+
+  .title {
+    font-family: 'Barlow Semi Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 1.3rem;
+  }
+
+  .text-content {
+    font-size: .9rem;
+  }
+
+  .iconify {
+    font-size: 3.5rem;
+  }
+}
+
+@layer base {
+  .site-footer, .site-header {
+    a {
+      @apply text-white
+    }
+    .nav-item {
+      @apply text-black
+    }
+
+  }
 }
