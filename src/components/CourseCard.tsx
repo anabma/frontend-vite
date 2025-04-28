@@ -1,43 +1,74 @@
 import { useState } from "react";
-import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
+import { Card, CardHeader, CardBody, CardFooter, Button } from "@heroui/react";
 
-export default function CoursesPage() {
-    const [open, setOpen] = useState(false);
+interface CourseCardProps {
+  title: string;
+  description: string;
+  playerCount?: number;
+  trainerCount?: number;
+  imageUrl?: string;
+}
 
-    return (
-        <div className="p-8">
-            <h1 className="text-3xl font-bold mb-6">Kurser</h1>
+export default function CourseCard({
+  title,
+  description,
+  playerCount,
+  trainerCount,
+  imageUrl,
+}: CourseCardProps) {
+  const [showManage, setShowManage] = useState(false);
 
-            {/* Kurskort */}
-            <div className="bg-white p-6 rounded-2xl shadow mb-6">
-                <div className="flex justify-between items-center">
-                    <div>
-                        <h2 className="text-xl font-semibold">Spelarutbildningsplan</h2>
-                        <p className="text-gray-600">Lorem ipsum dolor sit amet, consectetur adipiscing elit...</p>
-                    </div>
-
-                    {/* Hantera kursen - knapp */}
-                    <Dialog open={open} onOpenChange={setOpen}>
-                        <DialogTrigger asChild>
-                            <Button variant="default" className="bg-green-500 hover:bg-green-600">
-                                Hantera kursen
-                            </Button>
-                        </DialogTrigger>
-                        <DialogContent className="rounded-2xl">
-                            <DialogHeader>
-                                <DialogTitle>Hantera kurs: Spelarutbildningsplan</DialogTitle>
-                            </DialogHeader>
-                            <div className="mt-4">
-                                <p className="text-gray-700">Här kan du redigera kursens inställningar, lägga till spelare eller ändra beskrivning.</p>
-                            </div>
-                            <DialogFooter>
-                                <Button onClick={() => setOpen(false)}>Stäng</Button>
-                            </DialogFooter>
-                        </DialogContent>
-                    </Dialog>
-                </div>
+  return (
+    <Card className="w-full max-w-6xl bg-white shadow rounded-2xl p-6">
+      <div className="flex flex-col md:flex-row justify-between gap-6">
+        {/* Vänster - Textinnehåll */}
+        <div className="flex-1 flex flex-col justify-between">
+          <div className="flex justify-between items-start">
+            <div>
+              <h3 className="text-xl font-semibold">{title}</h3>
             </div>
+            <Button
+              className="bg-green-500 hover:bg-green-600"
+              onClick={() => setShowManage(!showManage)}
+            >
+              {showManage ? "Stäng" : "Hantera kursen"}
+            </Button>
+          </div>
+
+          <p className="text-gray-700 mt-2">{description}</p>
+
+          {playerCount !== undefined && trainerCount !== undefined && (
+            <p className="mt-4 text-gray-800 font-semibold">
+              Lag: {playerCount} st, Tränare: {trainerCount} st
+            </p>
+          )}
+
+          {showManage && (
+            <div className="mt-4 flex flex-col gap-2">
+              <Button variant="outline" className="w-full">
+                Ändra beskrivning
+              </Button>
+              <Button variant="outline" className="w-full">
+                + Lägg till spelare till kurs
+              </Button>
+            </div>
+          )}
         </div>
-    );
+
+        {/* Höger - Bild och Visa Kursen */}
+        <div className="w-full md:w-64 flex flex-col items-center">
+          {imageUrl && (
+            <img
+              src={imageUrl}
+              alt="Kursbild"
+              className="rounded-lg object-cover w-full h-40"
+            />
+          )}
+          <Button className="mt-4 bg-yellow-400 hover:bg-yellow-500 w-full">
+            Visa kursen
+          </Button>
+        </div>
+      </div>
+    </Card>
+  );
 }
