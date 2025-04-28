@@ -1,17 +1,3 @@
-// import Section from "@/components/layout/Section";
-// import CourseCard from "@/components/CourseCard";
-
-
-// export default function Courses() {
-//   return (
-//     <Section className="bg-green-700">
-//       <h1 className={""}>Courses</h1>
-//       <CourseCard />
-//       <CourseCard />
-//     </Section>
-//   );
-// }
-
 import Section from "@/components/layout/Section";
 import CourseCard from "@/components/CourseCard";
 
