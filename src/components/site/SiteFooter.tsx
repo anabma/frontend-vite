@@ -2,22 +2,31 @@ import { Link } from "@heroui/react";
 
 export default function Footer() {
   return (
-    <div className="grid grid-cols-4 gap-10 bg-slate-400 p-10 place-items-center mt-16">
-      <Link color="foreground" href="/register" underline="hover">
-        Vanliga Frågor
-      </Link>
-      <Link color="foreground" href="#" underline="hover">
-        Kontakta Oss
-      </Link>
-      <Link color="foreground" href="#" underline="hover">
-        Ditt konto
-      </Link>
-      <Link color="foreground" href="#" underline="hover">
-        Lorem
-      </Link>
-      {/* <Link href="#" underline="hover">
-            Focus
-        </Link> */}
+    <div className="site-footer grid grid-cols-3 gap-10 bg-green-700 text-white p-10 place-items-center mt-16">
+      <div className="flex flex-col">
+        <div className="font-semibold">The Players Academy</div>
+      </div>
+
+      <div className="flex flex-col">
+        <Link color="foreground" href="#" underline="hover">
+          Om Oss
+        </Link>
+        <Link color="foreground" href="#" underline="hover">
+          Villkor
+        </Link>
+        <Link color="foreground" href="#" underline="hover">
+          Frågor & Svar
+        </Link>
+      </div>
+
+      <div className="flex flex-col">
+        <Link color="foreground" href="#" underline="hover">
+          Vår Spelarutbildningsplan
+        </Link>
+        <Link color="foreground" href="#" underline="hover">
+          Gratis material
+        </Link>
+      </div>
     </div>
   );
 }

@@ -23,7 +23,13 @@ export default function NavItem({ item }: NavItemProps) {
   switch (item.variant) {
     case "button":
       return (
-        <Button as={Link} color="primary" href={item.href} variant="bordered">
+        <Button
+          as={Link}
+          href={item.href}
+          radius="full"
+          variant="solid"
+          className="nav-item bg-white text-black"
+        >
           {item.label}
         </Button>
       );
@@ -56,7 +62,7 @@ export default function NavItem({ item }: NavItemProps) {
         <Link
           className={clsx(
             linkStyles({ color: "foreground" }),
-            "data-[active=true]:text-primary data-[active=true]:font-medium",
+            "data-[active=true]:text-primary data-[active=true]:font-medium"
           )}
           color="foreground"
           href={item.href}

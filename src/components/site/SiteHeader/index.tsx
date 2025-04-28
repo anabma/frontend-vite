@@ -5,6 +5,7 @@ import {
   NavbarBrand,
   Link,
 } from "@heroui/react";
+import clsx from "clsx";
 
 import { useNavigation } from "./useNavigation";
 import DesktopNav from "./DesktopNav";
@@ -12,15 +13,30 @@ import MobileNav from "./MobileNav";
 
 import { siteConfig } from "@/config/site";
 
-export default function SiteHeader() {
+interface SiteHeaderProps {
+  bg?: string;
+  className?: string;
+}
+
+export default function SiteHeader({
+  bg = "green-700",
+  className,
+}: SiteHeaderProps) {
   const { navItems, mobileNavItems } = useNavigation();
 
+  const bgClass = `bg-${bg}`;
+
   return (
-    <Navbar maxWidth="xl" position="sticky">
+    <Navbar
+      maxWidth="xl"
+      position="sticky"
+      isBlurred={false}
+      className={clsx("site-header", bgClass, className)}
+    >
       <NavbarContent className="basis-1/5 sm:basis-full" justify="start">
         <NavbarBrand as="li" className="gap-3 max-w-fit">
           <Link className="flex justify-start items-center gap-1" href="/">
-            <p className="font-bold text-inherit">{siteConfig.name}</p>
+            <p className="font-semibold text-white">{siteConfig.name}</p>
           </Link>
         </NavbarBrand>
       </NavbarContent>
