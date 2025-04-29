@@ -30,7 +30,9 @@ export default function IndexPage() {
           <h1 className="title">{siteConfig.name}</h1>
           {/* <p className="p-4">{siteConfig.description}</p> */}
           <p className="">{lorem.generateParagraphs(1)}</p>
-          <Button>Kom igång nu</Button>
+          <Button>
+            Kom igång nu
+          </Button>
         </Section>
       </Hero>
 

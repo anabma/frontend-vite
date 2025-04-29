@@ -12,7 +12,7 @@ export const siteConfig = {
       { label: "Skapa konto", href: "/register", alignment: "right" },
       {
         label: "Logga in",
-        href: "/login",
+        href: "http://localhost:3000/auth/google",
         variant: "button",
         alignment: "right",
       },

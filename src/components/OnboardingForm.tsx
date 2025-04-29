@@ -4,6 +4,8 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 
+import useUserStore from "@/store/useUserStore";
+
 const formSchema = z.object({
   logo: z.any().nullable(), // enkel filhantering
   primaryColor: z.string().min(1),
@@ -16,6 +18,8 @@ const formSchema = z.object({
 type Inputs = z.infer<typeof formSchema>;
 
 export default function OnboardingForm() {
+  const { user } = useUserStore();
+  console.log(user);
   const [logoPreview, setLogoPreview] = useState<string | null>(null);
 
   const {
