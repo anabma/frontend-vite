@@ -5,6 +5,12 @@ export interface IOrganization {
   intoText: string;
 }
 
+export interface Organization {
+  id: string;
+  name: string;
+  ownerId: string;
+}
+
 export interface IOrgProfile {
   introText: string;
   colors?: string;
