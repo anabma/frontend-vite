@@ -34,7 +34,11 @@ export default function Layout() {
 
   return (
     <div className="relative flex flex-col h-screen">
-      <Header bg={headerBg} className="transition-colors duration-300" />
+      <Header
+        bg={headerBg}
+        className="transition-colors duration-300"
+        navType="frontPage"
+      />
       <main className="flex-1">
         <Outlet />
       </main>

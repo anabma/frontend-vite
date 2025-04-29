@@ -11,7 +11,9 @@ export default function Page() {
   }, []);
 
   return (
-    <Section className="flex justify-between flex-wrap gap-4">
+    <Section
+      classes={{ innerContainer: "flex justify-between flex-wrap gap-4" }}
+    >
       <div className="w-full sm:w-auto">
         <h2 className="text-4xl sm:text-2xl md:text-3xl mb-4">
           Föreningsinställningar

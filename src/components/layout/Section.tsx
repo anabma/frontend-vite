@@ -6,6 +6,9 @@ interface SectionProps {
   maxWidth?: string;
   section?: boolean;
   className?: string;
+  classes?: {
+    innerContainer?: string;
+  };
   as?: ElementType;
 }
 
@@ -15,6 +18,7 @@ export default function Section({
   section = false,
   as,
   className,
+  classes,
 }: SectionProps) {
   const Component = as || (section ? "section" : "div");
 
@@ -22,9 +26,9 @@ export default function Section({
     <Component className={clsx("section", className)}>
       <div
         className={clsx(
-          "inner-container w-full mx-auto p-12",
+          "inner-container w-full h-full mx-auto p-12",
           `max-w-${maxWidth}`,
-          className,
+          classes?.innerContainer,
         )}
       >
         {children}
