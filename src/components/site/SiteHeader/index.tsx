@@ -16,13 +16,15 @@ import { siteConfig } from "@/config/site";
 interface SiteHeaderProps {
   bg?: string;
   className?: string;
+  navType?: "frontPage" | "dashboard" | "auto";
 }
 
 export default function SiteHeader({
   bg = "green-700",
   className,
+  navType = "auto",
 }: SiteHeaderProps) {
-  const { navItems, mobileNavItems } = useNavigation();
+  const { navItems, mobileNavItems } = useNavigation(navType);
 
   const bgClass = `bg-${bg}`;
 

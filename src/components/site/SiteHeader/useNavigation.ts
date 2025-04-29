@@ -1,53 +1,63 @@
 import { siteConfig } from "@/config/site";
 import useUserStore from "@/store/useUserStore";
+import { SiteHeaderNavItem } from "@/types";
 
-export function useNavigation() {
+export function useNavigation(
+  navType: "frontPage" | "dashboard" | "auto" = "auto",
+) {
   const { user } = useUserStore();
 
-  const getNavItems = () => {
-    if (!user) return siteConfig.frontPage.navItems;
+  const getNavigationItems = (
+    viewType: "desktop" | "mobile" = "desktop",
+  ): SiteHeaderNavItem[] => {
+    const navKey = viewType === "mobile" ? "mobileNavItems" : "navItems";
 
-    switch (user.role) {
-      case "ADMIN":
-        return siteConfig.adminDashboard.navItems;
-      case "SUPERADMIN":
-        return siteConfig.superAdminDashboard.navItems;
-      case "USER":
-      default:
-        return siteConfig.userDashboard.navItems;
+    // Force frontPage navigation regardless of user state
+    if (navType === "frontPage") {
+      // For mobile, fall back to desktop nav items if mobile not specified
+      return siteConfig.frontPage[navKey] || siteConfig.frontPage.navItems;
     }
-  };
 
-  const getMobileNavItems = () => {
-    if (!user) {
+    // Force dashboard navigation based on user role
+    if (navType === "dashboard") {
+      if (!user)
+        return siteConfig.frontPage[navKey] || siteConfig.frontPage.navItems;
+
+      const role = user.role.toLowerCase();
+      const dashboardKey = `${role}Dashboard` as
+        | "userDashboard"
+        | "adminDashboard"
+        | "superadminDashboard";
+
+      // Return the appropriate nav items with fallback
       return (
-        siteConfig.frontPage.mobileNavItems || siteConfig.frontPage.navItems
+        siteConfig[dashboardKey]?.[navKey] ||
+        siteConfig[dashboardKey]?.navItems ||
+        siteConfig.frontPage.navItems
       );
     }
 
-    switch (user.role) {
-      case "ADMIN":
-        return (
-          siteConfig.adminDashboard.mobileNavItems ||
-          siteConfig.adminDashboard.navItems
-        );
-      case "SUPERADMIN":
-        return (
-          siteConfig.superAdminDashboard.mobileNavItems ||
-          siteConfig.superAdminDashboard.navItems
-        );
-      case "USER":
-      default:
-        return (
-          siteConfig.userDashboard.mobileNavItems ||
-          siteConfig.userDashboard.navItems
-        );
-    }
+    // Default "auto" behavior based on user state
+    if (!user)
+      return siteConfig.frontPage[navKey] || siteConfig.frontPage.navItems;
+
+    const role = user.role.toLowerCase();
+    const dashboardKey = `${role}Dashboard` as
+      | "userDashboard"
+      | "adminDashboard"
+      | "superadminDashboard";
+
+    // Return the appropriate nav items with fallback
+    return (
+      siteConfig[dashboardKey]?.[navKey] ||
+      siteConfig[dashboardKey]?.navItems ||
+      siteConfig.frontPage.navItems
+    );
   };
 
   return {
-    navItems: getNavItems(),
-    mobileNavItems: getMobileNavItems(),
+    navItems: getNavigationItems("desktop"),
+    mobileNavItems: getNavigationItems("mobile"),
     isAuthenticated: !!user,
   };
 }

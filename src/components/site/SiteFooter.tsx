@@ -8,22 +8,26 @@ export default function Footer() {
       </div>
 
       <div className="flex flex-col">
-        <Link color="foreground" href="#" underline="hover">
+        <Link color="foreground" href="/about" underline="hover">
           Om Oss
         </Link>
-        <Link color="foreground" href="#" underline="hover">
+        <Link color="foreground" href="/terms" underline="hover">
           Villkor
         </Link>
-        <Link color="foreground" href="#" underline="hover">
+        <Link color="foreground" href="/fragor-svar" underline="hover">
           Frågor & Svar
         </Link>
       </div>
 
       <div className="flex flex-col">
-        <Link color="foreground" href="#" underline="hover">
+        <Link
+          color="foreground"
+          href="/spelarutbildningsplan"
+          underline="hover"
+        >
           Vår Spelarutbildningsplan
         </Link>
-        <Link color="foreground" href="#" underline="hover">
+        <Link color="foreground" href="/gratis-material" underline="hover">
           Gratis material
         </Link>
       </div>
