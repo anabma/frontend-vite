@@ -2,6 +2,8 @@ import { Button } from "@heroui/react";
 import { Select, SelectItem } from "@heroui/react";
 import { useEffect, useState } from "react";
 
+import { ITeam } from "@/types";
+import Section from "@/components/layout/Section";
 import TeamList from "@/components/TeamInterface/TeamList";
 
 export default function TeamPage() {
@@ -37,8 +39,8 @@ export default function TeamPage() {
     : teams;
 
   return (
-    <div className="flex flex-col gap-8">
-      <h2>Hammarby IK</h2>
+    <Section>
+      <h1>Hammarby IK</h1>
       <div className="flex gap-4">
         <Button
           className={
@@ -68,6 +70,6 @@ export default function TeamPage() {
         <TeamList teams={filteredTeams} />
         <TeamList teams={filteredTeams} />
       </div>
-    </div>
+    </Section>
   );
 }

@@ -6,10 +6,9 @@ export const siteConfig = {
   description: "Varför Players Academy?",
   frontPage: {
     navItems: [
-      { label: "Varför?", href: "/why" },
-      { label: "Priser", href: "/pricing" },
-      { label: "Kontakta oss", href: "/contact" },
-      { label: "Skapa konto", href: "/register", alignment: "right" },
+      { label: "Vår spelarutbildningsplan", href: "/spelarutbildningsplan" },
+      { label: "Frågor & Svar", href: "/fragor-svar" },
+      { label: "Kom igång", href: "/register", alignment: "right" },
       {
         label: "Logga in",
         href: "/login",
@@ -18,29 +17,32 @@ export const siteConfig = {
       },
     ],
     mobileNavItems: [
-      { label: "Priser", href: "/pricing" },
-      { label: "Kontakta oss", href: "/contact" },
-      { label: "Skapa konto", href: "/register" },
+      { label: "Vår spelarutbildningsplan", href: "/spelarutbildningsplan" },
+      { label: "Frågor & Svar", href: "/fragor-svar" },
+      { label: "Kom igång", href: "/register" },
       { label: "Logga in", href: "/login" },
     ],
   } as SiteSection,
   userDashboard: {
     navItems: [
       { label: "Dashboard", href: "/dashboard/user" },
-      { label: "Våra tränare", href: "/organization/coaches" },
-      { label: "Våra lag", href: "/organization/teams" },
       { label: "Namn", variant: "welcome-user", alignment: "right" },
       {
-        label: "Mitt konto",
-        href: "#",
-        variant: "dropdown",
+        label: "Inställningar",
+        href: "/my-account/settings",
         alignment: "right",
-        children: [
-          { label: "Min profil", href: "/my-account/profile" },
-          { label: "Inställningar", href: "/my-account/settings" },
-          { label: "Logga ut", href: "/logout", variant: "danger" },
-        ],
       },
+      {
+        label: "Logga ut",
+        href: "/logout",
+        variant: "button",
+        alignment: "right",
+      },
+    ],
+    mobileNavItems: [
+      { label: "Dashboard", href: "/dashboard/user" },
+      { label: "Inställningar", href: "/my-account/settings" },
+      { label: "Logga ut", href: "/logout", variant: "danger" },
     ],
   } as SiteSection,
   adminDashboard: {
@@ -48,21 +50,26 @@ export const siteConfig = {
       { label: "Dashboard", href: "/dashboard/admin" },
       { label: "Våra tränare", href: "/organization/coaches" },
       { label: "Våra lag", href: "/organization/teams" },
+      { label: "Kurser", href: "/organization/courses" },
       { label: "Namn", variant: "welcome-user", alignment: "right" },
       {
-        label: "Mitt konto",
+        label: "Inställningar",
         href: "#",
         variant: "dropdown",
         alignment: "right",
         children: [
-          { label: "Min profil", href: "/my-account/profile" },
-          { label: "Inställningar", href: "/my-account/settings" },
+          { label: "Mitt konto", href: "/my-account/settings" },
+          { label: "Föreningsinställningar", href: "/organization/settings" },
+          {
+            label: "Hantera prenumeration",
+            href: "/organization/subscription",
+          },
           { label: "Logga ut", href: "/logout", variant: "danger" },
         ],
       },
     ],
   } as SiteSection,
-  superAdminDashboard: {
+  superadminDashboard: {
     navItems: [
       { label: "Dashboard", href: "/dashboard/superadmin" },
       { label: "Föreningar", href: "/superadmin/organizations" },
@@ -70,13 +77,12 @@ export const siteConfig = {
       { label: "Ändra kurser", href: "/superadmin/edit-courses" },
       { label: "Namn", variant: "welcome-user", alignment: "right" },
       {
-        label: "Mitt konto",
+        label: "Inställningar",
         href: "#",
         variant: "dropdown",
         alignment: "right",
         children: [
-          { label: "Min profil", href: "/my-account/profile" },
-          { label: "Inställningar", href: "/my-account/settings" },
+          { label: "Mitt konto", href: "/my-account/settings" },
           { label: "Logga ut", href: "/logout", variant: "danger" },
         ],
       },
