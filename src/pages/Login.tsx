@@ -1,11 +1,11 @@
-import { title } from "@/components/primitives";
+import Section from "@/components/layout/Section";
 import SwitchUser from "@/components/testing/SwitchUser";
 
 export default function Page() {
   return (
-    <div className="flex flex-col gap-10">
-      <h1 className={title()}>Choose what role to log in as</h1>
+    <Section>
+      <h1>Choose what role to log in as</h1>
       <SwitchUser />
-    </div>
+    </Section>
   );
 }
