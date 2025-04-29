@@ -2,7 +2,7 @@ import { Link } from "@heroui/react";
 
 export default function Footer() {
   return (
-    <div className="site-footer grid grid-cols-3 gap-10 bg-green-700 text-white p-10 place-items-center mt-16">
+    <div className="site-footer grid grid-cols-3 gap-10 bg-green-700 text-white p-10 place-items-center">
       <div className="flex flex-col">
         <div className="font-semibold">The Players Academy</div>
       </div>
