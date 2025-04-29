@@ -8,7 +8,7 @@ export default function MyCourses() {
     const [userCourses, setUserCourses] = useState<ICourse[] | []>([]);
     const myCoursesPClassNames = "text-5xl font-semibold text-white mb-3"
     const userIsTrueAndHasCourses = user && userCourses.length > 0;
-
+    
     useEffect(() => {
         fetchUserCourses()
     }, []);
@@ -34,7 +34,7 @@ export default function MyCourses() {
     };
     return (
         <div className="w-screen px-8 bg-green-700 p-5 flex flex-col items-center">
-            <div className="w-full max-w-[805px] flex flex-col">
+            <div className="max-w-[805px] flex flex-col">
                 <p className={userIsTrueAndHasCourses ? myCoursesPClassNames : myCoursesPClassNames + " m-auto"}>Mina kurser</p>
                 <div className="flex flex-col gap-4  max-w-[805px] m-auto">
                     {userIsTrueAndHasCourses ? userCourses.map((course: ICourse) =>
