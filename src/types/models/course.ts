@@ -4,4 +4,7 @@ export interface ICourse {
   description: string;
   learnifierId: string;
   gameFormatId?: string;
+  playerCount: number;
+  trainerCount: number;
+  image: string;
 }
