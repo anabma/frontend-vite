@@ -1,6 +1,8 @@
 import TeamItem from "./TeamItem";
 
-export default function TeamList({ teams }: Props) {
+import { TeamListProps } from "@/types/models/team";
+
+export default function TeamList({ teams }: TeamListProps) {
   return (
     <ul className="flex flex-col gap-8">
       {teams.map((team) => (
