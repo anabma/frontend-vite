@@ -25,6 +25,7 @@ import AdminDashboard from "@/pages/dashboards/Admin";
 import SuperAdminDashboard from "@/pages/dashboards/SuperAdmin";
 import PageNotFound from "@/pages/PageNotFound";
 import Settings from "./pages/organization/Settings";
+import FreeMaterial from "@/pages/FreeMaterial";
 
 export const routes = [
   {
@@ -41,6 +42,14 @@ export const routes = [
       { path: "terms", element: <Terms /> },
       { path: "payment-page", element: <PaymentPage /> },
       { path: "payment-success", element: <PaymentSuccess /> },
+      { path: "login", element: <Login /> },
+      { path: "why", element: <Why /> },
+      { path: "organization/coaches", element: <Coaches /> },
+      { path: "organization/teams", element: <Teams /> },
+      { path: "superadmin/edit-courses", element: <EditCourses /> },
+      { path: "superadmin/edit-pages", element: <EditPages /> },
+      { path: "superadmin/organizations", element: <Organizations /> },
+      { path: "free-material", element: <FreeMaterial /> },
     ],
   },
   {

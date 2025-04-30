@@ -27,7 +27,7 @@ export default function Footer() {
         >
           Vår Spelarutbildningsplan
         </Link>
-        <Link color="foreground" href="/gratis-material" underline="hover">
+        <Link color="foreground" href="/free-material" underline="hover">
           Gratis material
         </Link>
       </div>
