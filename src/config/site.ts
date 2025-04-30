@@ -71,7 +71,7 @@ export const siteConfig = {
   } as SiteSection,
   superadminDashboard: {
     navItems: [
-      { label: "Dashboard", href: "/dashboard/superadmin" },
+      { label: "Dashboard", href: "/superadmin" },
       { label: "Föreningar", href: "/superadmin/organizations" },
       { label: "Ändra sidor", href: "/superadmin/edit-pages" },
       { label: "Ändra kurser", href: "/superadmin/edit-courses" },
