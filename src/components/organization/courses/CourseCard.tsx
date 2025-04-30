@@ -1,6 +1,8 @@
 import { useState } from "react";
 import AddCoachModal from "./AddCoachModal";
 import { Card, Button } from "@heroui/react";
+import EditDescriptionModal from "./EditDescriptionModal";
+
 interface Coach {
   id: string;
   name: string;
@@ -18,18 +20,26 @@ interface CourseCardProps {
 
 export default function CourseCard({
   title,
-  description,
+  description: initialDescription,
   playerCount,
   trainerCount,
   imageUrl,
   onManage,
 }: CourseCardProps) {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [selectedCoaches, setSelectedCoaches] = useState<Coach[]>([]);
+  const [description, setDescription] = useState(initialDescription);
+
 
   const handleAddCoaches = (selected: Coach[]) => {
     setSelectedCoaches(selected);
     setIsAddModalOpen(false);
+  };
+
+  const handleSaveDescription = (newDesc: string) => {
+    setDescription(newDesc);
+    setIsEditModalOpen(false);
   };
 
   return (
@@ -71,7 +81,11 @@ export default function CourseCard({
 
             {/* Knappar */}
             <div className="mt-4 flex flex-col md:flex-row gap-4">
-              <Button variant="bordered" className="w-full">
+              <Button
+                variant="bordered"
+                className="w-full"
+                onPress={() => setIsEditModalOpen(true)} // ✅ Det här gör att modalen visas
+              >
                 Ändra beskrivning
               </Button>
               <Button
@@ -105,6 +119,13 @@ export default function CourseCard({
         isOpen={isAddModalOpen}
         onClose={() => setIsAddModalOpen(false)}
         onAdd={handleAddCoaches}
+      />
+      {/* Modal: Ändra beskrivning */}
+      <EditDescriptionModal
+        isOpen={isEditModalOpen}
+        initialValue={description}
+        onClose={() => setIsEditModalOpen(false)}
+        onSave={handleSaveDescription}
       />
     </>
   );
