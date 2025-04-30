@@ -14,12 +14,12 @@ import {
 import CourseTeams from "./CourseTeams";
 import CourseCoaches from "./CourseCoaches";
 
-import { ICourse } from "@/types";
+import { IOrgCourse } from "@/types";
 
 interface CourseModalProps {
   isOpen: boolean;
   onClose: () => void;
-  course: ICourse | null;
+  course: IOrgCourse | null;
 }
 
 export default function CourseModal({
@@ -35,12 +35,12 @@ export default function CourseModal({
     <Modal isOpen={isOpen} onClose={onClose} size="5xl">
       <ModalContent>
         <ModalHeader>
-          <h2 className="text-xl font-bold">{course.name}</h2>
+          <h2 className="text-xl font-bold">{course.course.name}</h2>
           <button onClick={onClose} className="text-2xl font-bold">&times;</button>
         </ModalHeader>
 
         <ModalBody>
-          <p>{course.description}</p>
+          <p>{course.introText}</p>
 
           <Tabs
             selectedKey={activeTab}
