@@ -5,3 +5,8 @@ export interface ITrainingCard {
   link: string;
   progress: number;
 }
+
+export interface DescriptionEditorProps {
+  initialValue?: string;
+  onSave: (value: string) => void;
+}
