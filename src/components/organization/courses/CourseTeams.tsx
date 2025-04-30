@@ -1,21 +1,3 @@
-// import { useState } from "react";
-
-// const teams = [
-//   { name: "Flickor 2018", coaches: "Börje Thoresson, Linnéa Walldén" },
-//   { name: "Pojkar 2017", coaches: "Anders Svensson, Emma Olsson" },
-// ];
-
-// export default function CourseTeams() {
-//   return (
-//     <>
-//       <h2>Lag</h2>
-//       {teams.map((team) => (
-//         <p key={team.name}>{team.name}</p>
-//       ))}
-//     </>
-//   );
-// }
-
 import { useState } from "react";
 
 const teams = [
@@ -33,6 +15,11 @@ export default function CourseTeams() {
       team.coaches.toLowerCase().includes(lowerSearch)
     );
   });
+
+  const handleSave = () => {
+    console.log("Spara klickad! Just nu filtrerade lag:", filteredTeams);
+    alert("Lag sparade (simulerat)!");
+  };
 
   return (
     <div className="space-y-4">
@@ -57,10 +44,20 @@ export default function CourseTeams() {
             key={team.name}
             className="border rounded-lg p-4 flex justify-between items-center"
           >
-            <div>
-              <p className="font-semibold text-base">{team.name}</p>
-              <p className="text-sm text-gray-600">{team.coaches}</p>
+            {/* Vänster: ikon + laginfo */}
+            <div className="flex items-center gap-3">
+              {/* Ikon */}
+              <div className="bg-gray-100 p-2 rounded-full">
+                ⚽️
+              </div>
+              {/* Laginfo */}
+              <div>
+                <p className="font-semibold text-base">{team.name}</p>
+                <p className="text-sm text-gray-600">{team.coaches}</p>
+              </div>
             </div>
+
+            {/* Hantera-knapp */}
             <button className="border border-gray-300 px-3 py-1 rounded-md text-sm">
               Hantera lag
             </button>

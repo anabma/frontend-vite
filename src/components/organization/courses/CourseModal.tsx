@@ -36,6 +36,7 @@ export default function CourseModal({
       <ModalContent>
         <ModalHeader>
           <h2 className="text-xl font-bold">{course.name}</h2>
+          <button onClick={onClose} className="text-2xl font-bold">&times;</button>
         </ModalHeader>
 
         <ModalBody>
