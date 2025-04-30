@@ -1,8 +1,9 @@
+import { useEffect, useState } from "react";
+
 import Hero from "@/components/layout/Hero";
 import heroImage from "@/assets/images/emilio-garcia-AWdCgDDedH0-unsplash.jpg";
 import Section from "@/components/layout/Section";
 import FreeMaterialCard from "@/components/FreeMaterialCard";
-import { useEffect, useState } from "react";
 import { IDocumentsProps } from "@/types/models/free-material";
 
 export default function Page() {
@@ -17,16 +18,20 @@ export default function Page() {
             "Content-Type": "application/json",
           },
         });
+
         if (response.ok) {
-          const data  = await response.json();
-          console.log("Data: ", data);
-          setDocument(data)
+          const data = await response.json();
+
+          setDocument(data);
         }
-      } catch(error) {
-          console.error("Error: ", error);
-    }}
-    fetchDocuments()
-  }, [])
+      } catch (error) {
+        console.error("Error: ", error);
+      }
+    };
+
+    fetchDocuments();
+  }, []);
+
   return (
     <div>
       <Hero
@@ -50,11 +55,16 @@ export default function Page() {
       </Hero>
       <Section className=" flex flex-col gap-4">
         <ul className="flex flex-col gap-5">
-        {document.map(doc => (
-          <li>
-          <FreeMaterialCard title={doc.title} description={doc.description} fileURL={doc.fileURL} />
-          </li>
-        ))}
+          {document.map((doc) => (
+            <li key={doc.id}>
+              <FreeMaterialCard
+                title={doc.title}
+                description={doc.description}
+                fileURL={doc.fileURL}
+                id={doc.id}
+              />
+            </li>
+          ))}
         </ul>
       </Section>
     </div>
