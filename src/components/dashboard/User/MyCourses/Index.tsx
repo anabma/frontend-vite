@@ -2,6 +2,7 @@ import useUserStore from "@/store/useUserStore";
 import CourseCard from "../CourseCard";
 import { useEffect, useState } from "react";
 import { ICourse } from "@/types";
+import CreateOrgCourse from "@/components/testing/CreateOrgCourse";
 
 export default function MyCourses() {
     const { user } = useUserStore();
@@ -42,6 +43,7 @@ export default function MyCourses() {
                         : <p className="text-white text-2xl">Du har för tillfället inga kurser tillgängliga. <br />Vänligen kontakta din föreningsadministratör.</p>}
                 </div>
             </div>
+            <CreateOrgCourse />
         </div>
     )
 }
