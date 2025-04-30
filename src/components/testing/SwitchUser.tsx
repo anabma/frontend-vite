@@ -46,7 +46,7 @@ export default function SwitchUser() {
         const superAdminData = await fetchUser("superadmin");
 
         setUser(superAdminData);
-        navigate("/dashboard/superadmin");
+        navigate("/superadmin");
         break;
       case "guest":
       default:
