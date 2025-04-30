@@ -1,8 +1,16 @@
+import { ISeat } from "./seat";
+import { ITrainer } from "./trainer";
+
 export interface IOrganization {
+  id: string;
   name: string;
-  logo: string;
-  colors: string[];
-  intoText: string;
+  subscription?: {
+    id: string;
+    seatLimit: number;
+    status: boolean;
+  } | null;
+  seats: ISeat[];
+  users: ITrainer[];
 }
 
 export interface Organization {
