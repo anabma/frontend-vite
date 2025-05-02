@@ -1,3 +1,4 @@
+import { IUser } from "./user";
 import { ISeat } from "./seat";
 import { ITrainer } from "./trainer";
 
@@ -11,6 +12,9 @@ export interface IOrganization {
   } | null;
   seats: ISeat[];
   users: ITrainer[];
+  owner: IUser;
+  logo: string;
+  introText: string;
 }
 
 export interface Organization {

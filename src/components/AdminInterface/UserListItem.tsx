@@ -1,5 +1,7 @@
 import { Button } from "@heroui/react";
 
+import { ITeam } from "@/types";
+
 export default function UserListItem({
   name,
   email,

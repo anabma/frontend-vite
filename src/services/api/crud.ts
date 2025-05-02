@@ -5,6 +5,7 @@ import {
   Id,
   Entity,
   PaginatedResponse,
+  EntityResponse,
   FetchListOptions,
   FetchByIdOptions,
   CreateOptions,
@@ -75,10 +76,10 @@ export function createFetchByIdHook<T extends Entity>(
   resource: string,
   queryKeyPrefix: string = resource,
 ) {
-  return (id: Id, options?: FetchByIdOptions<T>) => {
-    return useQuery<T, Error>({
+  return (id: Id, options?: FetchByIdOptions<EntityResponse<T>>) => {
+    return useQuery<EntityResponse<T>, Error, EntityResponse<T>>({
       queryKey: [queryKeyPrefix, id],
-      queryFn: () => apiClient<T>(`${resource}/${id}`),
+      queryFn: () => apiClient<EntityResponse<T>>(`${resource}/${id}`),
       ...options,
     });
   };

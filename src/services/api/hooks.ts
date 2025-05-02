@@ -36,15 +36,32 @@ export interface ApiHooks<T extends Entity, TInput = Omit<T, "id">> {
  * This factory function generates a collection of custom hooks that handle common
  * data fetching and mutation patterns, using React Query and a consistent API structure.
  *
+ * All hooks are preconfigured with the appropriate resource path and query client,
+ * and return standardized React Query results that match the operation type.
+ *
  * @example
  * // Create team-specific API hooks
  * const teamApiHooks = createApiHooks<Team>('teams', queryClient);
  *
- * // Usage in components
- * function TeamsList() {
- *   const { data, isLoading } = teamApiHooks.useList({ gender: 'Pojkar' });
- *   // ...
- * }
+ * // Usage in components:
+ *
+ * // Fetch list with filters
+ * const { data, isLoading } = teamApiHooks.useList({ gender: 'Pojkar' });
+ *
+ * // Fetch single entity by ID
+ * const { data: team } = teamApiHooks.useById('team-123');
+ *
+ * // Create new entity
+ * const { mutate: createTeam } = teamApiHooks.useCreate();
+ * createTeam({ name: 'New Team', year: 2023 });
+ *
+ * // Update entity
+ * const { mutate: updateTeam } = teamApiHooks.useUpdate();
+ * updateTeam({ id: 'team-123', data: { name: 'Updated Name' } });
+ *
+ * // Delete entity
+ * const { mutate: deleteTeam } = teamApiHooks.useDelete();
+ * deleteTeam('team-123');
  */
 export function createApiHooks<T extends Entity, TInput = Omit<T, "id">>(
   resource: string,

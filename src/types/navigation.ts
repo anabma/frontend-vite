@@ -14,6 +14,7 @@ export interface SiteHeaderNavItem {
   variant?: NavItemVariant;
   children?: SiteHeaderNavItem[];
   alignment?: NavItemAlignment;
+  showOnMobile?: boolean;
 }
 
 export interface SiteSection {

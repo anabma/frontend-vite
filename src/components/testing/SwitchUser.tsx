@@ -32,14 +32,14 @@ export default function SwitchUser() {
         const userData = await fetchUser("user");
 
         setUser(userData);
-        navigate("/dashboard/user");
+        navigate("/dashboard");
 
         break;
       case "admin":
         const adminData = await fetchUser("admin");
 
         setUser(adminData);
-        navigate("/dashboard/admin");
+        navigate("/dashboard");
 
         break;
       case "superadmin":

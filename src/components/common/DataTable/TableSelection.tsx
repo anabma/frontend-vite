@@ -4,6 +4,19 @@ import { Icon } from "@iconify/react";
 
 import { TableSelectionProps } from "./types";
 
+/**
+ * TableSelection component for DataTable
+ *
+ * Displays a selection bar that appears when table rows are selected, showing
+ * how many items are currently selected and providing action buttons for
+ * bulk operations on the selected items.
+ *
+ * The component handles two selection modes:
+ * - "all" selection: when all items in the table are selected
+ * - partial selection: when a specific set of items is selected
+ *
+ * @template T - The type of data items that can be selected
+ */
 export default function TableSelection<T>({
   selectedKeys,
   selectionActions,

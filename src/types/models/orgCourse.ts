@@ -1,6 +1,9 @@
+import { ICourse } from "./course";
+
 export interface IOrgCourse {
-    id: string;
-    introText: string;
-    courseId: string;
-    organizationId?: string;
+  id: string;
+  introText: string;
+  courseId: string;
+  course: ICourse;
+  organizationId?: string;
 }
