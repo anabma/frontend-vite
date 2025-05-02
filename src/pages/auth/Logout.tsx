@@ -12,7 +12,7 @@ export default function LogoutPage() {
 
     const timeout = setTimeout(() => {
       navigate("/");
-    }, 1500);
+    }, 500);
 
     return () => clearTimeout(timeout);
   }, [clearUser, navigate]);

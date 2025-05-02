@@ -7,7 +7,7 @@ export const siteConfig = {
   frontPage: {
     navItems: [
       { label: "Vår spelarutbildningsplan", href: "/spelarutbildningsplan" },
-      { label: "Frågor & Svar", href: "/fragor-svar" },
+      { label: "Frågor & Svar", href: "/faq" },
       { label: "Kom igång", href: "/register", alignment: "right" },
       {
         label: "Logga in",
@@ -18,14 +18,14 @@ export const siteConfig = {
     ],
     mobileNavItems: [
       { label: "Vår spelarutbildningsplan", href: "/spelarutbildningsplan" },
-      { label: "Frågor & Svar", href: "/fragor-svar" },
+      { label: "Frågor & Svar", href: "/faq" },
       { label: "Kom igång", href: "/register" },
       { label: "Logga in", href: "/login" },
     ],
   } as SiteSection,
   userDashboard: {
     navItems: [
-      { label: "Dashboard", href: "/dashboard/user" },
+      { label: "Dashboard", href: "/dashboard" },
       { label: "Namn", variant: "welcome-user", alignment: "right" },
       {
         label: "Inställningar",
@@ -40,18 +40,18 @@ export const siteConfig = {
       },
     ],
     mobileNavItems: [
-      { label: "Dashboard", href: "/dashboard/user" },
+      { label: "Dashboard", href: "/dashboard" },
       { label: "Inställningar", href: "/my-account/settings" },
       { label: "Logga ut", href: "/logout", variant: "danger" },
     ],
   } as SiteSection,
   adminDashboard: {
     navItems: [
-      { label: "Dashboard", href: "/dashboard/admin" },
+      { label: "Dashboard", href: "/dashboard" },
       { label: "Våra tränare", href: "/organization/coaches" },
       { label: "Våra lag", href: "/organization/teams" },
       { label: "Kurser", href: "/organization/courses" },
-      { label: "Namn", variant: "welcome-user", alignment: "right" },
+      { label: "Namn", variant: "welcome-user", alignment: "right", showOnMobile: false },
       {
         label: "Inställningar",
         href: "#",
@@ -73,9 +73,16 @@ export const siteConfig = {
     navItems: [
       { label: "Dashboard", href: "/superadmin" },
       { label: "Föreningar", href: "/superadmin/organizations" },
-      { label: "Ändra sidor", href: "/superadmin/edit-pages" },
-      { label: "Ändra kurser", href: "/superadmin/edit-courses" },
-      { label: "Namn", variant: "welcome-user", alignment: "right" },
+      { label: "Namn", variant: "welcome-user", alignment: "right", showOnMobile: false },
+      {
+        label: "Hantera",
+        href: "#",
+        variant: "dropdown",
+        children: [
+          { label: "Startsidan", href: "/superadmin/edit-pages" },
+          { label: "Kurser", href: "/superadmin/edit-courses" },
+        ],
+      },
       {
         label: "Inställningar",
         href: "#",

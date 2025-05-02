@@ -1,7 +1,7 @@
 import { Outlet } from "react-router-dom";
 
-import Header from "@/components/site/SiteHeader";
-import Footer from "@/components/site/SiteFooter";
+import Header from "@/components/layout/SiteHeader";
+import Footer from "@/components/layout/SiteFooter";
 
 export default function Layout() {
   return (

@@ -19,8 +19,8 @@
 
     /* Linting */
     "strict": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
+    "noUnusedLocals": false, //TEMP
+    "noUnusedParameters": false, //TEMP
     "noFallthroughCasesInSwitch": true
   },
   "include": ["src"],

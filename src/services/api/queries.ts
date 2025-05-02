@@ -1,7 +1,7 @@
 import { UseQueryOptions, useQuery } from "@tanstack/react-query";
 
 import apiClient from "./client";
-import { PaginatedResponse } from "./types";
+import { PaginatedResponse, EntityResponse } from "./types";
 
 /**
  * Options for creating a query with parameters
@@ -26,10 +26,8 @@ export interface CreateParameterizedQueryOptions<
 /**
  * Creates a hook for fetching data with parameterized queries
  *
- * @template T - The response data type
- * @template TParams - The query parameters type
- * @param options - Configuration options for the parameterized query
- * @returns A hook that takes parameters and React Query options
+ * This function generates a custom query hook that handles URL parameter building,
+ * query key management, and automatic query enabling/disabling based on params.
  *
  * @example
  * // Create a hook for fetching teams by organization
@@ -102,22 +100,8 @@ export function createParameterizedQuery<
  * Creates a hook for fetching data with a single parameter query
  *
  * Simplified version for cases where you just need to filter by one parameter.
- * This is a more concise alternative to createParameterizedQuery when you only
- * need to query by a single value. The hook automatically extracts and returns
- * the data array from paginated responses, handling empty responses safely.
- *
- * @template T - The entity type contained in the response data array
- * @template K - The parameter name (must be a string literal type)
- * @template V - The parameter value type
- *
- * @param options - Configuration options
- * @param options.resource - The API resource path (e.g., 'teams', 'users')
- * @param options.paramName - The name of the query parameter to use
- * @param options.queryKeyPrefix - The prefix for React Query's cache key (string or array)
- * @param options.select - Optional custom selector to transform the response before returning
- *
- * @returns A hook that accepts a parameter value and React Query options, and returns
- *          an array of T (always returns an array, empty if no results)
+ * The hook automatically handles undefined/null parameter values and returns
+ * an empty array when the parameter is not provided.
  *
  * @example
  * // Create a hook for fetching teams by organization ID
@@ -130,66 +114,96 @@ export function createParameterizedQuery<
  * // Use in a component
  * function TeamList() {
  *   const orgId = '123';
- *   const { data: teams, isLoading } = useTeamsByOrganization(orgId);
+ *   const { data, isLoading } = useTeamsByOrganization(orgId);
  *
  *   if (isLoading) return <div>Loading...</div>;
  *
- *   // teams is guaranteed to be an array (never undefined)
+ *   // data.data is guaranteed to be an array (never undefined)
  *   return (
  *     <ul>
- *       {teams.map(team => (
+ *       {data.data.map(team => (
  *         <li key={team.id}>{team.name}</li>
  *       ))}
  *     </ul>
  *   );
  * }
  */
-export function createSingleParamQuery<T, K extends string, V>(options: {
+export function createSingleParamQuery<
+  T,
+  ParamName extends string,
+  ParamType = string | undefined,
+>({
+  resource,
+  paramName,
+  queryKeyPrefix = [resource],
+  select,
+  endpointBuilder,
+  enabled = () => true,
+}: {
   resource: string;
-  paramName: K;
-  queryKeyPrefix?: string | readonly string[];
-  select?: (data: PaginatedResponse<T>) => any;
+  paramName: ParamName;
+  queryKeyPrefix?: readonly unknown[];
+  select?: (data: any) => any;
+  endpointBuilder?: (
+    resource: string,
+    paramName: string,
+    value: ParamType,
+  ) => string;
+  enabled?: (params: Record<ParamName, ParamType>) => boolean;
 }) {
-  const { resource, paramName, queryKeyPrefix = resource, select } = options;
+  return (
+    paramValue: ParamType,
+    options?: Omit<
+      UseQueryOptions<
+        EntityResponse<T[]>,
+        Error,
+        EntityResponse<T[]>,
+        readonly unknown[]
+      >,
+      "queryKey" | "queryFn"
+    >,
+  ) => {
+    // Create params object for use in enabled function
+    const params = { [paramName]: paramValue } as Record<ParamName, ParamType>;
 
-  return (value: V | undefined, queryOptions?: any) => {
-    // Build the query key based on prefix type
-    const queryKey =
-      typeof queryKeyPrefix === "string"
-        ? [queryKeyPrefix, paramName, value ?? null]
-        : [...queryKeyPrefix, value ?? null];
+    // Determine if the query should run
+    const isQueryEnabled =
+      paramValue !== undefined &&
+      paramValue !== null &&
+      enabled(params) &&
+      options?.enabled !== false;
 
-    // Build endpoint
-    const endpoint = value ? `${resource}?${paramName}=${value}` : resource;
+    // Safe string conversion for valid values
+    const transformedParam =
+      paramValue != null ? String(paramValue) : undefined;
 
-    return useQuery<PaginatedResponse<T>, Error, T[]>({
+    const queryKey = [
+      ...queryKeyPrefix,
+      { [paramName]: transformedParam },
+    ] as const;
+
+    // Use custom endpoint builder if provided, otherwise use default
+    const endpoint = endpointBuilder
+      ? endpointBuilder(resource, paramName, paramValue)
+      : paramValue != null // Only add param to URL if it exists
+        ? `${resource}?${paramName}=${encodeURIComponent(String(paramValue))}`
+        : resource;
+
+    return useQuery<EntityResponse<T[]>, Error, EntityResponse<T[]>>({
       queryKey,
-      queryFn: () => apiClient<PaginatedResponse<T>>(endpoint),
-      enabled: !!value,
-      // Specify that this select function returns T[]
-      select: (data: PaginatedResponse<T>): T[] => {
-        // First apply the custom selector if provided
-        const selectedData = select ? select(data) : data;
-
-        // Then ensure it's safe to use - if it's an array return it, otherwise empty array
-        if (Array.isArray(selectedData)) {
-          return selectedData as T[];
+      queryFn: async () => {
+        // Only fetch if paramValue is provided
+        if (paramValue == null) {
+          return { data: [] } as EntityResponse<T[]>;
         }
 
-        // If it has a data property that's an array, return that
-        if (
-          selectedData &&
-          typeof selectedData === "object" &&
-          "data" in selectedData &&
-          Array.isArray(selectedData.data)
-        ) {
-          return selectedData.data as T[];
-        }
-
-        // Fallback to empty array
-        return [] as T[];
+        return apiClient<EntityResponse<T[]>>(endpoint);
       },
-      ...queryOptions,
+      // Control if query runs
+      enabled: isQueryEnabled,
+      // Only use custom selector if provided
+      select: select || undefined,
+      ...options,
     });
   };
 }

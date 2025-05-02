@@ -2,6 +2,15 @@ import { Pagination } from "@heroui/react";
 
 import { TablePaginationProps } from "./types";
 
+/**
+ * TablePagination component for DataTable
+ *
+ * Renders pagination controls at the bottom of a data table along with
+ * selection status information when items are selected.
+ *
+ * Provides navigation between table pages and displays how many items are
+ * currently selected out of the total available.
+ */
 export default function TablePagination({
   page,
   pages,
@@ -11,7 +20,7 @@ export default function TablePagination({
   selectionMode,
 }: TablePaginationProps) {
   return (
-    <div className="py-2 px-2 flex justify-between items-center">
+    <div className="py-2 px-2 flex flex-col sm:flex-row justify-between items-center">
       <Pagination
         showControls
         color="primary"
@@ -21,7 +30,7 @@ export default function TablePagination({
         onChange={setPage}
       />
       {selectionMode !== "none" && (
-        <span className="text-small text-default-400">
+        <span className="text-small text-default-400 mt-2 sm:mt-0">
           {selectedKeys === "all"
             ? "Allt är markerat"
             : `${selectedKeys.size} av ${itemCount} markerade`}

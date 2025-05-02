@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   Navbar,
   NavbarContent,
@@ -25,6 +26,7 @@ export default function SiteHeader({
   navType = "auto",
 }: SiteHeaderProps) {
   const { navItems, mobileNavItems } = useNavigation(navType);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const bgClass = `bg-${bg}`;
 
@@ -34,6 +36,8 @@ export default function SiteHeader({
       position="sticky"
       isBlurred={false}
       className={clsx("site-header", bgClass, className)}
+      isMenuOpen={isMenuOpen}
+      onMenuOpenChange={setIsMenuOpen}
     >
       <NavbarContent className="basis-1/5 sm:basis-full" justify="start">
         <NavbarBrand as="li" className="gap-3 max-w-fit">
@@ -53,7 +57,10 @@ export default function SiteHeader({
         <NavbarMenuToggle />
       </NavbarContent>
 
-      <MobileNav mobileNavItems={mobileNavItems} />
+      <MobileNav
+        mobileNavItems={mobileNavItems}
+        onLinkClick={() => setIsMenuOpen(false)}
+      />
     </Navbar>
   );
 }

@@ -48,6 +48,16 @@ class ApiError extends Error {
  *   method: 'POST',
  *   body: { name: 'John Doe', email: 'john@example.com' }
  * });
+ *
+ * @example
+ * // Handle errors
+ * try {
+ *   const data = await apiClient('endpoint');
+ * } catch (error) {
+ *   if (error instanceof ApiError) {
+ *     console.error(`API Error ${error.status}: ${error.message}`);
+ *   }
+ * }
  */
 async function apiClient<T>(
   endpoint: string,

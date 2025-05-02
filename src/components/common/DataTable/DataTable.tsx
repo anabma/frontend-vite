@@ -15,6 +15,14 @@ import { defaultFilterFunction, defaultSortFunction } from "./utils";
 import TableHeaderComponent from "./TableHeader";
 import TablePagination from "./TablePagination";
 
+/**
+ * A generic data table component that provides common table functionality
+ * including sorting, filtering, pagination, and selection.
+ *
+ * This component wraps the Hero UI Table with additional features for enterprise use cases.
+ *
+ * @template T - The type of data items to be displayed in the table
+ */
 export default function DataTable<T extends Record<string, any>>({
   items,
   columns,
@@ -28,6 +36,7 @@ export default function DataTable<T extends Record<string, any>>({
   loadingContent = "Laddar innehåll...",
   filterFunction,
   sortFunction,
+  filterSelects,
   actionButtons,
   onSelectionChange,
   isLoading = false,
@@ -38,11 +47,13 @@ export default function DataTable<T extends Record<string, any>>({
   const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set([]));
   const [rowsPerPage, setRowsPerPage] = useState(initialRowsPerPage);
   const [sortDescriptor, setSortDescriptor] = useState<SortDescriptor>(
-    initialSortDescriptor,
+    initialSortDescriptor
   );
   const [page, setPage] = useState(1);
 
-  // Handle selection change
+  /**
+   * Updates the selected rows and notifies parent components of the selection change
+   */
   const handleSelectionChange = (keys: Selection) => {
     setSelectedKeys(keys);
     if (onSelectionChange) {
@@ -50,7 +61,9 @@ export default function DataTable<T extends Record<string, any>>({
     }
   };
 
-  // Filter items based on search query
+  /**
+   * Filters items based on the current search query
+   */
   const filteredItems = useMemo(() => {
     if (!filterValue.trim()) return items;
 
@@ -58,11 +71,13 @@ export default function DataTable<T extends Record<string, any>>({
     return items.filter((item) =>
       filterFunction
         ? filterFunction(item, filterValue)
-        : defaultFilterFunction(item, filterValue),
+        : defaultFilterFunction(item, filterValue)
     );
   }, [items, filterValue, filterFunction]);
 
-  // Handle pagination
+  /**
+   * Calculates pagination and slices the filtered items for the current page
+   */
   const pages = Math.ceil(filteredItems.length / rowsPerPage);
   const paginatedItems = useMemo(() => {
     const start = (page - 1) * rowsPerPage;
@@ -71,7 +86,9 @@ export default function DataTable<T extends Record<string, any>>({
     return filteredItems.slice(start, end);
   }, [page, filteredItems, rowsPerPage]);
 
-  // Handle sorting
+  /**
+   * Sorts the paginated items based on the current sort descriptor
+   */
   const sortedItems = useMemo(() => {
     if (!sortDescriptor.column) return paginatedItems;
 
@@ -81,22 +98,28 @@ export default function DataTable<T extends Record<string, any>>({
       : defaultSortFunction([...paginatedItems], sortDescriptor);
   }, [sortDescriptor, paginatedItems, sortFunction]);
 
-  // Handle rows per page change
+  /**
+   * Handles changes to the number of rows per page
+   */
   const onRowsPerPageChange = useCallback(
     (e: React.ChangeEvent<HTMLSelectElement>) => {
       setRowsPerPage(Number(e.target.value));
       setPage(1);
     },
-    [],
+    []
   );
 
-  // Handle search input change
+  /**
+   * Handles changes to the search input, resets to first page
+   */
   const onSearchChange = useCallback((value: string) => {
     setFilterValue(value);
     setPage(1);
   }, []);
 
-  // Render cell content based on column
+  /**
+   * Renders a cell's content based on column definition and item data
+   */
   const renderCell = useCallback(
     (item: T, columnKey: React.Key) => {
       // First check if the column has a custom renderer
@@ -120,19 +143,23 @@ export default function DataTable<T extends Record<string, any>>({
 
       return String(value);
     },
-    [columns],
+    [columns]
   );
 
-  // Get selected items based on keys
+  /**
+   * Retrieves the currently selected items based on selected keys
+   */
   const selectedItems = useMemo(() => {
     if (selectedKeys === "all") return items;
 
     return items.filter((item) =>
-      (selectedKeys as Set<React.Key>).has(getRowKey(item)),
+      (selectedKeys as Set<React.Key>).has(getRowKey(item))
     );
   }, [items, selectedKeys, getRowKey]);
 
-  // Clear selection handler
+  /**
+   * Clears the current selection
+   */
   const handleClearSelection = useCallback(() => {
     setSelectedKeys(new Set());
   }, []);
@@ -158,6 +185,7 @@ export default function DataTable<T extends Record<string, any>>({
             rowsPerPage={rowsPerPage}
             filteredItemsCount={filteredItems.length}
             actionButtons={actionButtons}
+            filterSelects={filterSelects}
             searchPlaceholder={searchPlaceholder}
             setFilterValue={setFilterValue}
             selectedKeys={selectedKeys}
