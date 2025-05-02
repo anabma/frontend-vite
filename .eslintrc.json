@@ -87,12 +87,12 @@
       }
     ],
     "react/self-closing-comp": "warn",
-    "react/jsx-sort-props": [
+    "react/jsx-sort-props":[
       "warn",
       {
         "callbacksLast": true,
         "shorthandFirst": true,
-        "noSortAlphabetically": false,
+        "noSortAlphabetically": true,
         "reservedFirst": true
       }
     ],
