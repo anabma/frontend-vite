@@ -1,14 +1,20 @@
+import { IUser } from "./user";
+
 export interface ITeam {
   id: string;
   year: number;
   gender: string;
   organizationID: string;
+  coaches: IUser[];
+  format?: GameFormat;
 }
 
-export interface TeamItemProps {
-  team: ITeam;
+interface GameFormat {
+  id: string;
+  name: string;
+  ages: number[];
 }
 
-export interface TeamListProps {
+export interface TeamTableProps {
   teams: ITeam[];
 }

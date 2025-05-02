@@ -1,74 +1,32 @@
-import { Button } from "@heroui/react";
-import { Select, SelectItem } from "@heroui/react";
-import { useEffect, useState } from "react";
-
-import { ITeam } from "@/types";
+import useUserStore from "@/store/useUserStore";
 import Section from "@/components/layout/Section";
-import TeamList from "@/components/TeamInterface/TeamList";
+import TeamTable from "@/components/organization/team/TeamTable";
+import { useApi } from "@/services/useApi";
 
 export default function TeamPage() {
-  const [teams, setTeams] = useState<ITeam[]>([]);
-  const [selectedGender, setSelectedGender] = useState<string | null>(null);
+  const { user } = useUserStore();
+  const api = useApi();
+  const orgId = user?.organization?.id;
 
-  useEffect(() => {
-    const fetchTeams = async () => {
-      try {
-        const response = await fetch(`http://localhost:3000/teams/`, {
-          method: "GET",
-          headers: {
-            "Content-Type": "application/json",
-          },
-        });
+  const {
+    data: teams,
+    isLoading,
+    isError,
+    error,
+  } = api.teams.useByOrganization(orgId);
 
-        if (response.ok) {
-          const { data } = await response.json();
+  if (!orgId) return <Section>Föreningen kunde inte hittas.</Section>;
 
-          console.log("Data: ", data);
-          setTeams(data.slice(0, 20));
-        }
-      } catch (error) {
-        console.error("Error: ", error);
-      }
-    };
-
-    fetchTeams();
-  }, []);
-
-  const filteredTeams = selectedGender
-    ? teams.filter((team) => team.gender === selectedGender)
-    : teams;
+  if (isLoading) return <Section>Laddar lag...</Section>;
+  if (isError) return <Section>Fel: {error.message}</Section>;
 
   return (
     <Section>
-      <h1>Hammarby IK</h1>
-      <div className="flex gap-4">
-        <Button
-          className={
-            selectedGender === "Pojkar" ? "bg-blue-500 text-white" : ""
-          }
-          onPress={() => setSelectedGender("Pojkar")}
-        >
-          Pojkar
-        </Button>
-        <Button
-          className={
-            selectedGender === "Flickor" ? "bg-blue-500 text-white" : ""
-          }
-          onPress={() => setSelectedGender("Flickor")}
-        >
-          Flickor
-        </Button>
-      </div>
-      <Select className="max-w-xs" label="Ålder" placeholder="Välj ålder">
-        <SelectItem>2011</SelectItem>
-        <SelectItem>2012</SelectItem>
-        <SelectItem>2013</SelectItem>
-        <SelectItem>2014</SelectItem>
-      </Select>
+      <h1 className="mb-0">Våra lag</h1>
+      <p className="mb-4 font-bold">{user?.organization?.name}</p>
 
       <div className="flex">
-        <TeamList teams={filteredTeams} />
-        <TeamList teams={filteredTeams} />
+        <TeamTable teams={teams} />
       </div>
     </Section>
   );
