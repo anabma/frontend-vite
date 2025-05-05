@@ -5,7 +5,7 @@ import { ICourse } from "@/types";
 
 
 export default function CreateOrgCourse() {
-    const [courses, setCourses] = useState<[] | ICourse[]>([]);
+    const [courses, setCourses] = useState<[] | string[]>([]);
     const { user } = useUserStore();
     const randomIndex = Math.floor(Math.random() * courses.length);
     const selectedItem = courses[randomIndex];
@@ -17,7 +17,7 @@ export default function CreateOrgCourse() {
     const fetchCourses = async () => {
         try {
             const response = await fetch(
-                `http://localhost:3000/courses`,
+                `http://localhost:3000/orgcourses/courses/${user?.organization?.id}`,
                 {
                     method: "GET",
                     headers: {
@@ -27,52 +27,35 @@ export default function CreateOrgCourse() {
             );
             if (response.ok) {
                 const { data } = await response.json();
-                const courseIds = data.map((course: ICourse) => course.id)
-                setCourses(courseIds);
+                
+                const courseIds = data.map((course: ICourse) => course.id);
+                console.log("fetchade kurser som org har tillgång till", courseIds)
+                setCourses(courseIds)
             }
         } catch (error) {
             console.error("Error: ", error);
         }
     }
-    const addCourse = async (): Promise<void> => {
+    const assignUserToCourses = async (CourseId: string) => {
+        setCourses(courses.filter(course => course !== CourseId))
         try {
-            const response = await fetch("http://localhost:3000/orgcourses", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                credentials: "include",
-                body: JSON.stringify({
-                    courseId: selectedItem,
-                    organizationId: user?.organizationId,
-                    introText: "Hello introtext Lorem"
-                }),
-            });
-            if (response.ok) {
-                const { data } = await response.json();
-                const createdCourseId = data.id;
-                await assignUserToCourses(createdCourseId);
-                setCourses(prev => prev.filter((_, idx) => idx !== randomIndex));
-            }
-        } catch (error) {
-            console.error("Error: ", error);
-        }
-    }
-    const assignUserToCourses = async (newCourseId: string) => {
-        try {
-            const response = await fetch(`http://localhost:3000/orgcourses/${newCourseId}`, {
+            const response = await fetch(`http://localhost:3000/orgcourses/course/${CourseId}`, {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json",
                 },
                 credentials: "include",
                 body: JSON.stringify({
-                    introText: "loremlorem",
-                    assignedUserIds: [user!.id]
+                    user
                 }),
             });
+
+            const { data } = await response.json();
+
             if (response.ok) {
-                const { data } = await response.json();
+                console.log(data)
+            } else {
+                console.log(data)
             }
         } catch (error) {
             console.error("Error: ", error);
@@ -82,10 +65,9 @@ export default function CreateOrgCourse() {
 
     return (
         <>
-            <p className="text-white">Skapa en OrgCourse med en random kurs och lägg till den på inloggad user<br />logga ut och in igen för att se korten</p>
+            <p className="text-white">Lägger till en random kurs i den inloggade användarens OrgCourse array.<br />logga ut och in igen för att se korten</p>
             <Button onPress={() => {
-                addCourse();
-                console.log(courses)
+                (courses.length > 0 ? assignUserToCourses(selectedItem) : console.log("Användaren har redan tillgång till alla kurser!"))
             }}>
                 Add
             </Button>
