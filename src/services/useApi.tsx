@@ -4,6 +4,7 @@ import { createTeamApiHooks } from "./api/entities/teams";
 import { createOrgApiHooks } from "./api/entities/organizations";
 import { createOrgcourseApiHooks } from "./api/entities/orgcourses";
 import { createCourseApiHooks } from "./api/entities/courses";
+import { createUserApiHooks } from "./api/entities/users";
 
 /**
  * Custom hook that provides access to all API services in the application
@@ -51,6 +52,6 @@ export function useApi() {
     courses: createCourseApiHooks(queryClient),
     organizations: createOrgApiHooks(queryClient),
     orgcourses: createOrgcourseApiHooks(queryClient),
-    // users: createUserApiHooks(queryClient),
+    users: createUserApiHooks(queryClient),
   };
 }

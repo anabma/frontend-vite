@@ -76,10 +76,22 @@ export function createFetchByIdHook<T extends Entity>(
   resource: string,
   queryKeyPrefix: string = resource,
 ) {
-  return (id: Id, options?: FetchByIdOptions<EntityResponse<T>>) => {
+  return (
+    id: Id | undefined,
+    options?: FetchByIdOptions<EntityResponse<T>>,
+  ) => {
     return useQuery<EntityResponse<T>, Error, EntityResponse<T>>({
       queryKey: [queryKeyPrefix, id],
-      queryFn: () => apiClient<EntityResponse<T>>(`${resource}/${id}`),
+      queryFn: () => {
+        // Prevent making the API call if id is undefined
+        if (id === undefined) {
+          throw new Error(`${resource} ID is required`);
+        }
+
+        return apiClient<EntityResponse<T>>(`${resource}/${id}`);
+      },
+      // Don't run the query if id is undefined
+      enabled: id !== undefined && options?.enabled !== false,
       ...options,
     });
   };
