@@ -33,8 +33,8 @@ export default function WelcomeMessage() {
     <Section section>
       <h1>{org.name}</h1>
       <div>
-        <img alt="deras logga" src={org.logo} />
-        <p>{org.introText}</p>
+        <img alt="deras logga" src={org.profile.logo} />
+        <p>{org.profile.introText}</p>
       </div>
     </Section>
   );
