@@ -15,7 +15,7 @@ export default function Page() {
           <AvailibleSeats />
         </div>
       </Section>
-      <Section className="bg-green-700">
+      <Section className="bg-primary">
         <h2 className="text-white text-3xl sm:text-5xl mb-8">
           Betalningsmetod
         </h2>

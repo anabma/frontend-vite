@@ -12,6 +12,8 @@ import FeatureCard from "@/components/common/FeatureCard";
 import FeatureCardGroup from "@/components/common/FeatureCardGroup";
 import Accordion from "@/components/common/Accordion";
 
+import Logo from "@/assets/logo_01.svg";
+
 const lorem = new LoremIpsum();
 
 export default function IndexPage() {
@@ -26,11 +28,14 @@ export default function IndexPage() {
         overlay="bg-green-700/70"
         imageFilter="contrast(1.5) saturate(1.1)"
       >
-        <Section className="flex flex-col items-start gap-4" maxWidth="2xl">
-          <h1 className="title">{siteConfig.name}</h1>
-          {/* <p className="p-4">{siteConfig.description}</p> */}
-          <p className="">{lorem.generateParagraphs(1)}</p>
-          <Button>Kom igång nu</Button>
+        <Section classes={{innerContainer: "flex gap-8"}} maxWidth="4xl">
+          <img src={Logo} alt="Logga" className="w-full max-w-[200px]" />
+          <div className="flex flex-col gap-4 items-start">
+            <h1 className="title">{siteConfig.name}</h1>
+            {/* <p className="p-4">{siteConfig.description}</p> */}
+            <p className="">{lorem.generateParagraphs(1)}</p>
+            <Button>Kom igång nu</Button>
+          </div>
         </Section>
       </Hero>
 

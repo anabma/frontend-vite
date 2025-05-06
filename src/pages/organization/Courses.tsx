@@ -75,7 +75,7 @@ export default function Courses() {
 
   return (
     <>
-      <Section className="bg-green-700">
+      <Section className="bg-primary">
         <h1 className="text-white">Kurser</h1>
 
         <div className="flex flex-col gap-8">
