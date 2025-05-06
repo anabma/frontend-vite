@@ -1,53 +1,43 @@
-import { useState } from "react";
-// import { LoremIpsum } from "lorem-ipsum";
+import { useRef, useState } from "react";
+import { Tab, Tabs } from "@heroui/react";
 
 import useUserStore from "@/store/useUserStore";
-import { IOrgCourse } from "@/types";
+import { ICourse, IOrgCourse } from "@/types";
 import { useApi } from "@/services/useApi";
 import Section from "@/components/layout/Section";
 import CourseCard from "@/components/organization/courses/CourseCard";
-import CourseModal from "@/components/organization/courses/CourseModal";
+import GeneralModal, { GeneralModalRef } from "@/components/common/Modal";
+import CourseCoaches from "@/components/organization/courses/CourseCoaches";
+import CourseTeams from "@/components/organization/courses/CourseTeams";
 
-// const lorem = new LoremIpsum();
-
-// const courses: ICourse[] = [
-//   {
-//     id: "0",
-//     learnifierId: "0",
-//     name: "Spelarutbildningsplan",
-//     description: lorem.generateParagraphs(1),
-//     playerCount: 10,
-//     trainerCount: 4,
-//     image: "/some-image.jpg",
-//   },
-//   {
-//     id: "1",
-//     learnifierId: "1",
-//     name: "Spelform 3v3",
-//     description: lorem.generateParagraphs(1),
-//     playerCount: 10,
-//     trainerCount: 4,
-//     image: "/some-image.jpg",
-//   },
-//   {
-//     id: "2",
-//     learnifierId: "2",
-//     name: "Spelform 5v5",
-//     description: lorem.generateParagraphs(1),
-//     playerCount: 10,
-//     trainerCount: 4,
-//     image: "/some-image.jpg",
-//   },
-// ];
+function CourseTabs({ course }: { course: IOrgCourse }) {
+  return (
+    <>
+      <p>{course.introText}</p>
+      <Tabs>
+        <Tab key="coaches" title="Tränare">
+          <CourseCoaches />
+        </Tab>
+        <Tab key="teams" title="Lag">
+          <CourseTeams />
+        </Tab>
+      </Tabs>
+    </>
+  );
+}
 
 export default function Courses() {
+  const modalRef = useRef<GeneralModalRef>(null);
+
   const { user } = useUserStore();
   const api = useApi();
   const orgId = user?.organization?.id;
 
-  // State for modal
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [activeCourse, setActiveCourse] = useState<IOrgCourse | null>(null);
+  const handleOpenCourse = (course: IOrgCourse) => {
+    console.log("course:", course);
+
+    modalRef.current?.open(course);
+  };
 
   const {
     data: courseResponse,
@@ -62,24 +52,13 @@ export default function Courses() {
 
   const courses = courseResponse?.data || [];
 
-  // Handle opening the modal for a specific course
-  const handleManageCourse = (course: IOrgCourse) => {
-    setActiveCourse(course);
-    setIsModalOpen(true);
-  };
-
-  // Handle closing the modal
-  const handleCloseModal = () => {
-    setIsModalOpen(false);
-  };
-
   return (
     <>
       <Section className="bg-green-700">
         <h1 className="text-white">Kurser</h1>
 
         <div className="flex flex-col gap-8">
-          {courses.map((course) => (
+          {courses.map((course: IOrgCourse) => (
             <CourseCard
               key={`course-${course.id}`}
               title={course.course.name}
@@ -87,16 +66,14 @@ export default function Courses() {
               // playerCount={course.playerCount}
               // trainerCount={course.trainerCount}
               // imageUrl={course.image}
-              onManage={() => handleManageCourse(course)}
+              onManage={() => handleOpenCourse(course)}
             />
           ))}
         </div>
       </Section>
-      <CourseModal
-        isOpen={isModalOpen}
-        onClose={handleCloseModal}
-        course={activeCourse}
-      />
+      <GeneralModal ref={modalRef} title="Hantera kurs">
+        {(data) => <CourseTabs course={data as IOrgCourse} />}
+      </GeneralModal>
     </>
   );
 }
