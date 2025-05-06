@@ -26,7 +26,7 @@ export default function Page() {
     const fetchOrgData = async () => {
       try {
         const response = await fetch(
-          `http://localhost:3000/organizations/${user?.organizationId}/`,
+          `http://localhost:3000/organizations/${user?.organizationId}?includeSeats=true&includeUsers=true`,
           {
             method: "GET",
             headers: {
@@ -38,9 +38,9 @@ export default function Page() {
         if (response.ok) {
           const data: ReadOneOrganizationResponse = await response.json();
 
-          if (data.message) {
-            setTrainers(data.message?.users);
-            setOrganizationData(data.message);
+          if (data) {
+            setTrainers(data.data?.users);
+            setOrganizationData(data.data);
           }
         }
       } catch (error) {

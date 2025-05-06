@@ -7,6 +7,7 @@ export default function TrainersCard({
   registeredAmount: number | undefined;
   invitedAmount: number | undefined;
 }) {
+
   return (
     <div className="bg-red-100 flex flex-col p-4 rounded-[8px]">
       <h1 className="text-lg">Tränare</h1>
@@ -18,8 +19,9 @@ export default function TrainersCard({
         <span> Inbjudna: </span>
         {invitedAmount}
       </div>
-      <div className="flex gap-1 pt-3"><Button>Bjud In Tränare </Button>
-      <Button>Visa inbjudningar </Button>
+      <div className="flex gap-1 pt-3">
+        <Button>Bjud In Tränare </Button>
+        <Button>Visa inbjudningar </Button>
       </div>
     </div>
   );

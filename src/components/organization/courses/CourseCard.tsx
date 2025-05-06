@@ -26,8 +26,8 @@ interface CourseCardProps {
 export default function CourseCard({
   title,
   description: initialDescription,
-  playerCount,
-  trainerCount,
+  playerCount = 0,
+  trainerCount = 0,
   imageUrl = image,
   onManage,
 }: CourseCardProps) {

@@ -10,6 +10,7 @@ export default function CourseTeams() {
 
   const filteredTeams = teams.filter((team) => {
     const lowerSearch = searchTerm.toLowerCase();
+
     return (
       team.name.toLowerCase().includes(lowerSearch) ||
       team.coaches.toLowerCase().includes(lowerSearch)
