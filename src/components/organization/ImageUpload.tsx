@@ -1,33 +1,27 @@
 import { useState } from "react";
 import { Button } from "@heroui/react";
+import useUserStore from "@/store/useUserStore";
+import { ImageUploadProps } from "@/types";
 
 const validTypes = ["image/jpeg", "image/png"];
 
-export default function ImageUpload() {
-  const [selectedImage, setSelectedImage] = useState<File | null>(null);
+export default function ImageUpload({
+  selectedImage,
+  setSelectedImage,
+}: ImageUploadProps) {
   const [preview, setPreview] = useState<string | null>(null);
-  const [fileFormatStatus, setFileFormatStatus] = useState<"ok" | "error">(
-    "ok"
-  );
-
-  const resetImage = () => {
-    setSelectedImage(null);
-    setPreview(null);
-    setFileFormatStatus("ok");
-  };
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    if (validTypes.includes(file.type)) {
-      setSelectedImage(file);
-      setPreview(URL.createObjectURL(file));
-      setFileFormatStatus("ok");
-    } else {
-      resetImage();
-      setFileFormatStatus("error");
-    }
+    setSelectedImage(file);
+    setPreview(URL.createObjectURL(file));
+  };
+
+  const resetImage = () => {
+    setSelectedImage(null);
+    setPreview(null);
   };
 
   return (
@@ -47,11 +41,11 @@ export default function ImageUpload() {
         </div>
       )}
 
-      <p className={fileFormatStatus === "ok" ? "text-black" : "text-red-500"}>
+      {/* <p className={fileFormatStatus === "ok" ? "text-black" : "text-red-500"}>
         {fileFormatStatus == "ok"
           ? "Filformat: JPG, PNG"
           : "Fel filformat! Använd: JPG, PNG"}
-      </p>
+      </p> */}
 
       <div className="flex gap-4">
         <label className="cursor-pointer bg-[#1ac964] text-white p-2 rounded-xl text-md">

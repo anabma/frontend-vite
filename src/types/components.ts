@@ -10,3 +10,8 @@ export interface DescriptionEditorProps {
   initialValue?: string;
   onSave: (value: string) => void;
 }
+
+export interface ImageUploadProps {
+  selectedImage: File | null;
+  setSelectedImage: (file: File | null) => void;
+}

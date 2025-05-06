@@ -3,12 +3,36 @@ import Section from "@/components/layout/Section";
 import ColorCircle from "@/components/organization/ColorCircle";
 import ImageUpload from "@/components/organization/ImageUpload";
 import DescriptionEditor from "@/components/organization/DescriptionEditor";
-import { useCallback } from "react";
+import { useState } from "react";
+import useUserStore from "@/store/useUserStore";
+import { Button } from "@heroui/react";
 
 export default function Page() {
-  const handleSaveDescription = useCallback((newDescription: string) => {
-    console.log("Data sparad", newDescription);
-  }, []);
+  const [selectedImage, setSelectedImage] = useState<File | null>(null);
+  const [description, setDescription] = useState("");
+  const { user } = useUserStore();
+  const organizationId = user?.organizationId;
+
+  const handleSaveDescription = (newDescription: string) => {
+    setDescription(newDescription);
+  };
+
+  const handleSaveSettings = async () => {
+    if (selectedImage) {
+      const formData = new FormData();
+      formData.append("image", selectedImage);
+      const URL = `${import.meta.env.VITE_BACKEND_URL}/orgprofiles/upload/${organizationId}`;
+      console.log(URL);
+      const response = await fetch(URL, {
+        method: "POST",
+        body: formData,
+      });
+
+      if (response.ok) {
+        console.log("Introtext sparad!");
+      }
+    }
+  };
 
   return (
     <Section
@@ -51,12 +75,16 @@ export default function Page() {
       </div>
 
       <div>
-        <ImageUpload />
+        <ImageUpload
+          selectedImage={selectedImage}
+          setSelectedImage={setSelectedImage}
+        />
       </div>
 
       <div className="w-full mt-4">
-        <DescriptionEditor onSave={handleSaveDescription} />
+        {/* <DescriptionEditor onSave={handleSaveDescription} /> */}
       </div>
+      <Button onPress={handleSaveSettings}>Spara inställningar</Button>
     </Section>
   );
 }
