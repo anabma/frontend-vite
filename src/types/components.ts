@@ -8,7 +8,7 @@ export interface ITrainingCard {
 
 export interface DescriptionEditorProps {
   initialValue?: string;
-  onSave: (value: string) => void;
+  onChange: (value: string) => void;
 }
 
 export interface ImageUploadProps {
