@@ -1,20 +1,17 @@
 import { useState } from "react";
 import { Button } from "@heroui/react";
+import { ImageUploadProps } from "@/types";
 
 const validTypes = ["image/jpeg", "image/png"];
 
-export default function ImageUpload() {
-  const [selectedImage, setSelectedImage] = useState<File | null>(null);
+export default function ImageUpload({
+  selectedImage,
+  setSelectedImage,
+}: ImageUploadProps) {
   const [preview, setPreview] = useState<string | null>(null);
-  const [fileFormatStatus, setFileFormatStatus] = useState<"ok" | "error">(
-    "ok"
-  );
-
-  const resetImage = () => {
-    setSelectedImage(null);
-    setPreview(null);
-    setFileFormatStatus("ok");
-  };
+  const [fileFormatStatus, setFileFormatStatus] = useState<
+    "ok" | "error" | null
+  >(null);
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -25,16 +22,24 @@ export default function ImageUpload() {
       setPreview(URL.createObjectURL(file));
       setFileFormatStatus("ok");
     } else {
-      resetImage();
       setFileFormatStatus("error");
+      setSelectedImage(null);
+      setPreview(null);
     }
   };
 
+  const resetImage = () => {
+    setSelectedImage(null);
+    setPreview(null);
+    setFileFormatStatus(null);
+  };
+
   return (
-    <div className="flex flex-col items-center gap-">
-      <h4>Logga</h4>
+    <div className="flex flex-col items-center gap-4">
+      <h4 className="text-lg font-semibold">Logga</h4>
+
       {preview ? (
-        <div className="border p-12 rounded-md">
+        <div className="border p-8 rounded-md">
           <img
             src={preview}
             alt="Preview"
@@ -47,15 +52,19 @@ export default function ImageUpload() {
         </div>
       )}
 
-      <p className={fileFormatStatus === "ok" ? "text-black" : "text-red-500"}>
-        {fileFormatStatus == "ok"
-          ? "Filformat: JPG, PNG"
-          : "Fel filformat! Använd: JPG, PNG"}
+      <p
+        className={`text-sm ${
+          fileFormatStatus === "error" ? "text-red-500" : "text-black"
+        }`}
+      >
+        {fileFormatStatus === "error"
+          ? "❌ Fel filformat! Använd JPG eller PNG."
+          : "Filformat: JPG eller PNG"}
       </p>
 
       <div className="flex gap-4">
-        <label className="cursor-pointer bg-[#1ac964] text-white p-2 rounded-xl text-md">
-          Ladda upp bild
+        <label className="cursor-pointer bg-[#016fee] text-white p-2 rounded-xl text-md">
+          {selectedImage ? "Ändra bild" : "Ladda upp bild"}
           <input
             type="file"
             accept="image/*"

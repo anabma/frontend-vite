@@ -1,14 +1,33 @@
 import { Input } from "@heroui/react";
 import Section from "@/components/layout/Section";
-import ColorCircle from "@/components/organization/ColorCircle";
 import ImageUpload from "@/components/organization/ImageUpload";
 import DescriptionEditor from "@/components/organization/DescriptionEditor";
-import { useCallback } from "react";
+import { useState } from "react";
+import useUserStore from "@/store/useUserStore";
+import { Button } from "@heroui/react";
 
 export default function Page() {
-  const handleSaveDescription = useCallback((newDescription: string) => {
-    console.log("Data sparad", newDescription);
-  }, []);
+  const [selectedImage, setSelectedImage] = useState<File | null>(null);
+  const [description, setDescription] = useState("");
+  const { user } = useUserStore();
+  const organizationId = user?.organizationId;
+
+  const handleSaveSettings = async () => {
+    const formData = new FormData();
+
+    if (selectedImage) {
+      formData.append("image", selectedImage);
+    }
+
+    formData.append("introText", description);
+
+    const URL = `${import.meta.env.VITE_BACKEND_URL}/orgprofiles/upload/${organizationId}`;
+
+    const response = await fetch(URL, {
+      method: "POST",
+      body: formData,
+    });
+  };
 
   return (
     <Section
@@ -25,38 +44,40 @@ export default function Page() {
             labelPlacement="outside"
             type="föreningsnamn"
             isDisabled
-            defaultValue="Hammarby IF"
+            defaultValue={user?.organization?.name}
             variant="bordered"
             radius="sm"
           />
           <Input
             label="Email för kontakt"
             labelPlacement="outside"
-            isDisabled
-            defaultValue="erikandersson@gmail.com"
-            title="Du kan inte ändra din e-postadress."
             type="email"
+            isDisabled
+            defaultValue={user?.email}
             variant="bordered"
             radius="sm"
             className="mb-4"
           />
         </div>
-
-        <div className="flex flex-col gap-2">
-          <p>Bakgrundsfärg</p>
-          <ColorCircle />
-          <p>Accentfärg</p>
-          <ColorCircle />
-        </div>
       </div>
 
       <div>
-        <ImageUpload />
+        <ImageUpload
+          selectedImage={selectedImage}
+          setSelectedImage={setSelectedImage}
+        />
       </div>
 
       <div className="w-full mt-4">
-        <DescriptionEditor onSave={handleSaveDescription} />
+        <DescriptionEditor onChange={setDescription} />
       </div>
+      <Button
+        color="success"
+        className="text-white"
+        onPress={handleSaveSettings}
+      >
+        Spara inställningar
+      </Button>
     </Section>
   );
 }
