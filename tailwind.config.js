@@ -31,4 +31,7 @@ export default {
   },
   darkMode: "class",
   plugins: [heroui()],
+  corePlugins: {
+    filter: true,
+  },
 };
