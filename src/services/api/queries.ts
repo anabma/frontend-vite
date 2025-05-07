@@ -194,7 +194,10 @@ export function createSingleParamQuery<
       queryFn: async () => {
         // Only fetch if paramValue is provided
         if (paramValue == null) {
-          return { data: [] } as EntityResponse<T[]>;
+          return {
+            data: [],
+            meta: { total: 0 },
+          } as EntityResponse<T[]>;
         }
 
         return apiClient<EntityResponse<T[]>>(endpoint);

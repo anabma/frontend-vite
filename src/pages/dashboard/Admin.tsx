@@ -45,7 +45,7 @@ export default function AdminDashboard() {
   return (
     <>
       <WelcomeMessage />
-      <Section className="bg-green-700 text-white">
+      <Section className="bg-primary text-white">
         <h2>Tränare</h2>
 
         <div className="flex">

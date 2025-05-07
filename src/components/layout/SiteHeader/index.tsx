@@ -13,6 +13,7 @@ import DesktopNav from "./DesktopNav";
 import MobileNav from "./MobileNav";
 
 import { siteConfig } from "@/config/site";
+import Logo from "@/assets/logo_02.svg";
 
 interface SiteHeaderProps {
   bg?: string;
@@ -21,7 +22,7 @@ interface SiteHeaderProps {
 }
 
 export default function SiteHeader({
-  bg = "green-700",
+  bg = "primary",
   className,
   navType = "auto",
 }: SiteHeaderProps) {
@@ -32,7 +33,7 @@ export default function SiteHeader({
 
   return (
     <Navbar
-      maxWidth="xl"
+      maxWidth="2xl"
       position="sticky"
       isBlurred={false}
       className={clsx("site-header", bgClass, className)}
@@ -41,7 +42,8 @@ export default function SiteHeader({
     >
       <NavbarContent className="basis-1/5 sm:basis-full" justify="start">
         <NavbarBrand as="li" className="gap-3 max-w-fit">
-          <Link className="flex justify-start items-center gap-1" href="/">
+          <Link className="flex justify-start items-center gap-4" href="/">
+            <img src={Logo} alt="Logga" className="w-8" />
             <p className="font-semibold text-white">{siteConfig.name}</p>
           </Link>
         </NavbarBrand>

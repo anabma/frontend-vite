@@ -13,14 +13,7 @@ export interface IOrganization {
   seats: ISeat[];
   users: ITrainer[];
   owner: IUser;
-  logo: string;
-  introText: string;
-}
-
-export interface Organization {
-  id: string;
-  name: string;
-  ownerId: string;
+  profile: IOrgProfile;
 }
 
 export interface IOrgProfile {
