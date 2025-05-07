@@ -4,6 +4,9 @@ import { createTeamApiHooks } from "./api/entities/teams";
 import { createOrgApiHooks } from "./api/entities/organizations";
 import { createOrgcourseApiHooks } from "./api/entities/orgcourses";
 import { createCourseApiHooks } from "./api/entities/courses";
+import { createUserApiHooks } from "./api/entities/users";
+import { createInviteApiHooks } from "./api/entities/invites";
+import { createSeatApiHooks } from "./api/entities/seats";
 
 /**
  * Custom hook that provides access to all API services in the application
@@ -50,7 +53,10 @@ export function useApi() {
     teams: createTeamApiHooks(queryClient),
     courses: createCourseApiHooks(queryClient),
     organizations: createOrgApiHooks(queryClient),
+    invites: createInviteApiHooks(queryClient),
     orgcourses: createOrgcourseApiHooks(queryClient),
-    // users: createUserApiHooks(queryClient),
+    users: createUserApiHooks(queryClient),
+    seats: createSeatApiHooks(queryClient),
+  
   };
 }

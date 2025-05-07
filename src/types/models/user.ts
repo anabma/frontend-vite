@@ -8,12 +8,12 @@ export interface IUser {
   email: string;
   firstName: string;
   lastName: string;
-  fullName: string;
+  fullName?: string;
   password: string;
-  organizationId: string;
+  organizationId?: string;
   organization?: IOrganization;
   role: string;
   courses?: ICourse[];
-  OrgCourse: IOrgCourse[];
+  OrgCourse?: IOrgCourse[];
   teams?: ITeam[];
 }

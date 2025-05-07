@@ -44,15 +44,7 @@ export interface RequestOptions {
 export interface PaginatedResponse<T> {
   /** Array of entities returned by the API */
   data: T[];
-
-  /** Total count of items available (may be more than returned) */
-  total: number;
-
-  /** Current page number */
-  page: number;
-
-  /** Maximum number of items per page */
-  limit: number;
+  meta: { [key: string]: any };
 }
 
 /**
@@ -62,6 +54,7 @@ export interface PaginatedResponse<T> {
 export interface EntityResponse<T> {
   /** Single entity returned by the API */
   data: T;
+  meta?: { [key: string]: any };
 }
 
 /**
