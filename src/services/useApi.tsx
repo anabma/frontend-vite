@@ -7,6 +7,10 @@ import { createCourseApiHooks } from "./api/entities/courses";
 import { createUserApiHooks } from "./api/entities/users";
 import { createInviteApiHooks } from "./api/entities/invites";
 import { createSeatApiHooks } from "./api/entities/seats";
+import { createGameFormatApiHooks } from "./api/entities/gameformats";
+import { createDocumentApiHooks } from "./api/entities/documents";
+import { createFeedbackApiHooks } from "./api/entities/feedback";
+import { createSubscriptionApiHooks } from "./api/entities/subscriptions";
 
 /**
  * Custom hook that provides access to all API services in the application
@@ -57,6 +61,9 @@ export function useApi() {
     orgcourses: createOrgcourseApiHooks(queryClient),
     users: createUserApiHooks(queryClient),
     seats: createSeatApiHooks(queryClient),
-  
+    documents: createDocumentApiHooks(queryClient),
+    feedback: createFeedbackApiHooks(queryClient),
+    gameformats: createGameFormatApiHooks(queryClient),
+    subscriptions: createSubscriptionApiHooks(queryClient),
   };
 }

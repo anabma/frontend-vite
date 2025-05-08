@@ -1,4 +1,4 @@
-export interface IDocumentsProps {
+export interface IDocument {
   id: string;
   title: string;
   description: string;

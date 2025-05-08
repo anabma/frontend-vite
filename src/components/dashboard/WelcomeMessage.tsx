@@ -34,6 +34,7 @@ export default function WelcomeMessage() {
   const org = orgResponse?.data || ({} as IOrganization);
 
   const logoSrc = logoError || !org.profile?.logo ? Logo : org.profile.logo;
+  console.log(logoSrc);
 
   return (
     <Section section>
