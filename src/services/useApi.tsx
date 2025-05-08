@@ -58,7 +58,6 @@ export function useApi() {
     courses: createCourseApiHooks(queryClient),
     organizations: createOrgApiHooks(queryClient),
     invites: createInviteApiHooks(queryClient),
-    invites: createInviteApiHooks(queryClient),
     orgcourses: createOrgcourseApiHooks(queryClient),
     users: createUserApiHooks(queryClient),
     seats: createSeatApiHooks(queryClient),
