@@ -30,3 +30,8 @@ export interface FeedbackFormProps {
   submitted: boolean;
   setSubmitted: React.Dispatch<React.SetStateAction<boolean>>;
 }
+
+export interface RatingProps {
+  value: number;
+  onChange: (value: number) => void;
+}
