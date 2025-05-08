@@ -1,5 +1,4 @@
 import { useForm, SubmitHandler, Controller } from "react-hook-form";
-import { useState } from "react";
 import {
   Form,
   Input,
@@ -9,23 +8,11 @@ import {
   Button,
   Checkbox,
 } from "@heroui/react";
-
+import { FeedbackFormData } from "@/types";
+import { FeedbackFormProps } from "@/types";
 import Rating from "./Rating";
 
 import GeneralModal, { GeneralModalRef } from "@/components/common/Modal";
-
-interface FeedbackFormData {
-  category: "BUG" | "SUGGESTION" | "OTHER";
-  message: string;
-  rating: number;
-  email?: string;
-}
-
-interface FeedbackFormProps {
-  modalRef: React.RefObject<GeneralModalRef>;
-  submitted: boolean;
-  setSubmitted: React.Dispatch<React.SetStateAction<boolean>>;
-}
 
 export default function FeedbackFormModal({
   modalRef,

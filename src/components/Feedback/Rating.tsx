@@ -1,9 +1,5 @@
 import { useState } from "react";
-
-interface RatingProps {
-  value: number;
-  onChange: (value: number) => void;
-}
+import { RatingProps } from "@/types";
 
 export default function Rating({ value, onChange }: RatingProps) {
   const [hover, setHover] = useState(0);
