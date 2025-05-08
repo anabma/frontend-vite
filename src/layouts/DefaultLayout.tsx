@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 
 import Header from "@/components/layout/SiteHeader";
 import Footer from "@/components/layout/SiteFooter";
+import FeedBackButton from "@/components/Feedback/FeedbackButton";
 
 export default function Layout() {
   const location = useLocation();
@@ -42,6 +43,7 @@ export default function Layout() {
       <main className="flex-1">
         <Outlet />
       </main>
+      <FeedBackButton />
       <Footer />
     </div>
   );

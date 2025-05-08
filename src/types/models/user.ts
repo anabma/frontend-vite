@@ -16,4 +16,5 @@ export interface IUser {
   courses?: ICourse[];
   OrgCourse?: IOrgCourse[];
   teams?: ITeam[];
+  profileImage: string;
 }
