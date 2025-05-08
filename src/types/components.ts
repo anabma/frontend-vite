@@ -1,3 +1,5 @@
+import GeneralModal, { GeneralModalRef } from "@/components/common/Modal";
+
 export interface ITrainingCard {
   title: string;
   description: string;
@@ -14,4 +16,17 @@ export interface DescriptionEditorProps {
 export interface ImageUploadProps {
   selectedImage: File | null;
   setSelectedImage: (file: File | null) => void;
+}
+
+export interface FeedbackFormData {
+  category: "BUG" | "SUGGESTION" | "OTHER";
+  message: string;
+  rating: number;
+  email?: string;
+}
+
+export interface FeedbackFormProps {
+  modalRef: React.RefObject<GeneralModalRef>;
+  submitted: boolean;
+  setSubmitted: React.Dispatch<React.SetStateAction<boolean>>;
 }
