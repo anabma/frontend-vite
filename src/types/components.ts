@@ -35,3 +35,10 @@ export interface RatingProps {
   value: number;
   onChange: (value: number) => void;
 }
+
+export interface superadminCardProps {
+  title: string;
+  number: number;
+  footerText?: string;
+  unit?: string;
+}
