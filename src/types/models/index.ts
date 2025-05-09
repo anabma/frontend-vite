@@ -4,3 +4,8 @@ export * from "./course";
 export * from "./trainer";
 export * from "./team";
 export * from "./orgCourse";
+export * from "./document";
+export * from "./invitecode";
+export * from "./seat";
+export * from "./feedback";
+export * from "./gameFormat";

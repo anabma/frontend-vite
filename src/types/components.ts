@@ -16,6 +16,7 @@ export interface DescriptionEditorProps {
 export interface ImageUploadProps {
   selectedImage: File | null;
   setSelectedImage: (file: File | null) => void;
+  currentLogo?: string | null;
 }
 
 export interface FeedbackFormData {

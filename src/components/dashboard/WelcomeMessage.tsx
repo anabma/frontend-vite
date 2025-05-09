@@ -6,6 +6,7 @@ import Section from "@/components/layout/Section";
 import { IOrganization } from "@/types";
 import Logo from "@/assets/logo_01.svg";
 
+
 export default function WelcomeMessage() {
   const { user } = useUserStore();
   const api = useApi();
@@ -33,7 +34,8 @@ export default function WelcomeMessage() {
 
   const org = orgResponse?.data || ({} as IOrganization);
 
-  const logoSrc = logoError || !org.profile?.logo ? Logo : org.profile.logo;
+  const logoSrc = logoError || !org.profile?.logo ? Logo : `${import.meta.env.VITE_BACKEND_URL}/${org.profile.logo}`;
+  console.log(logoSrc);
 
   return (
     <Section section>

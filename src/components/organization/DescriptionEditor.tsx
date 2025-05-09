@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+
 import { DescriptionEditorProps } from "@/types";
 
 export default function DescriptionEditor({
@@ -6,6 +7,12 @@ export default function DescriptionEditor({
   onChange,
 }: DescriptionEditorProps) {
   const [description, setDescription] = useState<string>(initialValue);
+
+  useEffect(() => {
+    if (initialValue) {
+      onChange(initialValue);
+    }
+  }, [initialValue]);
 
   const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setDescription(e.target.value);

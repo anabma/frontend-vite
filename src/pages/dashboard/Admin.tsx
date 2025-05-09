@@ -59,7 +59,7 @@ export default function AdminDashboard() {
             <UserListItem
               key={coach.fullName}
               email={coach.email}
-              name={coach.fullName}
+              name={coach.fullName || "Namn saknas"}
               teams={coach.teams || []}
             />
           );

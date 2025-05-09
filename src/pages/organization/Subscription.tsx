@@ -1,49 +1,48 @@
 import { useEffect, useState } from "react";
 
 import Section from "@/components/layout/Section";
-import AvailibleSeats from "@/components/organization/AvailibleSeats";
+import AvailableSeats from "@/components/organization/AvailableSeats";
 import PaymentMethod from "@/components/organization/PaymentMethod";
 import PaymentsList from "@/components/organization/PaymentsList";
 import PaymentsListMobile from "@/components/organization/PaymentListMobile";
 import SubscriptionCost from "@/components/organization/SubscriptionCost";
+import useUserStore from "@/store/useUserStore";
+import { useApi } from "@/services/useApi";
 import { IOrganization } from "@/types";
 
 export default function Page() {
-  const [organization, setOrganization] = useState<IOrganization | null>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [isError, setIsError] = useState<boolean>(false);
-  const [error, setError] = useState<any>(null);
+  const { user } = useUserStore();
+  const orgId = user?.organizationId;
+  const api = useApi();
 
-  const orgId = "2bb4c395-6dcf-482a-9ce4-445405e89718";
+  // Get organization data
+  const {
+    data: organizationData,
+    isLoading,
+    error,
+  } = api.organizations.useById(orgId);
 
-  useEffect(() => {
-    const fetchOrganization = async () => {
-      try {
-        const response = await fetch(
-          `http://localhost:3000/organizations/${orgId}?includeSeats=true`
-        );
+  // Get organization seats
+  const { data: seatsData, isLoading: isLoadingSeats } =
+    api.seats.useOrganizationSeats(orgId);
 
-        if (!response.ok) {
-          throw new Error("Något gick fel när data hämtades.");
-        }
+  const organization = organizationData?.data;
+  const seats = seatsData?.data || [];
 
-        const data = await response.json();
-
-        setOrganization(data.data);
-        setIsLoading(false);
-      } catch (error) {
-        setIsError(true);
-        setError(error);
-        setIsLoading(false);
+  // Create a merged organization object with seats
+  const organizationWithSeats = organization
+    ? {
+        ...organization,
+        seats: seats || organization.seats || [],
       }
-    };
+    : null;
 
-    fetchOrganization();
-  }, [orgId]);
+  const isError = !!error;
 
-  if (isLoading) return <div>Laddar organisation...</div>;
-  if (isError) return <div>Fel: {error?.message}</div>;
-  if (!organization) return <div>Organisationen kunde inte hittas.</div>;
+  if (isLoading || isLoadingSeats) return <Section>Laddar förening...</Section>;
+  if (isError)
+    return <Section>Fel: {error?.message || "Något gick fel"}</Section>;
+  if (!organization) return <Section>Föreningen kunde inte hittas.</Section>;
 
   return (
     <>
@@ -51,7 +50,7 @@ export default function Page() {
         <h1 className="text-4xl sm:text-6xl mb-8">Hantera abonnemang</h1>
         <div className="flex flex-col md:flex-row gap-16 items-center">
           <SubscriptionCost organization={organization} />
-          <AvailibleSeats organization={organization} />
+          <AvailableSeats organization={organizationWithSeats as IOrganization} />
         </div>
       </Section>
       <Section className="bg-primary">

@@ -118,7 +118,7 @@ export default function Page() {
 
       <CoachTable coaches={coaches} />
 
-      <div className="bg-green-300 p-5 flex justify-center overflow-scroll">
+      {/* <div className="bg-green-300 p-5 flex justify-center overflow-scroll">
         <div className="grid grid-cols-7 gap-2 w-3/4">
           <SearchFilter setSearchTerm={setSearchTerm} />
           <SeatFilter setSeatFilter={setSeatFilter} />
@@ -143,7 +143,7 @@ export default function Page() {
               />
             ))}
         </div>
-      </div>
+      </div> */}
     </Section>
   );
 }

@@ -4,10 +4,10 @@ import Hero from "@/components/layout/Hero";
 import heroImage from "@/assets/images/emilio-garcia-AWdCgDDedH0-unsplash.jpg";
 import Section from "@/components/layout/Section";
 import FreeMaterialCard from "@/components/FreeMaterialCard";
-import { IDocumentsProps } from "@/types/models/free-material";
+import { IDocument } from "@/types";
 
 export default function Page() {
-  const [document, setDocument] = useState<IDocumentsProps[]>([]);
+  const [document, setDocument] = useState<IDocument[]>([]);
 
   useEffect(() => {
     const fetchDocuments = async () => {

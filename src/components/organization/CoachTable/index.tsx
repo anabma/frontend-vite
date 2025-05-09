@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 
 import { createCoachTableColumns } from "./CoachTableColumns";
-import { filterCoaches, sortCoaches } from "./CoachTableUtils";
+// import { filterCoaches, sortCoaches } from "./CoachTableUtils";
 // import { useCoachSelectionActions } from "./CoachSelectionActions";
 
 import DataTable from "@/components/common/DataTable";
