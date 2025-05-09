@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@heroui/react";
+
 import { ImageUploadProps } from "@/types";
 
 const validTypes = ["image/jpeg", "image/png"];
@@ -7,14 +8,28 @@ const validTypes = ["image/jpeg", "image/png"];
 export default function ImageUpload({
   selectedImage,
   setSelectedImage,
+  currentLogo,
 }: ImageUploadProps) {
   const [preview, setPreview] = useState<string | null>(null);
   const [fileFormatStatus, setFileFormatStatus] = useState<
     "ok" | "error" | null
   >(null);
 
+  // Handle existing logo when component mounts
+  useEffect(() => {
+    if (!selectedImage && currentLogo) {
+      // If it's a relative path, prepend with API URL
+      const logoUrl = currentLogo.startsWith("http")
+        ? currentLogo
+        : `${import.meta.env.VITE_BACKEND_URL}/${currentLogo}`;
+
+      setPreview(logoUrl);
+    }
+  }, [currentLogo, selectedImage]);
+
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+
     if (!file) return;
 
     if (validTypes.includes(file.type)) {
@@ -30,7 +45,16 @@ export default function ImageUpload({
 
   const resetImage = () => {
     setSelectedImage(null);
-    setPreview(null);
+    if (currentLogo) {
+      // If resetting when there's a current logo, show the current logo
+      const logoUrl = currentLogo.startsWith("http")
+        ? currentLogo
+        : `${import.meta.env.VITE_BACKEND_URL}/${currentLogo}`;
+
+      setPreview(logoUrl);
+    } else {
+      setPreview(null);
+    }
     setFileFormatStatus(null);
   };
 

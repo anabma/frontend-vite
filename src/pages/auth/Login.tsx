@@ -11,7 +11,8 @@ export default function Page() {
   const [checking, setChecking] = useState(true);
 
   useEffect(() => {
-    if (user) navigate("/dashboard", { replace: true });
+    if (user && user.role !== "SUPERADMIN") navigate("/dashboard", { replace: true });
+    else if (user && user.role === "SUPERADMIN") navigate("/superadmin", { replace: true });
     else setChecking(false);
   }, [user, navigate]);
 

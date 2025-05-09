@@ -2,14 +2,14 @@ import { useState } from "react";
 import { Button, Accordion, AccordionItem } from "@heroui/react";
 import { Icon } from "@iconify/react/dist/iconify.js";
 
-import { IDocumentsProps } from "@/types/models/free-material";
+import { IDocument } from "@/types";
 
 export default function FreeMaterialCard({
   id,
   title,
   description,
   fileURL,
-}: IDocumentsProps) {
+}: IDocument) {
   const [isOpen, setIsOpen] = useState(false);
 
   const handleToggle = () => {
@@ -59,6 +59,5 @@ export default function FreeMaterialCard({
         </div>
       </AccordionItem>
     </Accordion>
-    
   );
 }

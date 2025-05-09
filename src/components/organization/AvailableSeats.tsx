@@ -2,7 +2,7 @@ import { Button, CircularProgress } from "@heroui/react";
 
 import { IOrganization } from "@/types";
 
-export default function AvailibleSeats({
+export default function AvailableSeats({
   organization,
 }: {
   organization: IOrganization;

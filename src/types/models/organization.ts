@@ -5,11 +5,7 @@ import { ITrainer } from "./trainer";
 export interface IOrganization {
   id: string;
   name: string;
-  subscription?: {
-    id: string;
-    seatLimit: number;
-    status: boolean;
-  } | null;
+  subscription?: ISubscription | null;
   seats: ISeat[];
   users: ITrainer[];
   owner: IUser;
@@ -17,7 +13,20 @@ export interface IOrganization {
 }
 
 export interface IOrgProfile {
-  introText: string;
-  colors?: string;
-  logo: string;
+  id: string;
+  organizationId: string;
+  logo?: string | null;
+  colors?: string | null;
+  introText?: string | null;
+}
+
+export type SubStatus = "ACTIVE" | "INACTIVE";
+
+export interface ISubscription {
+  id: string;
+  paymentInfo: string;
+  seatLimit: number;
+  organizationId: string;
+  status: SubStatus;
+  organization?: IOrganization;
 }

@@ -27,7 +27,7 @@ export default function MyCourses() {
       if (response.ok) {
         const { data } = await response.json();
         const filteredCourses = data.filter((course: ICourse) =>
-          user!.orgCourse?.some((orgCourse) => orgCourse.courseId === course.id)
+          user!.courses?.some((course) => course.id === course.id)
         );
 
         setUserCourses(filteredCourses);
