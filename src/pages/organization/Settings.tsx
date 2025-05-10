@@ -13,21 +13,33 @@ export default function Page() {
   const [isLoading, setIsLoading] = useState(false);
   const { user, setUser } = useUserStore();
   const api = useApi();
-
+  const descriptionChanged = description !== user?.organization?.profile.introText;
+  const imageChanged = selectedImage !== null;
   const organizationId = user?.organization?.id;
-
+//TODO: just nu fungerar det enbart att uppdatera data om bilden ändras. Varför? Om rad 117 körs så får man errors.
+//  \src\controllers\orgimage.controller.ts har dubbla rader res.status, en bör tas bort?
   useEffect(() => {
     if (user?.organization?.profile?.introText) {
       setDescription(user.organization.profile.introText);
     }
   }, [user?.organization?.profile?.introText]);
-
   const { mutate: uploadLogo } = api.organizations.useUploadLogo();
+  const { mutate: UpdateProfile } = api.organizations.useUpdateProfile();
   // const { refetch: refetchUser } = api.users.useMe();
+
+  function getUpdateMessage(descriptionChanged: boolean, imageChanged: boolean) {
+    if (descriptionChanged && imageChanged) {
+      return "Välkomstpresentation och logga uppdaterade.";
+    } else if (descriptionChanged) {
+      return "Välkomstpresentation uppdaterad.";
+    } else if (imageChanged) {
+      return "Logga uppdaterad.";
+    }
+    return "Inga uppdateringar.";
+  }
 
   const handleSaveSettings = async () => {
     setIsLoading(true);
-
     if (!organizationId) {
       addToast({
         title: "Error",
@@ -38,7 +50,7 @@ export default function Page() {
       return;
     }
 
-    // Check if file is selected
+    // Check if file is selected (behövs detta nu? Knappen går inte att klicka på när inget är ändrat)
     if (
       selectedImage === null &&
       description === user?.organization?.profile?.introText
@@ -54,54 +66,105 @@ export default function Page() {
     setIsLoading(true);
 
     try {
-      const logo = uploadLogo(
-        {
-          orgId: organizationId!,
-          file: selectedImage as File,
-          introText: description,
-        },
-        {
-          onSuccess: (result) => {
-            console.log("Successfully uploaded image");
-            addToast({
-              title: "Inställningar sparade",
-              timeout: 3000,
-              icon: "mingcute:check-circle-fill",
-            });
-            setSelectedImage(null);
+      if (imageChanged) {
+        const logo = uploadLogo(
+          {
+            orgId: organizationId!,
+            file: selectedImage as File,
+            introText: description,
+          },
+          {
+            onSuccess: (result) => {
+              console.log("Successfully uploaded image");
+              addToast({
+                title: "Ändringar sparade",
+                description: getUpdateMessage(descriptionChanged, imageChanged),
+                color: "success"
+              })
+              setSelectedImage(null);
 
-            if (user && result.data) {
-              const updatedUser = { ...user };
+              if (user && result.data) {
+                const updatedUser = { ...user };
 
-              if (
-                updatedUser.organization &&
-                updatedUser.organization.profile
-              ) {
-                updatedUser.organization.profile = {
-                  ...updatedUser.organization.profile,
-                  logo: result.data.logo,
-                  introText: result.data.introText,
-                };
-                setUser(updatedUser);
+                if (
+                  updatedUser.organization &&
+                  updatedUser.organization.profile
+                ) {
+                  updatedUser.organization.profile = {
+                    ...updatedUser.organization.profile,
+                    logo: result.data.logo,
+                    introText: result.data.introText,
+                  };
+                  setUser(updatedUser);
+                }
               }
+              setIsLoading(false);
+            },
+            onError: (error) => {
+              addToast({
+                title: "Misslyckades att spara inställningar",
+                timeout: 3000,
+                color: "danger",
+              });
+              console.error("Failed to update settings:", error);
+            },
+            onSettled: () => {
+              setIsLoading(false);
+            },
+          }
+        )
+        console.log(logo);
+      } else if (descriptionChanged) {
+        const introText = UpdateProfile(
+          {
+            orgId: organizationId,
+            data: {
+              introText: description,
+              logo: user.organization?.profile.logo,
+              colors: user.organization?.profile.colors
             }
-            setIsLoading(false);
           },
-          onError: (error) => {
-            addToast({
-              title: "Misslyckades att spara inställningar",
-              timeout: 3000,
-              color: "danger",
-            });
-            console.error("Failed to update settings:", error);
-          },
-          onSettled: () => {
-            setIsLoading(false);
-          },
-        }
-      );
+          {
+            onSuccess: (result) => {
+              console.log("Successfully updated introText");
+              addToast({
+                title: "Ändringar sparade",
+                description: getUpdateMessage(descriptionChanged, imageChanged),
+                color: "success"
+              })
+              setDescription("");
 
-      console.log(logo);
+              if (user && result.data) {
+                const updatedUser = { ...user };
+
+                if (
+                  updatedUser.organization &&
+                  updatedUser.organization.profile
+                ) {
+                  updatedUser.organization.profile = {
+                    ...updatedUser.organization.profile,
+                    logo: result.data.logo,
+                    introText: result.data.introText,
+                  };
+                  setUser(updatedUser);
+                }
+              }
+              setIsLoading(false);
+            },
+            onError: (error) => {
+              addToast({
+                title: "Misslyckades att spara inställningar",
+                timeout: 3000,
+                color: "danger",
+              });
+              console.error("Failed to update settings:", error);
+            },
+            onSettled: () => {
+              setIsLoading(false);
+            },
+          }
+        )
+      };
     } catch (error) {
       console.error("Error updating settings:", error);
       setIsLoading(false);
@@ -156,6 +219,7 @@ export default function Page() {
       </div>
       <Button
         color="success"
+        disabled={!descriptionChanged && !imageChanged}
         className="text-white"
         onPress={handleSaveSettings}
         isLoading={isLoading}
