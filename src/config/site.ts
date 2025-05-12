@@ -6,66 +6,120 @@ export const siteConfig = {
   description: "Varför Players Academy?",
   frontPage: {
     navItems: [
-      { label: "Vår spelarutbildningsplan", href: "/spelarutbildningsplan" },
+      {
+        label: "Vår spelarutbildningsplan",
+        href: "/spelarutbildningsplan",
+      },
       { label: "Frågor & Svar", href: "/faq" },
-      { label: "Kom igång", href: "/register", alignment: "right" },
+      { label: "Kom igång", href: "/register" },
       {
         label: "Logga in",
         href: "/login",
         variant: "button",
-        alignment: "right",
+        showWhenLoggedOut: true,
+      },
+      {
+        label: "Min profil",
+        href: "#",
+        variant: "dropdown",
+        useUserName: true,
+        showWhenLoggedIn: true,
+        children: [
+          { label: "Dashboard", href: "/dashboard", roles: ["USER", "ADMIN"] },
+          { label: "Dashboard", href: "/superadmin", roles: ["SUPERADMIN"] },
+          { label: "Våra tränare", href: "/organization/coaches", roles: ["ADMIN"] },
+          { label: "Våra lag", href: "/organization/teams", roles: ["ADMIN"] },
+          { label: "Kurser", href: "/organization/courses", roles: ["ADMIN"] },
+          { label: "Föreningsinställningar", href: "/organization/settings", roles: ["ADMIN"] },
+          { label: "Föreningar", href: "/superadmin/organizations", roles: ["SUPERADMIN"] },
+          { label: "Hantera sidor", href: "/superadmin/edit-pages", roles: ["SUPERADMIN"] },
+          { label: "Hantera kurser", href: "/superadmin/edit-courses", roles: ["SUPERADMIN"] },
+          { label: "Mitt konto", href: "/my-account/settings" },
+          { label: "Logga ut", href: "/logout", variant: "danger" },
+        ],
       },
     ],
     mobileNavItems: [
       { label: "Vår spelarutbildningsplan", href: "/spelarutbildningsplan" },
       { label: "Frågor & Svar", href: "/faq" },
       { label: "Kom igång", href: "/register" },
-      { label: "Logga in", href: "/login" },
+      { label: "Dashboard", href: "/dashboard", roles: ["USER", "ADMIN"] },
+      { label: "Logga in", href: "/login", showWhenLoggedOut: true },
+      { label: "Logga ut", href: "/logout", variant: "danger", showWhenLoggedIn: true },
     ],
   } as SiteSection,
   userDashboard: {
     navItems: [
-      { label: "Dashboard", href: "/dashboard" },
-      // { label: "Namn", variant: "welcome-user", alignment: "right" },
+      {
+        label: "Dashboard",
+        href: "/dashboard",
+        showWhenLoggedIn: true,
+      },
+      {
+        label: "Inställningar",
+        href: "#",
+        variant: "dropdown",
+        useUserName: true,
+        children: [
+          {
+            label: "Mitt konto",
+            href: "/my-account/settings",
+          },
+          {
+            label: "Logga ut",
+            href: "/logout",
+            variant: "danger",
+          },
+        ],
+      },
+    ],
+    mobileNavItems: [
+      { label: "Dashboard", href: "/dashboard", showWhenLoggedIn: true },
       {
         label: "Inställningar",
         href: "/my-account/settings",
-        alignment: "right",
+        showWhenLoggedIn: true,
       },
       {
         label: "Logga ut",
         href: "/logout",
-        variant: "button",
-        alignment: "right",
+        variant: "danger",
+        showWhenLoggedIn: true,
       },
-    ],
-    mobileNavItems: [
-      { label: "Dashboard", href: "/dashboard" },
-      { label: "Inställningar", href: "/my-account/settings" },
-      { label: "Logga ut", href: "/logout", variant: "danger" },
     ],
   } as SiteSection,
   adminDashboard: {
     navItems: [
       { label: "Dashboard", href: "/dashboard" },
-      { label: "Våra tränare", href: "/organization/coaches" },
+      {
+        label: "Våra tränare",
+        href: "/organization/coaches",
+      },
       { label: "Våra lag", href: "/organization/teams" },
       { label: "Kurser", href: "/organization/courses" },
-      // { label: "Namn", variant: "welcome-user", alignment: "right", showOnMobile: false },
       {
         label: "Inställningar",
         href: "#",
         variant: "dropdown",
-        alignment: "right",
         useUserName: true,
         children: [
-          { label: "Mitt konto", href: "/my-account/settings" },
-          { label: "Föreningsinställningar", href: "/organization/settings" },
+          {
+            label: "Mitt konto",
+            href: "/my-account/settings",
+          },
+          {
+            label: "Föreningsinställningar",
+            href: "/organization/settings",
+          },
           {
             label: "Hantera prenumeration",
             href: "/organization/subscription",
           },
-          { label: "Logga ut", href: "/logout", variant: "danger" },
+          {
+            label: "Logga ut",
+            href: "/logout",
+            variant: "danger",
+          },
         ],
       },
     ],
@@ -73,22 +127,22 @@ export const siteConfig = {
   superadminDashboard: {
     navItems: [
       { label: "Dashboard", href: "/superadmin" },
-      { label: "Föreningar", href: "/superadmin/organizations" },
-      { label: "Namn", variant: "welcome-user", alignment: "right", showOnMobile: false },
       {
-        label: "Hantera",
-        href: "#",
-        variant: "dropdown",
-        children: [
-          { label: "Material på sidor", href: "/superadmin/edit-pages" },
-          { label: "Kurser", href: "/superadmin/edit-courses" },
-        ],
+        label: "Föreningar",
+        href: "/superadmin/organizations",
+      },
+      {
+        label: "Hantera sidor",
+        href: "/superadmin/edit-pages",
+      },
+      {
+        label: "Hantera kurser",
+        href: "/superadmin/edit-courses",
       },
       {
         label: "Inställningar",
         href: "#",
         variant: "dropdown",
-        alignment: "right",
         useUserName: true,
         children: [
           { label: "Mitt konto", href: "/my-account/settings" },

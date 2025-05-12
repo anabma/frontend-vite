@@ -13,16 +13,21 @@ import DesktopNav from "./DesktopNav";
 import MobileNav from "./MobileNav";
 
 import { siteConfig } from "@/config/site";
-import Logo from "@/assets/logo_02.svg";
+import Logo from "@/assets/logo_01.svg";
 
 interface SiteHeaderProps {
   bg?: string;
   className?: string;
-  navType?: "frontPage" | "dashboard" | "auto";
+  navType?:
+    | "auto"
+    | "frontPage"
+    | "userDashboard"
+    | "adminDashboard"
+    | "superadminDashboard";
 }
 
 export default function SiteHeader({
-  bg = "primary",
+  bg = "white",
   className,
   navType = "auto",
 }: SiteHeaderProps) {
@@ -44,18 +49,18 @@ export default function SiteHeader({
         <NavbarBrand as="li" className="gap-3 max-w-fit">
           <Link className="flex justify-start items-center gap-4" href="/">
             <img src={Logo} alt="Logga" className="w-8" />
-            <p className="font-semibold text-white">{siteConfig.name}</p>
+            <p className="font-semibold text-primary">{siteConfig.name}</p>
           </Link>
         </NavbarBrand>
       </NavbarContent>
 
       {/* Desktop navigation with left/right aligned items */}
-      <NavbarContent className="hidden sm:flex basis-4/5" justify="center">
+      <NavbarContent className="hidden md:flex basis-4/5" justify="center">
         <DesktopNav navItems={navItems} />
       </NavbarContent>
 
       {/* Mobile navigation toggle */}
-      <NavbarContent className="sm:hidden basis-1 pl-4" justify="end">
+      <NavbarContent className="md:hidden basis-1 pl-4" justify="end">
         <NavbarMenuToggle />
       </NavbarContent>
 

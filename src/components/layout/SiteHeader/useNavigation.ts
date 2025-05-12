@@ -1,63 +1,120 @@
+import { useLocation } from "react-router-dom";
+import { cloneDeep } from "lodash";
+
+import { SiteHeaderNavItem } from "@/types";
 import { siteConfig } from "@/config/site";
 import useUserStore from "@/store/useUserStore";
-import { SiteHeaderNavItem } from "@/types";
 
 export function useNavigation(
-  navType: "frontPage" | "dashboard" | "auto" = "auto",
+  navType:
+    | "auto"
+    | "frontPage"
+    | "userDashboard"
+    | "adminDashboard"
+    | "superadminDashboard" = "auto",
 ) {
+  const location = useLocation();
   const { user } = useUserStore();
+  const userRole = user?.role;
 
-  const getNavigationItems = (
-    viewType: "desktop" | "mobile" = "desktop",
-  ): SiteHeaderNavItem[] => {
-    const navKey = viewType === "mobile" ? "mobileNavItems" : "navItems";
+  let actualNavType = navType;
 
-    // Force frontPage navigation regardless of user state
-    if (navType === "frontPage") {
-      // For mobile, fall back to desktop nav items if mobile not specified
-      return siteConfig.frontPage[navKey] || siteConfig.frontPage.navItems;
+  if (navType === "auto") {
+    const { pathname } = location;
+
+    // Public pages that should always show frontPage navigation
+    const frontPagePaths = [
+      "/",
+      "/faq",
+      "/spelarutbildningsplan",
+      "/login",
+      "/register",
+    ];
+
+    if (frontPagePaths.includes(pathname)) {
+      actualNavType = "frontPage";
     }
+    // When logged in, base navigation on user role
+    else if (user) {
+      if (userRole === "SUPERADMIN") {
+        actualNavType = "superadminDashboard";
+      } else if (userRole === "ADMIN") {
+        actualNavType = "adminDashboard";
+      } else {
+        actualNavType = "userDashboard";
+      }
+    }
+    // Default to frontPage for non-logged in users
+    else {
+      actualNavType = "frontPage";
+    }
+  }
 
-    // Force dashboard navigation based on user role
-    if (navType === "dashboard") {
-      if (!user)
-        return siteConfig.frontPage[navKey] || siteConfig.frontPage.navItems;
+  // Get the appropriate navigation configuration
+  let navItems: SiteHeaderNavItem[] = [];
+  let mobileNavItems: SiteHeaderNavItem[] = [];
 
-      const role = user.role.toLowerCase();
-      const dashboardKey = `${role}Dashboard` as
-        | "userDashboard"
-        | "adminDashboard"
-        | "superadminDashboard";
-
-      // Return the appropriate nav items with fallback
-      return (
-        siteConfig[dashboardKey]?.[navKey] ||
-        siteConfig[dashboardKey]?.navItems ||
-        siteConfig.frontPage.navItems
+  switch (actualNavType) {
+    case "superadminDashboard":
+      navItems = cloneDeep(siteConfig.superadminDashboard.navItems);
+      mobileNavItems = cloneDeep(
+        siteConfig.superadminDashboard.mobileNavItems || navItems,
       );
-    }
+      break;
+    case "adminDashboard":
+      navItems = cloneDeep(siteConfig.adminDashboard.navItems);
+      mobileNavItems = cloneDeep(
+        siteConfig.adminDashboard.mobileNavItems || navItems,
+      );
+      break;
+    case "userDashboard":
+      navItems = cloneDeep(siteConfig.userDashboard.navItems);
+      mobileNavItems = cloneDeep(
+        siteConfig.userDashboard.mobileNavItems || navItems,
+      );
+      break;
+    case "frontPage":
+    default:
+      navItems = cloneDeep(siteConfig.frontPage.navItems);
+      mobileNavItems = cloneDeep(
+        siteConfig.frontPage.mobileNavItems || navItems,
+      );
+      break;
+  }
 
-    // Default "auto" behavior based on user state
-    if (!user)
-      return siteConfig.frontPage[navKey] || siteConfig.frontPage.navItems;
+  // Process navigation items recursively to filter by login status and role
+  const processItems = (items: SiteHeaderNavItem[]): SiteHeaderNavItem[] => {
+    return items
+      .filter((item) => {
+        // Login status filtering
+        if (user && item.showWhenLoggedOut) return false;
+        if (!user && item.showWhenLoggedIn) return false;
 
-    const role = user.role.toLowerCase();
-    const dashboardKey = `${role}Dashboard` as
-      | "userDashboard"
-      | "adminDashboard"
-      | "superadminDashboard";
+        return true;
+      })
+      .map((item) => {
+        // Clone the item to avoid modifying the original
+        const processedItem = { ...item };
 
-    // Return the appropriate nav items with fallback
-    return (
-      siteConfig[dashboardKey]?.[navKey] ||
-      siteConfig[dashboardKey]?.navItems ||
-      siteConfig.frontPage.navItems
-    );
+        // Process children recursively if they exist
+        if (processedItem.children && processedItem.children.length > 0) {
+          // Filter children based on roles if specified
+          processedItem.children = processedItem.children.filter((child) => {
+            // If no roles are specified, show to everyone
+            if (!child.roles || child.roles.length === 0) return true;
+
+            // If roles are specified, only show if user role matches
+            return userRole && child.roles.includes(userRole);
+          });
+        }
+
+        return processedItem;
+      });
   };
 
-  return {
-    navItems: getNavigationItems("desktop"),
-    mobileNavItems: getNavigationItems("mobile"),
-    isAuthenticated: !!user,
-  };
+  // Apply processing to both navigation types
+  navItems = processItems(navItems);
+  mobileNavItems = processItems(mobileNavItems);
+
+  return { navItems, mobileNavItems, navType: actualNavType };
 }

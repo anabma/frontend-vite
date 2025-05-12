@@ -49,8 +49,12 @@ h6 { font-size: 1rem; font-style: italic; }
 
 /* SITE LAYOUT --------------------------------------- */
 
-.site-header, .site-footer {
+.site-footer {
   color: white;
+}
+
+.site-header {
+  @apply text-primary border-b-[1rem] border-primary;
 }
 
 /* LAYOUT COMPONENTS --------------------------------- */
@@ -107,12 +111,15 @@ h6 { font-size: 1rem; font-style: italic; }
 }
 
 @layer base {
-  .site-footer, .site-header {
+  .site-header {
+
+  }
+  .site-footer {
     a {
-      @apply text-white
+      @apply text-white;
     }
     .nav-item {
-      @apply text-black
+      @apply text-black;
     }
 
   }
