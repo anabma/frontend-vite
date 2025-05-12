@@ -26,7 +26,7 @@ export const siteConfig = {
   userDashboard: {
     navItems: [
       { label: "Dashboard", href: "/dashboard" },
-      { label: "Namn", variant: "welcome-user", alignment: "right" },
+      // { label: "Namn", variant: "welcome-user", alignment: "right" },
       {
         label: "Inställningar",
         href: "/my-account/settings",
@@ -51,12 +51,13 @@ export const siteConfig = {
       { label: "Våra tränare", href: "/organization/coaches" },
       { label: "Våra lag", href: "/organization/teams" },
       { label: "Kurser", href: "/organization/courses" },
-      { label: "Namn", variant: "welcome-user", alignment: "right", showOnMobile: false },
+      // { label: "Namn", variant: "welcome-user", alignment: "right", showOnMobile: false },
       {
         label: "Inställningar",
         href: "#",
         variant: "dropdown",
         alignment: "right",
+        useUserName: true,
         children: [
           { label: "Mitt konto", href: "/my-account/settings" },
           { label: "Föreningsinställningar", href: "/organization/settings" },
@@ -88,6 +89,7 @@ export const siteConfig = {
         href: "#",
         variant: "dropdown",
         alignment: "right",
+        useUserName: true,
         children: [
           { label: "Mitt konto", href: "/my-account/settings" },
           { label: "Logga ut", href: "/logout", variant: "danger" },

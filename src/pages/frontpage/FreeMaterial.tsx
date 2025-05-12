@@ -6,6 +6,7 @@ import Section from "@/components/layout/Section";
 import FreeMaterialCard from "@/components/FreeMaterialCard";
 import { IDocument } from "@/types";
 
+
 export default function Page() {
   const [document, setDocument] = useState<IDocument[]>([]);
 
@@ -22,7 +23,7 @@ export default function Page() {
         if (response.ok) {
           const data = await response.json();
 
-          setDocument(data);
+          setDocument(data.data);
         }
       } catch (error) {
         console.error("Error: ", error);

@@ -6,20 +6,26 @@ import {
   DropdownItem,
 } from "@heroui/react";
 import clsx from "clsx";
+import { Icon } from "@iconify/react/dist/iconify.js";
 
 import { SiteHeaderNavItem } from "@/types";
-import { Icon } from "@iconify/react/dist/iconify.js";
+import useUserStore from "@/store/useUserStore";
 
 interface DropdownNavItemProps {
   item: SiteHeaderNavItem;
 }
 
 export default function DropdownNavItem({ item }: DropdownNavItemProps) {
+  const { user } = useUserStore();
+
+  const displayLabel =
+    item.useUserName && user?.fullName ? user.fullName : item.label;
+
   return (
     <Dropdown className="ml-auto">
       <DropdownTrigger>
         <Button className="bg-white text-black" variant="flat" radius="full">
-          {item.label}
+          {displayLabel}
           <Icon icon="fe:arrow-down" />
         </Button>
       </DropdownTrigger>

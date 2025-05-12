@@ -12,9 +12,10 @@ export interface SiteHeaderNavItem {
   label: string;
   href: string;
   variant?: NavItemVariant;
-  children?: SiteHeaderNavItem[];
   alignment?: NavItemAlignment;
   showOnMobile?: boolean;
+  children?: SiteHeaderNavItem[];
+  useUserName?: boolean;
 }
 
 export interface SiteSection {
