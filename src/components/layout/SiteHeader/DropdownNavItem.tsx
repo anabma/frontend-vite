@@ -24,7 +24,7 @@ export default function DropdownNavItem({ item }: DropdownNavItemProps) {
   return (
     <Dropdown className="ml-auto">
       <DropdownTrigger>
-        <Button className="bg-white text-black" variant="flat" radius="full">
+        <Button className="bg-white text-primary border-primary border-1" variant="bordered" radius="sm">
           {displayLabel}
           <Icon icon="fe:arrow-down" />
         </Button>

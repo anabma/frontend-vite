@@ -1,25 +1,24 @@
+import { useEffect } from "react";
 import { LoremIpsum } from "lorem-ipsum";
-import { Button } from "@heroui/react";
+// import { Button } from "@heroui/react";
 
 import { siteConfig } from "@/config/site";
 import useConfigStore from "@/store/useConfigStore";
 import Hero from "@/components/layout/Hero";
-import heroImage from "@/assets/images/emilio-garcia-AWdCgDDedH0-unsplash.jpg";
 import Section from "@/components/layout/Section";
 import FeatureCard from "@/components/common/FeatureCard";
 import FeatureCardGroup from "@/components/common/FeatureCardGroup";
 import Accordion from "@/components/common/Accordion";
-
 import Logo from "@/assets/logo_01.svg";
-import { useEffect } from "react";
-import backendHelper from "@/utils/backendConfigHelper"
+// import heroImage from "@/assets/images/emilio-garcia-AWdCgDDedH0-unsplash.jpg";
+import backendHelper from "@/utils/backendConfigHelper";
 const lorem = new LoremIpsum();
 
 export default function IndexPage() {
   const { config, setConfig } = useConfigStore();
 
   useEffect(() => {
-    fetchBackEndConfig()
+    fetchBackEndConfig();
   }, []);
 
   const fetchBackEndConfig = async () => {
@@ -33,16 +32,17 @@ export default function IndexPage() {
 
       if (response.ok) {
         const { data } = await response.json();
-        setConfig(data)
+        setConfig(data);
         return data;
       }
     } catch (error) {
       console.error("Error: ", error);
     }
   };
+
   return (
     <>
-      <Hero
+      {/* <Hero
         dark
         top
         minHeight="md"
@@ -59,6 +59,25 @@ export default function IndexPage() {
             <Button>Kom igång nu</Button>
           </div>
         </Section>
+      </Hero> */}
+
+      <Hero dark top minHeight="sm" className="bg-primary text-shadow-lg/50">
+        <Section
+          classes={{ innerContainer: "flex flex-col text-center pa-sm" }}
+          maxWidth="3xl"
+        >
+          <img src={Logo} alt="Logga" className="w-full max-w-[100px] mx-auto" />
+          <h1 className="title">
+            {config
+              ? backendHelper(config.landingpage.sections, "hero")?.title
+              : siteConfig.name}
+          </h1>
+          <p className="">
+            {config
+              ? backendHelper(config.landingpage.sections, "hero")?.text
+              : lorem.generateSentences(3)}
+          </p>
+        </Section>
       </Hero>
 
       <Section maxWidth="4xl">
@@ -66,17 +85,32 @@ export default function IndexPage() {
           <FeatureCard
             title="Enkelt"
             icon="famicons:football-outline"
-            textContent={config ? backendHelper(config.landingpage.sections, "featureCard1")?.text : lorem.generateSentences(1)}
+            textContent={
+              config
+                ? backendHelper(config.landingpage.sections, "featureCard1")
+                    ?.text
+                : lorem.generateSentences(1)
+            }
           />
           <FeatureCard
             title="Inspirerande"
             icon="mage:light-bulb"
-            textContent={config ? backendHelper(config.landingpage.sections, "featureCard2")?.text : lorem.generateSentences(1)}
+            textContent={
+              config
+                ? backendHelper(config.landingpage.sections, "featureCard2")
+                    ?.text
+                : lorem.generateSentences(1)
+            }
           />
           <FeatureCard
             title="Vetenskapligt"
             icon="hugeicons:brain-02"
-            textContent={config ? backendHelper(config.landingpage.sections, "featureCard3")?.text : lorem.generateSentences(1)}
+            textContent={
+              config
+                ? backendHelper(config.landingpage.sections, "featureCard3")
+                    ?.text
+                : lorem.generateSentences(1)
+            }
           />
         </FeatureCardGroup>
       </Section>
