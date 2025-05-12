@@ -79,7 +79,7 @@ export const siteConfig = {
         href: "#",
         variant: "dropdown",
         children: [
-          { label: "Startsidan", href: "/superadmin/edit-pages" },
+          { label: "Material på sidor", href: "/superadmin/edit-pages" },
           { label: "Kurser", href: "/superadmin/edit-courses" },
         ],
       },

@@ -10,7 +10,7 @@ export const superadminRoutes = [
       { index: true, element: <SuperAdminDashboard /> },
       { path: "edit-courses", element: <EditCourses /> },
       { path: "edit-pages", element: <EditPages /> },
-      { path: "organizations", element: <Organizations /> },
+      { path: "organizations", element: <Organizations /> }
     ],
   },
 ];
