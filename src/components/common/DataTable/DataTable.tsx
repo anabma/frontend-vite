@@ -195,6 +195,7 @@ export default function DataTable<T extends Record<string, any>>({
             onSearchChange={onSearchChange}
             onRowsPerPageChange={onRowsPerPageChange}
             onClearSelection={handleClearSelection}
+            selectionMode={selectionMode}
           />
         }
         topContentPlacement="outside"
@@ -222,9 +223,9 @@ export default function DataTable<T extends Record<string, any>>({
           isLoading={isLoading}
         >
           {(item) => (
-            <TableRow key={getRowKey(item)}>
+            <TableRow key={getRowKey(item)} className="cursor-pointer hover:bg-default-100 rounded-lg">
               {(columnKey) => (
-                <TableCell>{renderCell(item, columnKey)}</TableCell>
+                <TableCell className="first:rounded-l-lg last:rounded-r-lg">{renderCell(item, columnKey)}</TableCell>
               )}
             </TableRow>
           )}
