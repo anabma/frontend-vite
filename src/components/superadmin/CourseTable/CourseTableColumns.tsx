@@ -2,9 +2,11 @@ import { Button } from "@heroui/react";
 
 import { Column } from "@/components/common/DataTable";
 import { ICourse } from "@/types/models/course";
+import { GeneralModalRef } from "@/components/common/Modal";
 
 export function createCourseTableColumns(
   navigate: (path: string) => void,
+  modalRef: React.RefObject<GeneralModalRef>
 ): Column<ICourse>[] {
   return [
     { name: "Namn", uid: "name", sortable: true },
@@ -17,17 +19,9 @@ export function createCourseTableColumns(
             size="sm"
             color="primary"
             variant="light"
-            onPress={() => navigate(`/courses/${item.id}`)}
+            onPress={() => modalRef.current?.open(item)}
           >
-            Hantera
-          </Button>
-          <Button
-            size="sm"
-            color="danger"
-            variant="light"
-            onPress={() => console.log("Delete course", item.id)}
-          >
-            Ta bort
+            Redigera
           </Button>
         </div>
       ),

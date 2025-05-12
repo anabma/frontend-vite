@@ -27,6 +27,7 @@ export default function TableHeader<T extends Record<string, any>>({
   selectedItems,
   totalItems,
   onClearSelection,
+  selectionMode,
 }: TableHeaderProps<T>) {
   /**
    * Creates select dropdown options from the provided options array
@@ -102,8 +103,8 @@ export default function TableHeader<T extends Record<string, any>>({
         <div>{actionButtons}</div>
       </div>
 
-      {/* Selection bar */}
-      {selectedKeys &&
+      {/* Selection bar - only show for multiple selection mode */}
+      {selectionMode === "multiple" && selectedKeys &&
         (selectedKeys === "all" ||
           (selectedKeys as Set<React.Key>).size > 0) && (
           <TableSelection

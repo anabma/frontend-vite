@@ -100,6 +100,7 @@ export interface TableHeaderProps<T> {
   selectedItems: T[];
   totalItems: number;
   onClearSelection: () => void;
+  selectionMode?: "none" | "single" | "multiple";
 }
 
 /**
