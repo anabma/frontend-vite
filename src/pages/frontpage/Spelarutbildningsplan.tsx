@@ -1,17 +1,17 @@
 import Section from "@/components/layout/Section";
-import PriceCalculatorCard from "@/components/PriceCalculatorCard";
+import useConfigStore from "@/store/useConfigStore";
+import backendHelper from "@/utils/backendConfigHelper"
+
+import { LoremIpsum } from "lorem-ipsum";
+const lorem = new LoremIpsum();
 
 export default function Page() {
+  const { config } = useConfigStore();
+  
   return (
     <Section>
-      <h1>Vår Spelar&shy;utbildningsplan</h1>
-      <p>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Iure quisquam
-        cumque sint ut aspernatur vel eos qui, eveniet explicabo facilis magnam
-        perspiciatis libero expedita, animi aliquid optio, cupiditate sequi
-        quae.
-      </p>
-      <PriceCalculatorCard />
+      <h1>{config ? backendHelper(config.spelarutbildningsplan.sections, "main")?.title : "Vår Spelarutbildningsplan"}</h1>
+      <p>{config ? backendHelper(config.spelarutbildningsplan.sections, "main")?.text : lorem.generateSentences(3)}</p>
     </Section>
   );
 }
