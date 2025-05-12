@@ -1,4 +1,5 @@
 import Section from "@/components/layout/Section";
+import PriceCalculatorCard from "@/components/PriceCalculatorCard";
 
 export default function Page() {
   return (
@@ -10,6 +11,7 @@ export default function Page() {
         perspiciatis libero expedita, animi aliquid optio, cupiditate sequi
         quae.
       </p>
+      <PriceCalculatorCard />
     </Section>
   );
 }
