@@ -14,12 +14,6 @@ export interface DescriptionEditorProps {
   onChange: (value: string) => void;
 }
 
-export interface ImageUploadProps {
-  selectedImage: File | null;
-  setSelectedImage: (file: File | null) => void;
-  currentLogo?: string | null;
-}
-
 export interface FeedbackFormData {
   category: "BUG" | "SUGGESTION" | "OTHER";
   message: string;
