@@ -3,4 +3,5 @@ export interface IDocument {
   title: string;
   description: string;
   fileURL: string;
+  imgURL?: string;
 }
