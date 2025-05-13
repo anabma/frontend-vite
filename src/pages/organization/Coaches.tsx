@@ -21,16 +21,15 @@ export default function Page() {
     organizationId: user?.organizationId,
     role: "USER",
   });
+  const coaches = usersResponse?.data || [];
 
   // Get seats
   const { data: seatsResponse } = api.seats.useOrganizationSeats(orgId);
 
   // Get invite codes
-  const { data: invitesResponse } =
-    api.organizations.useOrganizationInvites(orgId);
-
-  const coaches = usersResponse?.data || [];
+  const { data: invitesResponse } = api.invites.useOrganizationInvites(orgId);
   const invites = invitesResponse?.data || [];
+
   const coachesAmount = usersResponse?.meta?.total || 0;
   const invitesAmount = invitesResponse?.meta?.total || 0;
   const usedSeatsAmount = seatsResponse?.data.length || 0;

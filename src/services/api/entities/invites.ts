@@ -23,30 +23,102 @@ export const createInviteApiHooks = (queryClient: QueryClient) => {
 
     // Create an invitation for an organization
     useCreateOrganizationInvite: (orgId: string | undefined) => {
-      const mutation = createApiHooks<IInvitationCode>(
+      const baseMutation = createApiHooks<IInvitationCode>(
         "invites",
         queryClient,
       ).useCreate();
 
       return {
-        ...mutation,
+        ...baseMutation,
+        mutate: async (data: { email: string }, options?: any) => {
+          if (!orgId) throw new Error("Organization ID is required");
+
+          const apiBaseUrl = import.meta.env.VITE_BACKEND_URL || "";
+
+          try {
+            // Use the invites endpoint with organization prefix
+            const response = await fetch(
+              `${apiBaseUrl}/organizations/${orgId}/invites`,
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                },
+                credentials: "include", // Important for auth cookies
+                body: JSON.stringify(data),
+              },
+            );
+
+            if (!response.ok) {
+              const error = await response.json();
+
+              throw new Error(error.message || "Failed to create invitation");
+            }
+
+            const responseData = await response.json();
+
+            // Invalidate ALL related invite queries to ensure fresh data everywhere
+            queryClient.invalidateQueries({
+              queryKey: ["organizations", "invites", orgId],
+            });
+
+            // Also invalidate the organizations hook queries
+            queryClient.invalidateQueries({
+              queryKey: ["organizations", orgId, "invites"],
+            });
+
+            // Call onSuccess callback if provided
+            if (options?.onSuccess) {
+              options.onSuccess(responseData);
+            }
+
+            // Invalidate relevant queries
+            queryClient.invalidateQueries({
+              queryKey: ["organizations", "invites", orgId],
+            });
+
+            return responseData;
+          } catch (error) {
+            // Call onError callback if provided
+            if (options?.onError) {
+              options.onError(error);
+            }
+            throw error;
+          } finally {
+            // Call onSettled callback if provided
+            if (options?.onSettled) {
+              options.onSettled();
+            }
+          }
+        },
         mutateAsync: async (data: { email: string }) => {
           if (!orgId) throw new Error("Organization ID is required");
 
+          const apiBaseUrl = import.meta.env.VITE_BACKEND_URL || "";
+
           // Use the invites endpoint with organization prefix
-          const response = await fetch(`/api/organizations/${orgId}/invites`, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
+          const response = await fetch(
+            `${apiBaseUrl}/organizations/${orgId}/invites`,
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              credentials: "include", // Important for auth cookies
+              body: JSON.stringify(data),
             },
-            body: JSON.stringify(data),
-          });
+          );
 
           if (!response.ok) {
             const error = await response.json();
 
             throw new Error(error.message || "Failed to create invitation");
           }
+
+          // Invalidate query after successful creation
+          queryClient.invalidateQueries({
+            queryKey: ["organizations", "invites", orgId],
+          });
 
           return response.json();
         },
