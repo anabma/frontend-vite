@@ -50,7 +50,9 @@ export default function Page() {
         <h1 className="text-4xl sm:text-6xl mb-8">Hantera abonnemang</h1>
         <div className="flex flex-col md:flex-row gap-16 items-center">
           <SubscriptionCost organization={organization} />
-          <AvailableSeats organization={organizationWithSeats as IOrganization} />
+          <AvailableSeats
+            organization={organizationWithSeats as IOrganization}
+          />
         </div>
       </Section>
       <Section className="bg-primary">
