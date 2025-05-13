@@ -45,7 +45,7 @@ const GeneralModal = forwardRef<GeneralModalRef, GeneralModalProps>(
     }));
 
     return (
-      <Modal isOpen={isOpen} size={size} onClose={() => setIsOpen(false)}>
+      <Modal isOpen={isOpen} size={size} onClose={() => setIsOpen(false)} scrollBehavior="inside">
         <ModalContent>
           <ModalHeader>{title}</ModalHeader>
           <ModalBody className="mb-4">

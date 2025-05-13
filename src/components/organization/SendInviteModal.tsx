@@ -1,8 +1,13 @@
 import { useState, FormEvent } from "react";
-import { Form, Input, Button, addToast } from "@heroui/react";
+import { Form, Input, Button, addToast, Snippet } from "@heroui/react";
 
 import { useApi } from "@/services/useApi";
 import useUserStore from "@/store/useUserStore";
+import { IInvitationCode } from "@/types";
+
+interface ResultResponse {
+  data: any;
+}
 
 export default function InvitesModal() {
   const api = useApi();
@@ -16,6 +21,7 @@ export default function InvitesModal() {
 
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState("");
+  const [inviteCode, setInviteCode] = useState<string | null>(null);
 
   const [submitted, setSubmitted] = useState<{
     [key: string]: FormDataEntryValue;
@@ -28,21 +34,25 @@ export default function InvitesModal() {
 
     setSubmitted(data);
     createInvite(data, {
-      onSuccess: (result) => {
+      onSuccess: (result: ResultResponse) => {
         setLoading(false);
         setEmail("");
+
+        if (result?.data?.code) {
+          setInviteCode(result.data.code);
+        }
+
         addToast({
           title: "Inbjudan skickad",
           description: `En inbjudan har skickats till ${data.email}`,
           timeout: 5000,
           icon: "mingcute:check-circle-fill",
         });
-
-        // Manually refetch invites if invalidation doesn't work
         refetchInvites();
       },
       onError: (error) => {
         setLoading(false);
+        setInviteCode(null);
         addToast({
           title: "Fel vid inbjudan",
           description:
@@ -56,17 +66,30 @@ export default function InvitesModal() {
 
   return (
     <>
-      <Form className="w-full max-w-xs" onSubmit={handleCreateInvite}>
+      {submitted && (
+        <div className="text-default-500 text-center">
+          <Snippet size="lg">{inviteCode}</Snippet>
+          <p className="text-medium text-gray-500 mt-1">
+            Dela denna kod med användaren för att de ska kunna registrera sig.
+          </p>
+        </div>
+      )}
+      <Form className="w-full flex-row" onSubmit={handleCreateInvite}>
         <Input
           isRequired
-          errorMessage="Please enter a valid email"
+          errorMessage="Ange en giltig epostadress"
           label="Email"
-          labelPlacement="outside"
           name="email"
-          placeholder="Enter your email"
+          placeholder="Fyll i emailadress"
           type="email"
+          className="inline-block"
         />
-        <Button type="submit" variant="bordered" isDisabled={loading}>
+        <Button
+          type="submit"
+          variant="bordered"
+          isDisabled={loading}
+          className="m-2"
+        >
           {loading ? (
             <>
               {/* <Spinner size="sm" color="white" /> */}
@@ -76,11 +99,6 @@ export default function InvitesModal() {
             "Skicka inbjudan"
           )}
         </Button>
-        {submitted && (
-          <div className="text-small text-default-500">
-            You submitted: <code>{JSON.stringify(submitted)}</code>
-          </div>
-        )}
       </Form>
     </>
   );

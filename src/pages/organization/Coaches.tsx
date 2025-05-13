@@ -48,37 +48,6 @@ export default function Page() {
   const [courseFilter, setCourseFilter] = useState<string>();
   const [seatFilter, setSeatFilter] = useState<boolean | null>(null);
 
-  // useEffect(() => {
-  //   const fetchInviteCodes = async () => {
-  //     try {
-  //       const response = await fetch(
-  //         `http://localhost:3000/organizations/${user?.organizationId}/invite`,
-  //         {
-  //           method: "GET",
-  //           headers: {
-  //             "Content-Type": "application/json",
-  //           },
-  //         }
-  //       );
-
-  //       if (response.ok) {
-  //         const { message } = await response.json();
-
-  //         setInviteCodes(message);
-  //       }
-  //     } catch (error) {
-  //       console.error("Error: ", error);
-  //     }
-  //   };
-
-  //   fetchInviteCodes();
-  // }, [user?.organizationId]);
-
-  // useEffect(() => {
-  //   if (organizationData) {
-  //     setSeatUserIds(organizationData.seats.map((seat) => seat.userId));
-  //   }
-  // }, [organizationData]);
 
   // const isFiltered = (trainer: ITrainer) => {
   //   if (searchTerm) {
