@@ -1,4 +1,5 @@
 import GeneralModal, { GeneralModalRef } from "@/components/common/Modal";
+import { IDocument } from "./models";
 import { IFeedback } from "./models";
 
 export interface ITrainingCard {
@@ -39,11 +40,40 @@ export interface superadminCardProps {
   unit?: string;
 }
 
+export interface CreateDocumentFormData {
+  title: string;
+  description: string;
+  fileURL: string;
+  imgURL?: string;
+}
+
+export interface FormData {
+  id: string;
+  title: string;
+  description: string;
+  fileURL: string;
+  imgURL?: string;
+}
+
+export interface AddingDocumentFormProps {
+  modalRef: React.RefObject<GeneralModalRef>;
+}
+
+export interface EditDocumentWithFormProps {
+  modalRef: React.RefObject<GeneralModalRef>;
+  documentData: FormData;
+}
+
+export interface AddDocumentWithFormProps {
+  modalRef: React.RefObject<GeneralModalRef>;
+  documentData?: FormData;
+}
+
 export interface InboxProps {
-    feedback: IFeedback[];
-    onOpen: (msg: IFeedback) => void;
-    selected: IFeedback | null
-  }
+  feedback: IFeedback[];
+  onOpen: (msg: IFeedback) => void;
+  selected: IFeedback | null;
+}
 
 export interface OpenMessageProps {
   feedback: IFeedback;

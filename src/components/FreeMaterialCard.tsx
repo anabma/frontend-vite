@@ -3,6 +3,7 @@ import { Button, Accordion, AccordionItem } from "@heroui/react";
 import { Icon } from "@iconify/react/dist/iconify.js";
 
 import { IDocument } from "@/types";
+import { loremIpsum } from "lorem-ipsum";
 
 export default function FreeMaterialCard({
   id,
@@ -25,8 +26,8 @@ export default function FreeMaterialCard({
         classNames={{
           indicator: "text-white text-2xl sm:text-4xl",
         }}
-        className="bg-slate-400 flex-row items-center justify-between hover:brightness-95 transition-colors duration-1000"
-        title={ 
+        className="bg-neutral-400 flex-row items-center justify-between hover:brightness-95 transition-colors duration-1000"
+        title={
           <div className="flex flex-row justify-between items-center text-white">
             <div className="flex flex-row">
               <Icon
@@ -35,9 +36,11 @@ export default function FreeMaterialCard({
               />
               <div className="flex flex-col gap-3">
                 <h4 className="text-xl sm:text-3xl ">{title}</h4>
-                <p className={`text-sm sm:text-base text-gray-800 font-light transition-all duration-300 ${
+                <p
+                  className={`text-sm sm:text-base text-white font-light transition-all duration-300 ${
                     isOpen ? "line-clamp-none" : "line-clamp-2"
-                  }`}>
+                  }`}
+                >
                   {description}
                 </p>
               </div>
