@@ -1,4 +1,5 @@
 import GeneralModal, { GeneralModalRef } from "@/components/common/Modal";
+import { IFeedback } from "./models";
 
 export interface ITrainingCard {
   title: string;
@@ -42,4 +43,14 @@ export interface superadminCardProps {
   number: number;
   footerText?: string;
   unit?: string;
+}
+
+export interface InboxProps {
+    feedback: IFeedback[];
+    onOpen: (msg: IFeedback) => void;
+    selected: IFeedback | null
+  }
+
+export interface OpenMessageProps {
+  feedback: IFeedback;
 }

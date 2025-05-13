@@ -2,6 +2,7 @@ import { IOrganization } from "./organization";
 import { ITeam } from "./team";
 import { ICourse } from "./course";
 import { IOrgCourse } from "./orgCourse";
+import { IFeedback } from "./feedback";
 
 export interface IUser {
   id: string;
@@ -17,4 +18,5 @@ export interface IUser {
   OrgCourse?: IOrgCourse[];
   teams?: ITeam[];
   profileImage: string;
+  feedback?: IFeedback[];
 }
