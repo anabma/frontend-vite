@@ -1,17 +1,17 @@
 import { useEffect } from "react";
 import { LoremIpsum } from "lorem-ipsum";
-// import { Button } from "@heroui/react";
-
 import { siteConfig } from "@/config/site";
 import useConfigStore from "@/store/useConfigStore";
 import Hero from "@/components/layout/Hero";
 import Section from "@/components/layout/Section";
 import FeatureCard from "@/components/common/FeatureCard";
 import FeatureCardGroup from "@/components/common/FeatureCardGroup";
-import Accordion from "@/components/common/Accordion";
 import Logo from "@/assets/logo_01.svg";
-// import heroImage from "@/assets/images/emilio-garcia-AWdCgDDedH0-unsplash.jpg";
+import heroImage from "@/assets/images/fotball.jpg";
+import heroImage2 from "@/assets/images/team.jpg";
 import backendHelper from "@/utils/backendConfigHelper";
+import { Icon } from "@iconify/react/dist/iconify.js";
+import { Button } from "@heroui/react";
 const lorem = new LoremIpsum();
 
 export default function IndexPage() {
@@ -60,66 +60,172 @@ export default function IndexPage() {
           </div>
         </Section>
       </Hero> */}
-
-      <Hero dark top minHeight="sm" className="bg-primary text-shadow-lg/50">
+      <Hero dark top className="bg-primary text-shadow-lg/50">
         <Section
-          classes={{ innerContainer: "flex flex-col text-center pa-sm" }}
+          classes={{ innerContainer: "flex flex-col text-center p-2" }}
           maxWidth="3xl"
         >
-          <img src={Logo} alt="Logga" className="w-full max-w-[100px] mx-auto" />
-          <h1 className="title">
+          <img
+            src={Logo}
+            alt="Logga"
+            className="w-full max-w-[100px] mx-auto mb-4"
+          />
+          <h1 className="title text-5xl">
             {config
               ? backendHelper(config.landingpage.sections, "hero")?.title
               : siteConfig.name}
           </h1>
-          <p className="">
-            {config
+          <p className="text-xl">
+            Strukturerad spelarutveckling för föreningar med ambition
+            {/* {config
               ? backendHelper(config.landingpage.sections, "hero")?.text
-              : lorem.generateSentences(3)}
+              : lorem.generateSentences(3)} */}
           </p>
         </Section>
       </Hero>
-
       <Section maxWidth="4xl">
+        <p className="">
+          Vi stöttar föreningar i att planera, genomföra och följa upp en
+          långsiktig utbildning för sina spelare. Vi skapar en röd tråd i
+          spelarutvecklingen genom:
+        </p>
         <FeatureCardGroup>
           <FeatureCard
-            title="Enkelt"
-            icon="famicons:football-outline"
-            textContent={
-              config
-                ? backendHelper(config.landingpage.sections, "featureCard1")
-                    ?.text
-                : lorem.generateSentences(1)
-            }
+            className="shadow-lg shadow-amber-400 border-small border-gray-500 bg-amber-100"
+            title="STRUKTURERADE TRÄNINGSPROGRAM"
+            icon="carbon:soccer"
+            // textContent={
+            //   config
+            //     ? backendHelper(config.landingpage.sections, "featureCard1")
+            //         ?.text
+            //     : lorem.generateSentences(1)
+            // }
           />
           <FeatureCard
-            title="Inspirerande"
-            icon="mage:light-bulb"
-            textContent={
-              config
-                ? backendHelper(config.landingpage.sections, "featureCard2")
-                    ?.text
-                : lorem.generateSentences(1)
-            }
+            className="shadow-lg shadow-amber-400 border-small border-gray-500 bg-amber-100"
+            title="TYDLIGA STEG"
+            icon="fluent:text-word-count-20-regular"
+            // textContent={
+            //   config
+            //     ? backendHelper(config.landingpage.sections, "featureCard2")
+            //         ?.text
+            //     : lorem.generateSentences(1)
+            // }
           />
           <FeatureCard
-            title="Vetenskapligt"
-            icon="hugeicons:brain-02"
-            textContent={
-              config
-                ? backendHelper(config.landingpage.sections, "featureCard3")
-                    ?.text
-                : lorem.generateSentences(1)
-            }
+            className="shadow-lg shadow-amber-400 border-small border-gray-500 bg-amber-100"
+            title="INDIVIDUELLA UTVECKLINGSMÅL"
+            icon="game-icons:goal-keeper"
+            // textContent={
+            //   config
+            //     ? backendHelper(config.landingpage.sections, "featureCard3")
+            //         ?.text
+            //     : lorem.generateSentences(1)
+            // }
           />
         </FeatureCardGroup>
       </Section>
-
+      <Hero light bgImg={heroImage}>
+        <div className="w-full m-[6rem] mx-auto max-w-4xl h-full flex justify-end items-center">
+          <div className="max-w-md p-4 mx-6 bg-white rounded-md border border-gray-800 shadow-md md:p-8">
+            <h2 className="text-3xl font-medium md:text-3xl">
+              Bygg
+              <span className="text-primary"> framtidens fotbollsspelare </span>
+              med en tydlig <span className="font-semibold">utvecklingplan</span>
+            </h2>
+          </div>
+        </div>
+      </Hero>
+      <Section maxWidth="5xl">
+        <div className="flex gap-8 flex-col md:flex-row md:gap-20">
+          <div className="flex flex-col">
+            <div>
+              <h3 className="text-primary mb-3">
+                Vårt mål med spelarutbildningen
+              </h3>
+              <p>
+                Vi vill inspirera så många barn och unga som möjligt att spela
+                fotboll länge – och ge dem chansen att nå sin fulla potential.
+              </p>
+            </div>
+          </div>
+          <div>
+            <div className="flex flex-col">
+              <h4 className="flex gap-2 items-center mb-2">
+                <Icon icon="octicon:goal-24" />
+                Spelaren i centrum
+              </h4>
+              <p>
+                Vår vision är att utbilda starka och intelligenta
+                fotbollsspelare med en god teknisk plattform som är redo för en
+                elitsatsning eller seniorspel.
+              </p>
+              <h4 className="flex gap-2 items-center mt-5 mb-2">
+                <Icon icon="ion:binoculars-outline" />
+                En helhetssyn på spelarutbildning
+              </h4>
+              <p>
+                Vi bygger vår spelarutbildning på vetenskaplig forskning genom
+                att skapa en utvecklingsmiljö där fysisk, teknisk och mental
+                träning är anpassad efter spelarnas ålder och behov.
+              </p>
+            </div>
+          </div>
+        </div>
+      </Section>
+      <Hero light minHeight="sm" className="bg-amber-100 text-shadow-lg/50">
+        <Section maxWidth="5xl">
+          <FeatureCardGroup>
+            <FeatureCard
+              className="text-primary"
+              title="Enkel utvecklingsväg"
+              icon="hugeicons:chart-up"
+              textContent="En tydlig väg för spelare att utvecklas genom strukturerade träningsprogram och individuella mål."
+              // textContent={
+              //   config
+              //     ? backendHelper(config.landingpage.sections, "featureCard1")
+              //         ?.text
+              //     : lorem.generateSentences(1)
+              // }
+            />
+            <FeatureCard
+              className="text-primary"
+              title="Inspirerande utmaningar"
+              icon="game-icons:stairs-goal"
+              textContent="Vi erbjuder spelarna utmanande och roliga träningsmoment som främjar kontinuerlig utveckling."
+              // textContent={
+              //   config
+              //     ? backendHelper(config.landingpage.sections, "featureCard1")
+              //         ?.text
+              //     : lorem.generateSentences(1)
+              // }
+            />
+            <FeatureCard
+              className="text-primary"
+              title="Vetenskaplig grund"
+              icon="la:chalkboard-teacher"
+              textContent="Genom SvFF:s och UEFA:s metoder säkerställer vi långsiktig och rätt utveckling för både spelare och tränare."
+              // textContent={
+              //   config
+              //     ? backendHelper(config.landingpage.sections, "featureCard1")
+              //         ?.text
+              //     : lorem.generateSentences(1)
+              // }
+            />
+          </FeatureCardGroup>
+        </Section>
+      </Hero>
+      <Hero dark overlay="bg-primary/60" minHeight="sm" bgImg={heroImage2}>
+        <Section classes={{ innerContainer: "flex flex-col items-center" }}>
+          <div>
+            <h3>Från bollkul till seniorfotboll</h3>
+            <p>Läs mer om hur vi skapar en röd tråd i spelarutveckling</p>
+            <Button className="bg-amber-400 mt-4">Läs mer här</Button>
+          </div>
+        </Section>
+      </Hero>
       {/* <LandingPageContainer /> */}
       {/* <EmailInput /> */}
-      <Section>
-        <Accordion />
-      </Section>
     </>
   );
 }
