@@ -4,13 +4,23 @@ import clsx from "clsx";
 interface HeroProps {
   children: ReactNode;
   className?: string;
-  minHeight?: "sm" | "md" | "lg" | "xl" | "2xl" | "screen";
+  minHeight?:
+    | "2xs"
+    | "xs"
+    | "sm"
+    | "md"
+    | "lg"
+    | "xl"
+    | "2xl"
+    | "screen"
+    | "full";
   top?: boolean;
   dark?: boolean;
   light?: boolean;
   bgImg?: string;
   overlay?: string;
   imageFilter?: string;
+  fullWidth?: boolean;
 }
 
 export default function Hero({
@@ -23,8 +33,10 @@ export default function Hero({
   bgImg,
   overlay, // e.g. "bg-green-700/50"
   imageFilter,
+  fullWidth = false,
 }: HeroProps) {
   const minHeightClasses = {
+    "2xs": "min-h-[8rem]",
     xs: "min-h-[16rem]",
     sm: "min-h-[24rem]",
     md: "min-h-[32rem]",
@@ -60,11 +72,18 @@ export default function Hero({
           />
 
           {/* Color overlay */}
-          {overlay && <div className={clsx("absolute inset-0 z-1", overlay)} />}
+          {overlay && <div className={clsx("absolute inset-0 z-0", overlay)} />}
         </>
       )}
       {/* Content */}
-      <div className="relative z-10 h-full">{children}</div>
+      <div
+        className={clsx("relative z-10 h-full", {
+          "w-full": fullWidth,
+          "container mx-auto px-4": !fullWidth,
+        })}
+      >
+        {children}
+      </div>
     </div>
   );
 }
