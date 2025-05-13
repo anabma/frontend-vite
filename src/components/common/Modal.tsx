@@ -16,10 +16,22 @@ export interface GeneralModalRef {
 interface GeneralModalProps {
   title?: string;
   footer?: React.ReactNode;
-  children?: (data: unknown) => React.ReactNode; 
+  children?: (data: unknown) => React.ReactNode;
+  size?:
+    | "2xl"
+    | "xs"
+    | "sm"
+    | "md"
+    | "lg"
+    | "xl"
+    | "3xl"
+    | "4xl"
+    | "5xl"
+    | "full"
+    | undefined;
 }
 const GeneralModal = forwardRef<GeneralModalRef, GeneralModalProps>(
-  ({ title, footer, children }, ref) => {
+  ({ title, footer, children, size = "2xl" }, ref) => {
     const [isOpen, setIsOpen] = useState(false);
     const [data, setData] = useState<unknown>(null);
 
@@ -33,17 +45,17 @@ const GeneralModal = forwardRef<GeneralModalRef, GeneralModalProps>(
     }));
 
     return (
-      <Modal isOpen={isOpen} size="5xl" onClose={() => setIsOpen(false)}>
+      <Modal isOpen={isOpen} size={size} onClose={() => setIsOpen(false)}>
         <ModalContent>
           <ModalHeader>{title}</ModalHeader>
-          <ModalBody>
+          <ModalBody className="mb-4">
             {typeof children === "function" ? children(data) : children}
           </ModalBody>
           {footer && <ModalFooter>{footer}</ModalFooter>}
         </ModalContent>
       </Modal>
     );
-  },
+  }
 );
 
 GeneralModal.displayName = "GeneralModal";

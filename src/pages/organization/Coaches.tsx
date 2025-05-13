@@ -128,6 +128,7 @@ export default function Page() {
               <span>Inbjudna: </span> {invitesAmount}
             </div>
           </StatsCard>
+
           {/* Kursplatser */}
           <StatsCard buttons={[{ label: "Ändra abonnemang" }]}>
             <div className="text-lg font-bold">Kursplatser</div>

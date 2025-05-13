@@ -6,7 +6,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { createCoachTableColumns } from "./CoachTableColumns";
 import { filterCoaches, sortCoaches } from "./CoachTableUtils";
 // import { useCoachSelectionActions } from "./CoachSelectionActions";
-import CoachTableModal from "./CoachTableModal";
+import CoachModal from "../CoachModal";
 
 import DataTable from "@/components/common/DataTable";
 import { useDataTableFilters } from "@/components/common/DataTable/hooks";
@@ -63,7 +63,7 @@ export default function CoachTable({ coaches }: { coaches: IUser[] }) {
         selectionMode="multiple"
       />
       <GeneralModal ref={modalRef} title="Hantera tränare">
-        {(data) => <CoachTableModal user={selectedCoach as IUser} />}
+        {(data) => <CoachModal user={selectedCoach as IUser} />}
       </GeneralModal>
     </>
   );
