@@ -6,12 +6,14 @@ interface FeatureCardGroupProps {
   children: ReactNode;
   columns?: 1 | 2 | 3 | 4;
   maxWidth?: string;
+  className?: string;
 }
 
 export default function FeatureCardGroup({
   children,
   columns = 3,
   maxWidth = "6xl",
+  className,
 }: FeatureCardGroupProps) {
   // Map number of columns to Tailwind classes
   const colClasses = {
@@ -22,7 +24,7 @@ export default function FeatureCardGroup({
   };
 
   return (
-    <Section maxWidth={maxWidth}>
+    <Section maxWidth={maxWidth} className={className}>
       <div className={`grid ${colClasses[columns]} gap-6`}>{children}</div>
     </Section>
   );
