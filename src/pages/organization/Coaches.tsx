@@ -1,13 +1,15 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 
-import Section from "@/components/layout/Section";
-import CoachTable from "@/components/organization/CoachTable";
 import useUserStore from "@/store/useUserStore";
-import { IOrganization, ITrainer } from "@/types";
-import { IInvitationCode } from "@/types/models/invitecode";
-import { ReadOneOrganizationResponse } from "@/types/responses";
-import StatsCard from "@/components/common/StatsCard";
 import { useApi } from "@/services/useApi";
+import { IOrganization, ITrainer, IInvitationCode } from "@/types";
+import { ReadOneOrganizationResponse } from "@/types/responses";
+import Section from "@/components/layout/Section";
+import GeneralModal, { GeneralModalRef } from "@/components/common/Modal";
+import StatsCard from "@/components/common/StatsCard";
+import CoachTable from "@/components/organization/CoachTable";
+import InvitesModal from "@/components/organization/InvitesModal";
+import SendInviteModal from "@/components/organization/SendInviteModal";
 
 export default function Page() {
   const api = useApi();
@@ -34,6 +36,11 @@ export default function Page() {
   const usedSeatsAmount = seatsResponse?.data.length || 0;
   const seatLimit = user?.organization?.subscription?.seatLimit || 0;
 
+  // Modals
+  const invitesModalRef = useRef<GeneralModalRef>(null);
+  const sendInviteModalRef = useRef<GeneralModalRef>(null);
+
+  // Old useState
   const [trainers, setTrainers] = useState<ITrainer[]>();
   const [organizationData, setOrganizationData] = useState<IOrganization>();
   const [inviteCodes, setInviteCodes] = useState<IInvitationCode[]>();
@@ -103,8 +110,14 @@ export default function Page() {
           {/* Tränare */}
           <StatsCard
             buttons={[
-              { label: "Bjud in tränare" },
-              { label: "Visa inbjudningar" },
+              {
+                label: "Bjud in tränare",
+                action: () => sendInviteModalRef.current?.open(),
+              },
+              {
+                label: "Visa inbjudningar",
+                action: () => invitesModalRef.current?.open(),
+              },
             ]}
           >
             <div className="text-lg font-bold">Tränare</div>
@@ -132,6 +145,16 @@ export default function Page() {
       </div>
 
       <CoachTable coaches={coaches} />
+
+      {/* Modal: Inbjudningar */}
+      <GeneralModal ref={invitesModalRef} title="Inbjudningar">
+        {(data) => <InvitesModal />}
+      </GeneralModal>
+
+      {/* Modal: Skicka inbjudningar */}
+      <GeneralModal ref={sendInviteModalRef} title="Bjud in till föreningen">
+        {(data) => <SendInviteModal />}
+      </GeneralModal>
 
       {/* <div className="bg-green-300 p-5 flex justify-center overflow-scroll">
         <div className="grid grid-cols-7 gap-2 w-3/4">
