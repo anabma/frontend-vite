@@ -1,4 +1,5 @@
 import GeneralModal, { GeneralModalRef } from "@/components/common/Modal";
+import { IFeedback } from "./models";
 
 export interface ITrainingCard {
   title: string;
@@ -11,12 +12,6 @@ export interface ITrainingCard {
 export interface DescriptionEditorProps {
   initialValue?: string;
   onChange: (value: string) => void;
-}
-
-export interface ImageUploadProps {
-  selectedImage: File | null;
-  setSelectedImage: (file: File | null) => void;
-  currentLogo?: string | null;
 }
 
 export interface FeedbackFormData {
@@ -42,4 +37,14 @@ export interface superadminCardProps {
   number: number;
   footerText?: string;
   unit?: string;
+}
+
+export interface InboxProps {
+    feedback: IFeedback[];
+    onOpen: (msg: IFeedback) => void;
+    selected: IFeedback | null
+  }
+
+export interface OpenMessageProps {
+  feedback: IFeedback;
 }

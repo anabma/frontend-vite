@@ -54,20 +54,21 @@ export const createOrgApiHooks = (queryClient: QueryClient) => {
 
     // Add profile update mutation
     useUpdateProfile: () => {
-      return useMutation({
-        mutationFn: async ({
-          orgId,
-          data,
-        }: {
+      return useMutation<
+        { data: IOrgProfile },
+        Error,
+        {
           orgId: string;
-          data: Partial<IOrgProfile>;
-        }) => {
+          formData: FormData;
+        }
+      >({
+        mutationFn: async ({ orgId, formData }) => {
           const response = await apiClient<{ data: IOrgProfile }>(
             `orgprofiles/${orgId}`,
             {
               method: "PUT",
-              body: JSON.stringify(data),
-            }
+              body: formData,
+            },
           );
 
           return response;
@@ -77,57 +78,7 @@ export const createOrgApiHooks = (queryClient: QueryClient) => {
           queryClient.invalidateQueries({
             queryKey: ["organizations", "profile", variables.orgId],
           });
-        },
-      });
-    },
-
-    // Add logo upload mutation
-    useUploadLogo: () => {
-      return useMutation({
-        mutationFn: async ({
-          orgId,
-          file,
-          introText,
-        }: {
-          orgId: string;
-          file: File;
-          introText?: string;
-        }) => {
-          const formData = new FormData();
-
-          formData.append("image", file);
-
-          if (introText) {
-            formData.append("introText", introText);
-          }
-
-          const apiBaseUrl = import.meta.env.VITE_BACKEND_URL || "";
-
-          const response = await fetch(
-            `${apiBaseUrl}/orgprofiles/upload/${orgId}`,
-            {
-              method: "POST",
-              body: formData,
-              // Note: Don't set Content-Type header - the browser will set it with the boundary
-            }
-          );
-
-          if (!response.ok) {
-            throw new Error("Failed to update settings");
-          }
-
-          const data = await response.json();
-
-          return data;
-        },
-        onSuccess: (_, variables) => {
-          // Invalidate relevant queries
-          queryClient.invalidateQueries({
-            queryKey: ["organizations", "profile", variables.orgId],
-          });
-          queryClient.invalidateQueries({
-            queryKey: ["organizations", variables.orgId],
-          });
+          queryClient.invalidateQueries({ queryKey: ["users", "me"] });
         },
       });
     },
