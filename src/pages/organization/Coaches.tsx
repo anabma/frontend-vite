@@ -1,19 +1,12 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import Section from "@/components/layout/Section";
 import CoachTable from "@/components/organization/CoachTable";
-
-import CoursesCard from "@/components/CoachesInterface/CoursesCard";
-import TrainersCard from "@/components/CoachesInterface/TrainersCard";
-import { title } from "@/components/primitives";
 import useUserStore from "@/store/useUserStore";
 import { IOrganization, ITrainer } from "@/types";
 import { IInvitationCode } from "@/types/models/invitecode";
 import { ReadOneOrganizationResponse } from "@/types/responses";
-import SearchFilter from "@/components/CoachesInterface/SearchFilter";
-import CourseFilter from "@/components/CoachesInterface/CourseFilter";
-import SeatFilter from "@/components/CoachesInterface/SeatFilter";
-import TrainerCard from "@/components/CoachesInterface/TrainerCard";
+import StatsCard from "@/components/common/StatsCard";
 import { useApi } from "@/services/useApi";
 
 export default function Page() {
@@ -38,6 +31,8 @@ export default function Page() {
   const invites = invitesResponse?.data || [];
   const coachesAmount = usersResponse?.meta?.total || 0;
   const invitesAmount = invitesResponse?.meta?.total || 0;
+  const usedSeatsAmount = seatsResponse?.data.length || 0;
+  const seatLimit = user?.organization?.subscription?.seatLimit || 0;
 
   const [trainers, setTrainers] = useState<ITrainer[]>();
   const [organizationData, setOrganizationData] = useState<IOrganization>();
@@ -104,15 +99,35 @@ export default function Page() {
     <Section>
       <div>
         <h1>Våra tränare</h1>
-        <div className="flex gap-2 justify-center p-5">
-          <TrainersCard
-            invitedAmount={invitesAmount}
-            registeredAmount={coachesAmount}
-          />
-          {/* <CoursesCard
-            avaliableAmount={organization?.subscription?.seatLimit}
-            usedAmount={organization?.seats.length}
-          /> */}
+        <div className="grid grid-cols-2 gap-2 justify-center pb-6">
+          {/* Tränare */}
+          <StatsCard
+            buttons={[
+              { label: "Bjud in tränare" },
+              { label: "Visa inbjudningar" },
+            ]}
+          >
+            <div className="text-lg font-bold">Tränare</div>
+            <div>
+              <span>Registrerade: </span> {coachesAmount}
+            </div>
+            <div>
+              <span>Inbjudna: </span> {invitesAmount}
+            </div>
+          </StatsCard>
+          {/* Kursplatser */}
+          <StatsCard buttons={[{ label: "Ändra abonnemang" }]}>
+            <div className="text-lg font-bold">Kursplatser</div>
+            <div>
+              <span>Tillgängliga: </span> {seatLimit}
+            </div>
+            <div>
+              <span>Använda: </span> {usedSeatsAmount}
+            </div>
+            <div>
+              <span>Lediga: </span> {seatLimit! - usedSeatsAmount!}
+            </div>
+          </StatsCard>
         </div>
       </div>
 

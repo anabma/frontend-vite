@@ -8,8 +8,8 @@ export default function CoursesCard({
   usedAmount: number | undefined;
 }) {
   return (
-    <div className="bg-red-100 p-4 rounded-[8px]">
-      <h1 className="text-lg">Kurserplatser</h1>
+    <div className="bg-yellow-400 p-4 rounded-[8px]">
+      <h1 className="text-lg">Kursplatser</h1>
       <div>
         <span>Tillgängliga: </span>
         {avaliableAmount}
@@ -22,7 +22,7 @@ export default function CoursesCard({
         <span>Lediga: </span>
         {avaliableAmount! - usedAmount!}
       </div>
-      <Button className="mt-2">Ändra abonnemang</Button>
+      <Button className="mt-2" color="primary">Ändra abonnemang</Button>
     </div>
   );
 }
