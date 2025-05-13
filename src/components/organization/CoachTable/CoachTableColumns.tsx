@@ -2,16 +2,29 @@ import { Button, Chip } from "@heroui/react";
 
 import { Column } from "@/components/common/DataTable";
 import { IUser } from "@/types/models/user";
+import DefaultLogo from "@/assets/logo_02.svg";
 
 export function createCoachTableColumns(
   onEdit: (user: IUser) => void,
 ): Column<IUser>[] {
   return [
     {
+      name: "",
+      uid: "profileImage",
+      renderCell: (user) => (
+        <img src={user.profileImage || DefaultLogo} alt="profilbild" width="25" />
+      ),
+    },
+    {
       name: "Namn",
-      uid: "name",
+      uid: "fullName",
       sortable: true,
-      renderCell: (user) => <div className="font-medium">{user.fullName}</div>,
+      renderCell: (user) => (
+        <>
+          <div className="font-medium">{user.fullName}</div>
+          <div className="font-normal">{user.email}</div>
+        </>
+      ),
     },
     {
       name: "Lag",
@@ -34,13 +47,13 @@ export function createCoachTableColumns(
     {
       name: "Åtgärder",
       uid: "actions",
-      renderCell: (team) => (
+      renderCell: (coach) => (
         <div className="flex justify-end">
           <Button
             size="sm"
             color="primary"
             variant="light"
-            onPress={() => onEdit(team)}
+            onPress={() => onEdit(coach)}
           >
             Hantera
           </Button>
