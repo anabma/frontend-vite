@@ -66,14 +66,24 @@ async function apiClient<T>(
   const config: RequestInit = {
     method,
     headers: {
-      "Content-Type": "application/json",
       ...headers,
     },
     credentials: "include",
     ...customConfig,
   };
 
-  if (body) config.body = JSON.stringify(body);
+  // Handle different body types
+  if (body instanceof FormData) {
+    // Don't set Content-Type for FormData - browser will set it with proper boundary
+    config.body = body;
+  } else if (body) {
+    // For JSON data, set Content-Type and stringify
+    config.headers = {
+      "Content-Type": "application/json",
+      ...config.headers,
+    };
+    config.body = JSON.stringify(body);
+  }
 
   try {
     const response = await fetch(`${API_URL}/${endpoint}`, config);
