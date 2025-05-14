@@ -1,8 +1,11 @@
+import { useState } from "react";
 import Section from "@/components/layout/Section";
 import OrgTable from "@/components/superadmin/OrgTable";
+import CreateOrgModal from "@/components/superadmin/OrgTable/CreateOrgModal";
 import { useApi } from "@/services/useApi";
 
 export default function Page() {
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const api = useApi();
 
   const {
@@ -10,6 +13,7 @@ export default function Page() {
     isLoading,
     isError,
     error,
+    refetch,
   } = api.organizations.useList();
 
   if (isLoading) return <Section>Laddar föreningar...</Section>;
@@ -19,8 +23,13 @@ export default function Page() {
 
   return (
     <Section>
-      <h1>Föreningar</h1>
+      <h1 className="mb-4">Föreningar</h1>
       <OrgTable orgs={orgs} />
+      <CreateOrgModal
+        isOpen={isCreateModalOpen}
+        onClose={() => setIsCreateModalOpen(false)}
+        onSuccess={() => refetch()}
+      />
     </Section>
   );
 }

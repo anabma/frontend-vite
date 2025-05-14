@@ -145,6 +145,7 @@ export const siteConfig = {
         variant: "dropdown",
         useUserName: true,
         children: [
+          { label: "Inkorg", href: "/superadmin/inbox" },
           { label: "Mitt konto", href: "/my-account/settings" },
           { label: "Logga ut", href: "/logout", variant: "danger" },
         ],

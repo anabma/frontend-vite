@@ -22,7 +22,7 @@ export default function FeatureCard({
   textContent,
   icon,
   button,
-  bg = "bg-yellow-500",
+  bg,
 }: FeatureCardProps) {
   return (
     <div className={clsx("feature-card", bg, className)}>

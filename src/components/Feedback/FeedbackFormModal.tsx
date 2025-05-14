@@ -8,11 +8,14 @@ import {
   Button,
   Checkbox,
 } from "@heroui/react";
-import { FeedbackFormData } from "@/types";
-import { FeedbackFormProps } from "@/types";
+
 import Rating from "./Rating";
 
-import GeneralModal, { GeneralModalRef } from "@/components/common/Modal";
+import { FeedbackFormData } from "@/types";
+import { FeedbackFormProps } from "@/types";
+import GeneralModal from "@/components/common/Modal";
+import { useApi } from "@/services/useApi";
+import { FeedbackCategory } from "@/types/models/feedback";
 
 export default function FeedbackFormModal({
   modalRef,
@@ -27,57 +30,67 @@ export default function FeedbackFormModal({
     reset,
   } = useForm<FeedbackFormData>();
 
-  const onSubmit: SubmitHandler<FeedbackFormData> = async (data) => {
-    try {
-      const response = await fetch(`http://localhost:3000/feedback`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          ...data,
-          category: data.category.toUpperCase(),
-        }),
-      });
+  const api = useApi();
 
-      if (!response.ok) {
-        const error = await response.json();
-
-        console.error("Error", error);
-        return;
-      }
-      const result = await response.json();
-
-      console.log("Feedback sent:", result);
+  const {
+    mutate: createFeedback,
+    isPending,
+    isError,
+    error,
+  } = api.feedback.useCreate({
+    onSuccess: (data) => {
+      console.log("Feedback sent:", data);
       setSubmitted(true);
       reset();
-    } catch (error) {
-      console.error("Error: ", error);
-    }
+    },
+    onError: (error) => {
+      console.error("Failed to create feedback:", error);
+    },
+  });
+
+  const onSubmit: SubmitHandler<FeedbackFormData> = async (data) => {
+    createFeedback({
+      ...data,
+      category: data.category.toUpperCase() as FeedbackCategory,
+      createdAt: new Date().toISOString(),
+      isResolved: false,
+    });
   };
 
   return (
     <GeneralModal ref={modalRef} title="Lämna feedback">
-      {(data) =>
-        submitted ? (
-          <div className="p-6 text-center">
-            <h2 className="text-xl font-semibold mb-2">
-              Tack för din feedback!
-            </h2>
-            <p className="text-gray-600">
-              Vi uppskattar att du tog dig tid att skriva till oss.
-            </p>
-            <Button
-              className="mt-4 bg-yellow-500"
-              onPress={() => setSubmitted(false)}
-            >
-              Skicka mer feedback
-            </Button>
-          </div>
-        ) : (
+      {(data) => {
+        if (isPending) {
+          return (
+            <div className="p-6 text-center">
+              <h2 className="text-xl font-semibold mb-2">Skickar...</h2>
+              <p className="text-gray-600">Vänligen vänta ett ögonblick.</p>
+            </div>
+          );
+        }
+        if (submitted) {
+          return (
+            <div className="p-6 text-center">
+              <h2 className="text-xl font-semibold mb-2">
+                Tack för din feedback!
+              </h2>
+              <p className="text-gray-600">
+                Vi uppskattar att du tog dig tid att skriva till oss.
+              </p>
+              <Button
+                className="mt-4 bg-yellow-500"
+                onPress={() => setSubmitted(false)}
+              >
+                Skicka mer feedback
+              </Button>
+            </div>
+          );
+        }
+
+        return (
           <Form
-            onSubmit={handleSubmit(onSubmit)}
             className="flex items-center sm:items-start mb-4"
+            onSubmit={handleSubmit(onSubmit)}
           >
             <Controller
               name="rating"
@@ -117,6 +130,7 @@ export default function FeedbackFormModal({
                 <SelectItem key="other">Övrigt</SelectItem>
               </Select>
             </div>
+
             <Textarea
               isRequired
               className="w-64 sm:w-full"
@@ -125,6 +139,13 @@ export default function FeedbackFormModal({
               placeholder="Enter your message"
               {...register("message")}
             />
+
+            {isError && (
+              <p className="text-rose-600 text-sm">
+                Kunde inte skicka feedback: {error.message || "Något gick fel"}
+              </p>
+            )}
+
             <div className="flex flex-col sm:flex-row w-full justify-end items-center mt-6 gap-4">
               {/* <div className="flex flex-col sm:flex-row w-full justify-between items-center mt-6 gap-4"> */}
               {/* <Checkbox color="warning">Gör mig anonym</Checkbox> */}
@@ -133,8 +154,8 @@ export default function FeedbackFormModal({
               </Button>
             </div>
           </Form>
-        )
-      }
+        );
+      }}
     </GeneralModal>
   );
 }

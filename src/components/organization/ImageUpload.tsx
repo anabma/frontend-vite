@@ -1,7 +1,12 @@
 import { useState, useEffect } from "react";
 import { Button } from "@heroui/react";
 
-import { ImageUploadProps } from "@/types";
+interface ImageUploadProps {
+  selectedImage: File | null;
+  setSelectedImage: (file: File | null) => void;
+  currentLogo: string | null | undefined;
+  onRemove: () => void;
+}
 
 const validTypes = ["image/jpeg", "image/png"];
 
@@ -9,6 +14,7 @@ export default function ImageUpload({
   selectedImage,
   setSelectedImage,
   currentLogo,
+  onRemove,
 }: ImageUploadProps) {
   const [preview, setPreview] = useState<string | null>(null);
   const [fileFormatStatus, setFileFormatStatus] = useState<
@@ -17,15 +23,30 @@ export default function ImageUpload({
 
   // Handle existing logo when component mounts
   useEffect(() => {
-    if (!selectedImage && currentLogo) {
-      // If it's a relative path, prepend with API URL
+    if (selectedImage) {
+      // If a new image is selected, show its preview
+      setPreview(URL.createObjectURL(selectedImage));
+    } else if (currentLogo) {
+      // If using current logo from the server, display it
       const logoUrl = currentLogo.startsWith("http")
         ? currentLogo
         : `${import.meta.env.VITE_BACKEND_URL}/${currentLogo}`;
 
       setPreview(logoUrl);
+    } else {
+      // No image
+      setPreview(null);
     }
-  }, [currentLogo, selectedImage]);
+  }, [selectedImage, currentLogo]);
+
+  // Clean up object URLs when component unmounts
+  useEffect(() => {
+    return () => {
+      if (preview && preview.startsWith("blob:")) {
+        URL.revokeObjectURL(preview);
+      }
+    };
+  }, [preview]);
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -34,28 +55,19 @@ export default function ImageUpload({
 
     if (validTypes.includes(file.type)) {
       setSelectedImage(file);
-      setPreview(URL.createObjectURL(file));
       setFileFormatStatus("ok");
     } else {
       setFileFormatStatus("error");
       setSelectedImage(null);
-      setPreview(null);
+      onRemove();
     }
   };
 
-  const resetImage = () => {
+  const handleRemove = () => {
     setSelectedImage(null);
-    if (currentLogo) {
-      // If resetting when there's a current logo, show the current logo
-      const logoUrl = currentLogo.startsWith("http")
-        ? currentLogo
-        : `${import.meta.env.VITE_BACKEND_URL}/${currentLogo}`;
-
-      setPreview(logoUrl);
-    } else {
-      setPreview(null);
-    }
+    setPreview(null);
     setFileFormatStatus(null);
+    onRemove();
   };
 
   return (
@@ -88,16 +100,21 @@ export default function ImageUpload({
 
       <div className="flex gap-4">
         <label className="cursor-pointer bg-[#016fee] text-white p-2 rounded-xl text-md">
-          {selectedImage ? "Ändra bild" : "Ladda upp bild"}
+          {preview ? "Ändra bild" : "Ladda upp bild"}
           <input
             type="file"
-            accept="image/*"
-            onChange={handleImageChange}
+            accept="image/jpeg,image/png"
             className="hidden"
+            onChange={handleImageChange}
           />
         </label>
 
-        <Button color="danger" className="text-white" onPress={resetImage}>
+        <Button
+          color="danger"
+          className="text-white"
+          isDisabled={!preview}
+          onPress={handleRemove}
+        >
           Ta bort
         </Button>
       </div>
