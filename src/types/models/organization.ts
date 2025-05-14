@@ -5,12 +5,14 @@ import { ITrainer } from "./trainer";
 export interface IOrganization {
   id: string;
   name: string;
+  ownerId: string;
   subscription?: ISubscription | null;
   seats: ISeat[];
   users: ITrainer[];
   owner: IUser;
   profile: IOrgProfile;
 }
+
 
 export interface IOrgProfile {
   id: string;

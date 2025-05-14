@@ -10,10 +10,10 @@ export interface IUser {
   firstName: string;
   lastName: string;
   fullName?: string;
-  password: string;
+  password?: string;
   organizationId?: string;
   organization?: IOrganization;
-  role: string;
+  role?: string;
   courses?: ICourse[];
   OrgCourse?: IOrgCourse[];
   teams?: ITeam[];
