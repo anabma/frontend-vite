@@ -33,35 +33,38 @@ export default function InvitesModal() {
     const data = Object.fromEntries(new FormData(e.currentTarget));
 
     setSubmitted(data);
-    createInvite(data, {
-      onSuccess: (result: ResultResponse) => {
-        setLoading(false);
-        setEmail("");
+    createInvite(
+      { email: data.email as string },
+      {
+        onSuccess: (result: ResultResponse) => {
+          setLoading(false);
+          setEmail("");
 
-        if (result?.data?.code) {
-          setInviteCode(result.data.code);
-        }
+          if (result?.data?.code) {
+            setInviteCode(result.data.code);
+          }
 
-        addToast({
-          title: "Inbjudan skickad",
-          description: `En inbjudan har skickats till ${data.email}`,
-          timeout: 5000,
-          icon: "mingcute:check-circle-fill",
-        });
-        refetchInvites();
-      },
-      onError: (error) => {
-        setLoading(false);
-        setInviteCode(null);
-        addToast({
-          title: "Fel vid inbjudan",
-          description:
-            error instanceof Error ? error.message : "Något gick fel",
-          timeout: 5000,
-          color: "danger",
-        });
-      },
-    });
+          addToast({
+            title: "Inbjudan skickad",
+            description: `En inbjudan har skickats till ${data.email}`,
+            timeout: 5000,
+            icon: "mingcute:check-circle-fill",
+          });
+          refetchInvites();
+        },
+        onError: (error: unknown) => {
+          setLoading(false);
+          setInviteCode(null);
+          addToast({
+            title: "Fel vid inbjudan",
+            description:
+              error instanceof Error ? error.message : "Något gick fel",
+            timeout: 5000,
+            color: "danger",
+          });
+        },
+      }
+    );
   };
 
   return (
