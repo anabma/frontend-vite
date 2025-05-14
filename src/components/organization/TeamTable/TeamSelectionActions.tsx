@@ -56,8 +56,8 @@ export function useTeamSelectionActions(options?: {
               // Display a loading indicator that resolves with the promise
               promise: Promise.all(
                 selectedTeams.map((team) =>
-                  api.teams.useDelete().mutateAsync(team.id),
-                ),
+                  api.teams.useDelete().mutateAsync(team.id)
+                )
               )
                 .then(() => {
                   // This will transform the toast to success state
