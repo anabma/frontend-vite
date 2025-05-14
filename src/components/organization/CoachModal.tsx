@@ -3,12 +3,11 @@ import { Icon } from "@iconify/react";
 
 import { useApi } from "@/services/useApi";
 import GeneralModal, { GeneralModalRef } from "@/components/common/Modal";
-import { ITeam, IUser } from "@/types";
+import { ITeam, IUser, ICourse } from "@/types";
 import Logo from "@/assets/logo_02.svg";
 
 export default function CoachModal({ user }: { user: IUser }) {
   const api = useApi();
-  // console.log(user)
 
   function getFormatById(id: string) {
     const { data: formatResponse } = api.gameformats.useById(id);
@@ -56,6 +55,19 @@ export default function CoachModal({ user }: { user: IUser }) {
         <div>Inga lag.</div>
       )}
       <div className="font-bold">Kurser</div>
+      {user.courses && user.courses.length > 0 ? (
+        <div>
+          {user.courses.map((course: ICourse) => (
+            <div key={course.id} className="list-card flex gap-2 items-center">
+              <Icon icon="ri:progress-2-line" fontSize={30} />
+              <div className="mr-auto">{course.name}</div>
+              {<Button size="sm">Visa kurs</Button>}
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div>Inga kurser.</div>
+      )}
     </>
   );
 }
