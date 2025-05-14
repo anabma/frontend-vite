@@ -14,10 +14,11 @@ export interface GeneralModalRef {
 }
 
 interface GeneralModalProps {
-  title?: string;
+  title?: string | ((data: unknown) => string);
   footer?: React.ReactNode;
   children?: (data: unknown) => React.ReactNode; 
 }
+
 const GeneralModal = forwardRef<GeneralModalRef, GeneralModalProps>(
   ({ title, footer, children }, ref) => {
     const [isOpen, setIsOpen] = useState(false);
@@ -32,10 +33,12 @@ const GeneralModal = forwardRef<GeneralModalRef, GeneralModalProps>(
       getData: () => data,
     }));
 
+    const modalTitle = typeof title === 'function' ? title(data) : title;
+
     return (
       <Modal isOpen={isOpen} size="5xl" onClose={() => setIsOpen(false)}>
         <ModalContent>
-          <ModalHeader>{title}</ModalHeader>
+          <ModalHeader>{modalTitle}</ModalHeader>
           <ModalBody>
             {typeof children === "function" ? children(data) : children}
           </ModalBody>

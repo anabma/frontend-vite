@@ -15,6 +15,7 @@ import { FeedbackFormData } from "@/types";
 import { FeedbackFormProps } from "@/types";
 import GeneralModal from "@/components/common/Modal";
 import { useApi } from "@/services/useApi";
+import { FeedbackCategory } from "@/types/models/feedback";
 
 export default function FeedbackFormModal({
   modalRef,
@@ -50,7 +51,9 @@ export default function FeedbackFormModal({
   const onSubmit: SubmitHandler<FeedbackFormData> = async (data) => {
     createFeedback({
       ...data,
-      category: data.category.toUpperCase(),
+      category: data.category.toUpperCase() as FeedbackCategory,
+      createdAt: new Date().toISOString(),
+      isResolved: false,
     });
   };
 

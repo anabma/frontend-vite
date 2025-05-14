@@ -41,6 +41,7 @@ export default function DataTable<T extends Record<string, any>>({
   onSelectionChange,
   isLoading = false,
   selectionActions = [],
+  onRowClick,
 }: DataTableProps<T>) {
   // Table state
   const [filterValue, setFilterValue] = useState("");
@@ -223,7 +224,11 @@ export default function DataTable<T extends Record<string, any>>({
           isLoading={isLoading}
         >
           {(item) => (
-            <TableRow key={getRowKey(item)} className="cursor-pointer hover:bg-default-100 rounded-lg">
+            <TableRow 
+              key={getRowKey(item)} 
+              className="cursor-pointer hover:bg-default-100 rounded-lg"
+              onClick={() => onRowClick?.(item)}
+            >
               {(columnKey) => (
                 <TableCell className="first:rounded-l-lg last:rounded-r-lg">{renderCell(item, columnKey)}</TableCell>
               )}

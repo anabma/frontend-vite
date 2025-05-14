@@ -76,6 +76,7 @@ export interface DataTableProps<T extends Record<string, any>> {
   onSelectionChange?: (keys: Selection) => void;
   isLoading?: boolean;
   selectionActions?: SelectionAction<T>[];
+  onRowClick?: (item: T) => void;
 }
 
 /**
