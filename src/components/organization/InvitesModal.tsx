@@ -1,4 +1,4 @@
-import { Snippet, Button } from "@heroui/react";
+import { Snippet, Button, addToast } from "@heroui/react";
 
 import { useApi } from "@/services/useApi";
 import useUserStore from "@/store/useUserStore";
@@ -12,8 +12,11 @@ export default function InvitesModal() {
   const { data: inviteResponse } = api.invites.useOrganizationInvites(orgId);
   const invites = inviteResponse?.data || [];
 
-  function handleDelete(invite: IInvitationCode) {
+  const { mutate: deleteInvite } = api.invites.useDeleteOrganizationInvite(orgId);
 
+  function handleDelete(invite: IInvitationCode) {
+    deleteInvite({ inviteId: invite.id });
+    // addToast();
   }
 
   return (

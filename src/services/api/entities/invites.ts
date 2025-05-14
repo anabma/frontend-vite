@@ -1,4 +1,4 @@
-import { QueryClient } from "@tanstack/react-query";
+import { QueryClient, useMutation } from "@tanstack/react-query";
 
 import { createApiHooks } from "../hooks";
 import { createSingleParamQuery } from "../queries";
@@ -25,7 +25,7 @@ export const createInviteApiHooks = (queryClient: QueryClient) => {
     useCreateOrganizationInvite: (orgId: string | undefined) => {
       const baseMutation = createApiHooks<IInvitationCode>(
         "invites",
-        queryClient,
+        queryClient
       ).useCreate();
 
       return {
@@ -46,7 +46,7 @@ export const createInviteApiHooks = (queryClient: QueryClient) => {
                 },
                 credentials: "include", // Important for auth cookies
                 body: JSON.stringify(data),
-              },
+              }
             );
 
             if (!response.ok) {
@@ -106,7 +106,7 @@ export const createInviteApiHooks = (queryClient: QueryClient) => {
               },
               credentials: "include", // Important for auth cookies
               body: JSON.stringify(data),
-            },
+            }
           );
 
           if (!response.ok) {
@@ -123,6 +123,38 @@ export const createInviteApiHooks = (queryClient: QueryClient) => {
           return response.json();
         },
       };
+    },
+    useDeleteOrganizationInvite: (orgId: string | undefined) => {
+      return useMutation({
+        mutationFn: async ({ inviteId }: { inviteId: string }) => {
+          if (!orgId) throw new Error("Organization ID is required");
+
+          const apiBaseUrl =
+            import.meta.env.VITE_BACKEND_URL || "http://localhost:3000";
+
+          const response = await fetch(
+            `${apiBaseUrl}/organizations/${orgId}/invites/${inviteId}`,
+            {
+              method: "DELETE",
+              credentials: "include",
+            },
+          );
+
+          if (!response.ok) {
+            const error = await response.json();
+
+            throw new Error(error.message || "Failed to delete invitation");
+          }
+
+          return await response.json();
+        },
+        onSuccess: (_, variables) => {
+          // Invalidate the specific organization's invites query
+          queryClient.invalidateQueries({
+            queryKey: ["organizations", "invites", orgId],
+          });
+        },
+      });
     },
   };
 };
