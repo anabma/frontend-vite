@@ -25,7 +25,7 @@ export const createInviteApiHooks = (queryClient: QueryClient) => {
     useCreateOrganizationInvite: (orgId: string | undefined) => {
       const baseMutation = createApiHooks<IInvitationCode>(
         "invites",
-        queryClient
+        queryClient,
       ).useCreate();
 
       return {
@@ -46,7 +46,7 @@ export const createInviteApiHooks = (queryClient: QueryClient) => {
                 },
                 credentials: "include", // Important for auth cookies
                 body: JSON.stringify(data),
-              }
+              },
             );
 
             if (!response.ok) {
@@ -106,7 +106,7 @@ export const createInviteApiHooks = (queryClient: QueryClient) => {
               },
               credentials: "include", // Important for auth cookies
               body: JSON.stringify(data),
-            }
+            },
           );
 
           if (!response.ok) {

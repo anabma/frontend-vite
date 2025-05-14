@@ -1,9 +1,8 @@
-import { useState, FormEvent } from "react";
+import { useState, FormEvent, useRef } from "react";
 import { Form, Input, Button, addToast, Snippet } from "@heroui/react";
 
 import { useApi } from "@/services/useApi";
 import useUserStore from "@/store/useUserStore";
-import { IInvitationCode } from "@/types";
 
 interface ResultResponse {
   data: any;
@@ -13,6 +12,7 @@ export default function InvitesModal() {
   const api = useApi();
   const { user } = useUserStore();
   const orgId = user?.organizationId;
+  const formRef = useRef<HTMLFormElement>(null);
 
   const { mutate: createInvite } =
     api.invites.useCreateOrganizationInvite(orgId);
@@ -20,25 +20,26 @@ export default function InvitesModal() {
   const { refetch: refetchInvites } = api.invites.useOrganizationInvites(orgId);
 
   const [loading, setLoading] = useState(false);
-  const [email, setEmail] = useState("");
   const [inviteCode, setInviteCode] = useState<string | null>(null);
-
   const [submitted, setSubmitted] = useState<{
     [key: string]: FormDataEntryValue;
   } | null>(null);
 
   const handleCreateInvite = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setLoading(true);
 
-    const data = Object.fromEntries(new FormData(e.currentTarget));
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData);
 
     setSubmitted(data);
+
     createInvite(
       { email: data.email as string },
       {
         onSuccess: (result: ResultResponse) => {
           setLoading(false);
-          setEmail("");
 
           if (result?.data?.code) {
             setInviteCode(result.data.code);
@@ -50,6 +51,8 @@ export default function InvitesModal() {
             timeout: 5000,
             icon: "mingcute:check-circle-fill",
           });
+
+          formRef.current?.reset();
           refetchInvites();
         },
         onError: (error: unknown) => {
@@ -63,46 +66,57 @@ export default function InvitesModal() {
             color: "danger",
           });
         },
-      }
+      },
     );
+  };
+
+  const handleNewInvite = () => {
+    setSubmitted(null);
+    setInviteCode(null);
+    formRef.current?.reset();
   };
 
   return (
     <>
-      {submitted && (
+      {submitted && inviteCode ? (
         <div className="text-default-500 text-center">
           <Snippet size="lg">{inviteCode}</Snippet>
           <p className="text-medium text-gray-500 mt-1">
             Dela denna kod med användaren för att de ska kunna registrera sig.
           </p>
+          <Button color="primary" className="mt-4" onPress={handleNewInvite}>
+            Skicka en ny inbjudan
+          </Button>
         </div>
-      )}
-      <Form className="w-full flex-row" onSubmit={handleCreateInvite}>
-        <Input
-          isRequired
-          errorMessage="Ange en giltig epostadress"
-          label="Email"
-          name="email"
-          placeholder="Fyll i emailadress"
-          type="email"
-          className="inline-block"
-        />
-        <Button
-          type="submit"
-          variant="bordered"
-          isDisabled={loading}
-          className="m-2"
+      ) : (
+        <Form
+          ref={formRef}
+          className="w-full flex-row"
+          onSubmit={handleCreateInvite}
         >
-          {loading ? (
-            <>
-              {/* <Spinner size="sm" color="white" /> */}
+          <Input
+            isRequired
+            errorMessage="Ange en giltig epostadress"
+            label="Email"
+            name="email"
+            placeholder="Fyll i emailadress"
+            type="email"
+            className="inline-block"
+          />
+          <Button
+            type="submit"
+            variant="bordered"
+            isDisabled={loading}
+            className="m-2"
+          >
+            {loading ? (
               <span className="ml-2">Skickar...</span>
-            </>
-          ) : (
-            "Skicka inbjudan"
-          )}
-        </Button>
-      </Form>
+            ) : (
+              "Skicka inbjudan"
+            )}
+          </Button>
+        </Form>
+      )}
     </>
   );
 }
