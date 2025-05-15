@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import { Button, Chip, Tooltip } from "@heroui/react";
+import { Button, Chip, Tooltip, addToast } from "@heroui/react";
 import { Icon } from "@iconify/react";
 
 import { useApi } from "@/services/useApi";
@@ -10,15 +10,51 @@ import Logo from "@/assets/logo_02.svg";
 
 export default function CoachModal({ user }: { user: IUser }) {
   const api = useApi();
-
+  const [isRemoving, setIsRemoving] = useState(false);
   const [selectedTeam, setSelectedTeam] = useState<ITeam | null>(null);
   const addTeamModalRef = useRef<GeneralModalRef>(null);
+
+  const { mutate: removeCoach } = api.teams.useRemoveCoach();
+  const { refetch: refetchUser } = api.users.useById(user.id);
 
   function getFormatById(id: string) {
     const { data: formatResponse } = api.gameformats.useById(id);
 
     return formatResponse?.data;
   }
+
+  function handleRemoveTeam(teamId: string) {
+    setIsRemoving(true);
+
+    removeCoach(
+      { teamId, userId: user.id },
+      {
+        onSuccess: () => {
+          addToast({
+            title: "Tränare borttagen",
+            description: `${user.fullName} har tagits bort från laget.`,
+            timeout: 5000,
+          });
+          setIsRemoving(false);
+          refetchUser();
+        },
+        onError: (error) => {
+          addToast({
+            title: "Fel",
+            description: "Kunde inte ta bort tränaren från laget.",
+            color: "danger",
+            timeout: 5000,
+          });
+          setIsRemoving(false);
+        },
+      }
+    );
+  }
+
+  const onTeamAdded = () => {
+    addTeamModalRef.current?.close();
+    refetchUser();
+  };
 
   return (
     <>
@@ -71,7 +107,7 @@ export default function CoachModal({ user }: { user: IUser }) {
                   variant="light"
                   radius="full"
                   aria-label="Ta bort från lag"
-                  // onPress={handleRemoveTeam}
+                  onPress={() => handleRemoveTeam(team.id)}
                 >
                   <Icon icon="gg:remove" fontSize={32} />
                 </Button>
