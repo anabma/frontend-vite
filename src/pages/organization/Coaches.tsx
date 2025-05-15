@@ -1,9 +1,9 @@
-import { useState, useRef } from "react";
+import { useState, useCallback } from "react";
 
 import useUserStore from "@/store/useUserStore";
 import { useApi } from "@/services/useApi";
 import { IOrganization, ITrainer, IInvitationCode } from "@/types";
-import { ReadOneOrganizationResponse } from "@/types/responses";
+// import { ReadOneOrganizationResponse } from "@/types/responses";
 import Section from "@/components/layout/Section";
 import CoachTable from "@/components/organization/CoachTable";
 import SeatsCard from "@/components/organization/cards/SeatsCard";
@@ -15,7 +15,12 @@ export default function Page() {
   const orgId = user?.organizationId;
 
   // Get coaches
-  const { data: usersResponse } = api.users.useFilterUsers({
+  const {
+    data: usersResponse,
+    isLoading: isLoadingCoaches,
+    refetch: refetchCoaches,
+    isRefetching: isRefetchingCoaches,
+  } = api.users.useFilterUsers({
     organizationId: user?.organizationId,
     role: "USER",
   });
@@ -29,6 +34,11 @@ export default function Page() {
   const [searchTerm, setSearchTerm] = useState<string>();
   const [courseFilter, setCourseFilter] = useState<string>();
   const [seatFilter, setSeatFilter] = useState<boolean | null>(null);
+
+  const handleCoachChange = useCallback(() => {
+    console.log("Refreshing coaches list...");
+    refetchCoaches();
+  }, [refetchCoaches]);
 
   // const isFiltered = (trainer: ITrainer) => {
   //   if (searchTerm) {
@@ -61,7 +71,11 @@ export default function Page() {
         </div>
       </div>
 
-      <CoachTable coaches={coaches} />
+      <CoachTable
+        coaches={coaches}
+        isLoading={isLoadingCoaches || isRefetchingCoaches}
+        onCoachChange={handleCoachChange}
+      />
 
       {/* <div className="bg-green-300 p-5 flex justify-center overflow-scroll">
         <div className="grid grid-cols-7 gap-2 w-3/4">

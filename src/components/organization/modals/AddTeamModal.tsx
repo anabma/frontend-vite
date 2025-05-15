@@ -12,8 +12,15 @@ import { useApi } from "@/services/useApi";
 import useUserStore from "@/store/useUserStore";
 import { IUser, ITeam } from "@/types";
 
-export default function AddTeamModal({ user }: { user: IUser }) {
+export default function AddTeamModal({
+  user,
+  onSuccess,
+}: {
+  user: IUser;
+  onSuccess?: () => void;
+}) {
   const api = useApi();
+  const { refreshUser } = useUserStore();
   const orgId = user?.organizationId;
 
   const [selectedTeam, setSelectedTeam] = useState<ITeam | null>(null);
@@ -74,6 +81,9 @@ export default function AddTeamModal({ user }: { user: IUser }) {
           });
           setSelectedTeam(null);
           setIsSubmitting(false);
+          refreshUser();
+
+          if (onSuccess) onSuccess();
         },
         onError: (error: unknown) => {
           addToast({

@@ -24,7 +24,7 @@ export const createTeamApiHooks = (queryClient: QueryClient) => {
         resource: "teams",
         paramName: "org",
         queryKeyPrefix: ["teams", "byOrg"],
-      },
+      }
     ),
 
     // Get team courses
@@ -69,14 +69,22 @@ export const createTeamApiHooks = (queryClient: QueryClient) => {
         },
         onSuccess: (_, variables) => {
           // Invalidate relevant queries
+          // Teams-related queries
           queryClient.invalidateQueries({
             queryKey: ["teams", variables.teamId, "coaches"],
           });
           queryClient.invalidateQueries({
+            queryKey: ["teams", variables.teamId],
+          });
+
+          // Individual user query
+          queryClient.invalidateQueries({
             queryKey: ["users", variables.userId],
           });
+
+          // The filtered-users query used in the coaches list
           queryClient.invalidateQueries({
-            queryKey: ["teams", variables.teamId],
+            queryKey: ["filtered-users"],
           });
         },
       });
@@ -97,14 +105,22 @@ export const createTeamApiHooks = (queryClient: QueryClient) => {
         },
         onSuccess: (_, variables) => {
           // Invalidate relevant queries
+          // Teams-related queries
           queryClient.invalidateQueries({
             queryKey: ["teams", variables.teamId, "coaches"],
           });
           queryClient.invalidateQueries({
+            queryKey: ["teams", variables.teamId],
+          });
+
+          // Individual user query
+          queryClient.invalidateQueries({
             queryKey: ["users", variables.userId],
           });
+
+          // The filtered-users query used in the coaches list
           queryClient.invalidateQueries({
-            queryKey: ["teams", variables.teamId],
+            queryKey: ["filtered-users"],
           });
         },
       });

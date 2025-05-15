@@ -1,21 +1,46 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Button, Chip, Tooltip, addToast } from "@heroui/react";
 import { Icon } from "@iconify/react";
 
 import { useApi } from "@/services/useApi";
 import GeneralModal, { GeneralModalRef } from "@/components/common/Modal";
 import AddTeamModal from "@/components/organization/modals/AddTeamModal";
+import AddCourseModal from "@/components/organization/modals/AddCourseModal";
 import { ITeam, IUser, ICourse } from "@/types";
 import Logo from "@/assets/logo_02.svg";
 
-export default function CoachModal({ user }: { user: IUser }) {
+export default function CoachModal({
+  user,
+  onTeamChange,
+}: {
+  user: IUser;
+  onTeamChange?: () => void;
+}) {
   const api = useApi();
   const [isRemoving, setIsRemoving] = useState(false);
   const [selectedTeam, setSelectedTeam] = useState<ITeam | null>(null);
+  const [refreshedUser, setRefreshedUser] = useState<IUser | null>(null);
+
+  // Modals
   const addTeamModalRef = useRef<GeneralModalRef>(null);
+  const addCourseModalRef = useRef<GeneralModalRef>(null);
 
   const { mutate: removeCoach } = api.teams.useRemoveCoach();
-  const { refetch: refetchUser } = api.users.useById(user.id);
+
+  const { data: freshUserData, refetch: refetchUserData, isRefetching} = api.users.useById(user.id);
+
+  useEffect(() => {
+    if (freshUserData?.data) {
+      setRefreshedUser(freshUserData.data);
+    }
+  }, [freshUserData]);
+
+  const displayUser = refreshedUser || user;
+
+    const refreshUserData = async () => {
+    console.log("Refreshing user data for:", user.id);
+    await refetchUserData();
+  };
 
   function getFormatById(id: string) {
     const { data: formatResponse } = api.gameformats.useById(id);
@@ -29,14 +54,15 @@ export default function CoachModal({ user }: { user: IUser }) {
     removeCoach(
       { teamId, userId: user.id },
       {
-        onSuccess: () => {
+        onSuccess: async () => {
           addToast({
             title: "Tränare borttagen",
             description: `${user.fullName} har tagits bort från laget.`,
             timeout: 5000,
           });
           setIsRemoving(false);
-          refetchUser();
+          await refreshUserData();
+          if (onTeamChange) onTeamChange();
         },
         onError: (error) => {
           addToast({
@@ -47,13 +73,14 @@ export default function CoachModal({ user }: { user: IUser }) {
           });
           setIsRemoving(false);
         },
-      }
+      },
     );
   }
 
-  const onTeamAdded = () => {
+  const onTeamAdded = async () => {
     addTeamModalRef.current?.close();
-    refetchUser();
+    await refreshUserData();
+    if (onTeamChange) onTeamChange();
   };
 
   return (
@@ -125,6 +152,7 @@ export default function CoachModal({ user }: { user: IUser }) {
           size="sm"
           variant="light"
           endContent={<Icon icon="fluent:add-12-filled" />}
+          onPress={() => addCourseModalRef.current?.open()}
         >
           Lägg till
         </Button>
@@ -142,7 +170,7 @@ export default function CoachModal({ user }: { user: IUser }) {
                   className="p-[5px] text-cyan-800"
                   variant="light"
                   radius="full"
-                  aria-label="Ta bort från lag"
+                  aria-label="Ta bort kurs"
                   // onPress={handleRemoveTeam}
                 >
                   <Icon icon="gg:remove" fontSize={32} />
@@ -157,7 +185,12 @@ export default function CoachModal({ user }: { user: IUser }) {
 
       {/* Modal: Add team */}
       <GeneralModal ref={addTeamModalRef} title="Lägg till lag" size="md">
-        {(data) => <AddTeamModal user={user} />}
+        {(data) => <AddTeamModal user={displayUser} onSuccess={onTeamAdded} />}
+      </GeneralModal>
+
+      {/* Modal: Add course */}
+      <GeneralModal ref={addCourseModalRef} title="Lägg till kurs" size="md">
+        {(data) => <AddCourseModal user={user} />}
       </GeneralModal>
     </>
   );
