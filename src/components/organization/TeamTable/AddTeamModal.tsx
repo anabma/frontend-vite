@@ -6,6 +6,7 @@ import GeneralModal, { GeneralModalRef } from "@/components/common/Modal";
 import { useApi } from "@/services/useApi";
 import useUserStore from "@/store/useUserStore";
 import { IGameFormat } from "@/types/models/gameFormat";
+import { ApiError } from "@/services/api/client";
 
 export default function AddTeamModal({
   modalRef,
@@ -19,10 +20,8 @@ export default function AddTeamModal({
   const [formData, setFormData] = useState({
     year: "",
     gender: "",
-    format: "",
   });
 
-  const [createdTeam, setCreatedTeam] = useState<any>(null);
   const [isSuccess, setIsSuccess] = useState(false);
 
   // Fetch existing teams to get used years
@@ -57,11 +56,6 @@ export default function AddTeamModal({
       return;
     }
 
-    // Get selected game format
-    const selectedFormat = gameFormatsData?.data.find(
-      (format) => format.id === formData.format
-    );
-
     // Ensure year is a number
     const year = parseInt(formData.year);
     if (isNaN(year)) {
@@ -73,45 +67,57 @@ export default function AddTeamModal({
       return;
     }
 
-    createTeam(
-      {
-        year,
-        gender: formData.gender,
-        organizationId: orgId,
-        gameFormatId: selectedFormat?.id,
-        coaches: [], // Empty array for initial creation
+    // Create team data object
+    const teamData = {
+      year,
+      gender: formData.gender,
+      organizationId: orgId,
+      coaches: [], // Empty array since we don't assign coaches here
+    };
+
+    console.log("Creating team with data:", teamData);
+
+    createTeam(teamData, {
+      onSuccess: () => {
+        setIsSuccess(true);
+        addToast({
+          title: "Lag skapat",
+          description: "Laget har skapats framgångsrikt",
+          icon: "mingcute:check-circle-fill",
+        });
+        // Close modal after a short delay
+        setTimeout(() => {
+          handleClose();
+        }, 1500);
       },
-      {
-        onSuccess: (data) => {
-          setCreatedTeam(data);
-          setIsSuccess(true);
-          addToast({
-            title: "Lag skapat",
-            description: "Laget har skapats framgångsrikt",
-            icon: "mingcute:check-circle-fill",
+      onError: (error: Error) => {
+        console.error("Team creation error:", error);
+        if (error instanceof ApiError) {
+          console.error("Error details:", {
+            status: error.status,
+            data: error.data,
+            message: error.message,
           });
-        },
-        onError: (error) => {
-          console.error("Team creation error:", error);
           addToast({
             title: "Fel",
             description:
-              error.message || "Ett fel uppstod när laget skulle skapas",
+              error.data?.error ||
+              error.message ||
+              "Ett fel uppstod när laget skulle skapas",
             icon: "mingcute:close-circle-fill",
           });
-        },
-      }
-    );
-  };
-
-  const handleAddCoaches = () => {
-    // TODO: Open coach assignment modal
-    console.log("Open coach assignment for team:", createdTeam);
-    modalRef.current?.close();
+        } else {
+          addToast({
+            title: "Fel",
+            description: "Ett fel uppstod när laget skulle skapas",
+            icon: "mingcute:close-circle-fill",
+          });
+        }
+      },
+    });
   };
 
   const handleClose = () => {
-    setCreatedTeam(null);
     setIsSuccess(false);
     modalRef.current?.close();
   };
@@ -129,14 +135,9 @@ export default function AddTeamModal({
               <p className="text-green-600 mb-4">
                 Laget har skapats framgångsrikt!
               </p>
-              <div className="flex gap-2 justify-center">
-                <Button color="primary" onPress={handleAddCoaches}>
-                  Lägg till tränare
-                </Button>
-                <Button color="default" variant="light" onPress={handleClose}>
-                  Stäng
-                </Button>
-              </div>
+              <Button color="default" variant="light" onPress={handleClose}>
+                Stäng
+              </Button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -160,6 +161,7 @@ export default function AddTeamModal({
                     });
                   }}
                   required
+                  placeholder="Välj årskull"
                 >
                   {yearOptions.map((year) => (
                     <SelectItem key={year.toString()}>{year}</SelectItem>
@@ -184,35 +186,9 @@ export default function AddTeamModal({
                     })
                   }
                   required
-                  isLoading={isLoadingTeams}
                 >
                   {genderOptions.map((option) => (
                     <SelectItem key={option.key}>{option.label}</SelectItem>
-                  ))}
-                </Select>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="format"
-                  className="block text-sm font-medium mb-1"
-                >
-                  Spelform
-                </label>
-                <Select
-                  id="format"
-                  selectedKeys={[formData.format]}
-                  onSelectionChange={(keys) =>
-                    setFormData({
-                      ...formData,
-                      format: Array.from(keys)[0] as string,
-                    })
-                  }
-                  required
-                  isLoading={isLoadingFormats}
-                >
-                  {(gameFormatsData?.data || []).map((format) => (
-                    <SelectItem key={format.id}>{format.name}</SelectItem>
                   ))}
                 </Select>
               </div>
