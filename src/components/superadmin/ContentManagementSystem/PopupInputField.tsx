@@ -22,17 +22,13 @@ export default function PopUpInput({ content, label, page, titleOrText, sectionI
                 headers: {
                     "Content-Type": "application/json",
                 },
-                // credentials: "include",
                 body: JSON.stringify({
-                    titleOrText,
+                    content: titleOrText,
                     updatedData: text
                 }),
             });
-
-            if (response.ok) {
-                const { data } = await response.json();
-                return data;
-            }
+            const { data } = await response.json();
+            return data;
         } catch (error) {
             console.error("Error: ", error);
         }

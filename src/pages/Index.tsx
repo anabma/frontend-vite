@@ -91,7 +91,7 @@ export default function IndexPage() {
         </p>
         <FeatureCardGroup>
           <FeatureCard
-            className="shadow-lg shadow-amber-400 border-small border-gray-500 bg-amber-100"
+            className="shadow-lg shadow-amber-400 text-primary border-small border-primary bg-amber-100"
             title="STRUKTURERADE TRÄNINGSPROGRAM"
             icon="carbon:soccer"
             // textContent={
@@ -102,7 +102,7 @@ export default function IndexPage() {
             // }
           />
           <FeatureCard
-            className="shadow-lg shadow-amber-400 border-small border-gray-500 bg-amber-100"
+            className="shadow-lg shadow-amber-400 text-primary border-small border-primary bg-amber-100"
             title="TYDLIGA STEG"
             icon="fluent:text-word-count-20-regular"
             // textContent={
@@ -113,7 +113,7 @@ export default function IndexPage() {
             // }
           />
           <FeatureCard
-            className="shadow-lg shadow-amber-400 border-small border-gray-500 bg-amber-100"
+            className="shadow-lg shadow-amber-400 text-primary border-small border-primary bg-amber-100"
             title="INDIVIDUELLA UTVECKLINGSMÅL"
             icon="game-icons:goal-keeper"
             // textContent={
@@ -152,7 +152,9 @@ export default function IndexPage() {
           <div>
             <div className="flex flex-col">
               <h4 className="flex gap-2 items-center mb-2">
-                <Icon icon="octicon:goal-24" />
+                <Icon 
+                  className="text-primary"
+                  icon="octicon:goal-24" />
                 Spelaren i centrum
               </h4>
               <p>
@@ -161,7 +163,9 @@ export default function IndexPage() {
                 elitsatsning eller seniorspel.
               </p>
               <h4 className="flex gap-2 items-center mt-5 mb-2">
-                <Icon icon="ion:binoculars-outline" />
+                <Icon
+                  className="text-primary"
+                  icon="ion:binoculars-outline" />
                 En helhetssyn på spelarutbildning
               </h4>
               <p>
