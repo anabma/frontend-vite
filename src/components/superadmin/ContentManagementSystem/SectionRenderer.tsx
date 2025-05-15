@@ -21,22 +21,14 @@ export default function SectionRenderer({ page, section, onSave }: SectionRender
 
     const fetchContent = async (str: string) => {
         try {
-            const response = await fetch(`http://localhost:3000/pages/${page}`, {
-                method: "POST",
+            const response = await fetch(`http://localhost:3000/pages/${page}?content=${str}&id=${section.id}`, {
+                method: "GET",
                 headers: {
                     "Content-Type": "application/json",
-                },
-                // credentials: "include",
-                body: JSON.stringify({
-                    titleOrText: str,
-                    id: section.id
-                }),
+                }
             });
-
-            if (response.ok) {
-                const { data } = await response.json();
-                return data;
-            }
+            const { data } = await response.json();
+            return data;
         } catch (error) {
             console.error("Error: ", error);
         }
