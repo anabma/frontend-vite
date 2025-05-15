@@ -6,6 +6,7 @@ export interface ITeam {
   gender: string;
   organizationId: string;
   coaches: IUser[];
+  gameFormatId?: string | undefined;
   format?: GameFormat;
   gameFormatId?: string;
 }

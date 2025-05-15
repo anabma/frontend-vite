@@ -124,3 +124,16 @@ h6 { font-size: 1rem; font-style: italic; }
 
   }
 }
+
+/* STYLING --------------------------------- */
+
+.circle-img {
+  border-radius: 50%;
+  object-fit: cover;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+.list-card {
+  @apply border-1 border-gray-300 p-2 rounded-md;
+}
