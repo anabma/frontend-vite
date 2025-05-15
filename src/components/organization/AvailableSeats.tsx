@@ -7,12 +7,16 @@ export default function AvailableSeats({
 }: {
   organization: IOrganization;
 }) {
+  if (!organization) {
+    return <div>Data för organisationen saknas.</div>;
+  }
+
   const total = organization.subscription?.seatLimit || 0;
   const usedSeats = organization.seats.length || 0;
   const availableSeats = total - usedSeats;
 
   return (
-    <div className="flex flex-row gap-6 items-center justify-center w-80 h-44">
+    <div className="flex flex-row w-80 h-44 px-4 rounded-medium ">
       <div className="flex flex-col justify-between h-full  pt-2 pb-4">
         <div>
           <h5>Kursplatser</h5>
@@ -34,16 +38,16 @@ export default function AvailableSeats({
         </Button>
       </div>
 
-      <div>
-        <CircularProgress
-          classNames={{
-            svg: "w-36 h-36",
-          }}
-          strokeWidth={5}
-          value={availableSeats}
-          color="success"
-        />
-      </div>
+      <CircularProgress
+        classNames={{
+          svg: "w-36 h-36",
+        }}
+        className=""
+        strokeWidth={5}
+        value={Math.max(availableSeats, 0)}
+        color="success"
+        aria-label="Antal kursplatser"
+      />
     </div>
   );
 }
