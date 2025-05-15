@@ -49,7 +49,7 @@ export default function SiteHeader({
         <NavbarBrand as="li" className="gap-3 max-w-fit">
           <Link className="flex justify-start items-center gap-4" href="/">
             <img src={Logo} alt="Logga" className="w-8" />
-            <p className="font-semibold text-primary">{siteConfig.name}</p>
+            <p className="font-semibold text-branding1">{siteConfig.name}</p>
           </Link>
         </NavbarBrand>
       </NavbarContent>
