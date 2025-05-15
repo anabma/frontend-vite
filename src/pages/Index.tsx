@@ -60,7 +60,7 @@ export default function IndexPage() {
           </div>
         </Section>
       </Hero> */}
-      <Hero dark top className="bg-primary text-shadow-lg/50">
+      <Hero dark top className="bg-branding1 text-shadow-lg/50">
         <Section
           classes={{ innerContainer: "flex flex-col text-center p-2" }}
           maxWidth="3xl"

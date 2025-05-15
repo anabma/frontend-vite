@@ -2,7 +2,7 @@ import WelcomeMessage from "@/components/dashboard/WelcomeMessage";
 import useUserStore from "@/store/useUserStore";
 import { useApi } from "@/services/useApi";
 import Section from "@/components/layout/Section";
-import TrainersCard from "@/components/CoachesInterface/TrainersCard";
+import TrainersCard from "@/components/UnusedOrOld/CoachesInterface/TrainersCard";
 import AvailableSeats from "@/components/organization/AvailableSeats";
 import { IOrganization } from "@/types";
 

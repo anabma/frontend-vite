@@ -54,7 +54,7 @@ h6 { font-size: 1rem; font-style: italic; }
 }
 
 .site-header {
-  @apply text-primary border-b-[1rem] border-primary;
+  @apply text-branding1 border-b-[1rem] border-branding1;
 }
 
 /* LAYOUT COMPONENTS --------------------------------- */

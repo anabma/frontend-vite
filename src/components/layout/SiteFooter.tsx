@@ -4,7 +4,7 @@ import Logo from "@/assets/logo_01.svg";
 
 export default function Footer() {
   return (
-    <div className="site-footer grid grid-cols-2 sm:grid-cols-3 gap-10 bg-primary text-white p-10 place-items-center">
+    <div className="site-footer grid grid-cols-2 sm:grid-cols-3 gap-10 bg-branding1 text-white p-10 place-items-center">
       <div className="hidden sm:flex flex-row items-center gap-6">
         <img src={Logo} alt="logga" className="w-full max-w-[100px]" />
         <div className="font-semibold">The Players Academy</div>
