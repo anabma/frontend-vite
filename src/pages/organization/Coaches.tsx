@@ -1,20 +1,15 @@
-import { useEffect, useState } from "react";
+import { useState, useRef } from "react";
 
-import Section from "@/components/layout/Section";
-import CoachTable from "@/components/organization/CoachTable";
-
-import CoursesCard from "@/components/CoachesInterface/CoursesCard";
-import TrainersCard from "@/components/CoachesInterface/TrainersCard";
-import { title } from "@/components/primitives";
 import useUserStore from "@/store/useUserStore";
-import { IOrganization, ITrainer } from "@/types";
-import { IInvitationCode } from "@/types/models/invitecode";
-import { ReadOneOrganizationResponse } from "@/types/responses";
-import SearchFilter from "@/components/CoachesInterface/SearchFilter";
-import CourseFilter from "@/components/CoachesInterface/CourseFilter";
-import SeatFilter from "@/components/CoachesInterface/SeatFilter";
-import TrainerCard from "@/components/CoachesInterface/TrainerCard";
 import { useApi } from "@/services/useApi";
+import { IOrganization, ITrainer, IInvitationCode } from "@/types";
+import { ReadOneOrganizationResponse } from "@/types/responses";
+import Section from "@/components/layout/Section";
+import GeneralModal, { GeneralModalRef } from "@/components/common/Modal";
+import StatsCard from "@/components/common/StatsCard";
+import CoachTable from "@/components/organization/CoachTable";
+import InvitesModal from "@/components/organization/InvitesModal";
+import SendInviteModal from "@/components/organization/SendInviteModal";
 
 export default function Page() {
   const api = useApi();
@@ -26,19 +21,25 @@ export default function Page() {
     organizationId: user?.organizationId,
     role: "USER",
   });
+  const coaches = usersResponse?.data || [];
 
   // Get seats
   const { data: seatsResponse } = api.seats.useOrganizationSeats(orgId);
 
   // Get invite codes
-  const { data: invitesResponse } =
-    api.organizations.useOrganizationInvites(orgId);
-
-  const coaches = usersResponse?.data || [];
+  const { data: invitesResponse } = api.invites.useOrganizationInvites(orgId);
   const invites = invitesResponse?.data || [];
+
   const coachesAmount = usersResponse?.meta?.total || 0;
   const invitesAmount = invitesResponse?.meta?.total || 0;
+  const usedSeatsAmount = seatsResponse?.data.length || 0;
+  const seatLimit = user?.organization?.subscription?.seatLimit || 0;
 
+  // Modals
+  const invitesModalRef = useRef<GeneralModalRef>(null);
+  const sendInviteModalRef = useRef<GeneralModalRef>(null);
+
+  // Old useState
   const [trainers, setTrainers] = useState<ITrainer[]>();
   const [organizationData, setOrganizationData] = useState<IOrganization>();
   const [inviteCodes, setInviteCodes] = useState<IInvitationCode[]>();
@@ -47,37 +48,6 @@ export default function Page() {
   const [courseFilter, setCourseFilter] = useState<string>();
   const [seatFilter, setSeatFilter] = useState<boolean | null>(null);
 
-  // useEffect(() => {
-  //   const fetchInviteCodes = async () => {
-  //     try {
-  //       const response = await fetch(
-  //         `http://localhost:3000/organizations/${user?.organizationId}/invite`,
-  //         {
-  //           method: "GET",
-  //           headers: {
-  //             "Content-Type": "application/json",
-  //           },
-  //         }
-  //       );
-
-  //       if (response.ok) {
-  //         const { message } = await response.json();
-
-  //         setInviteCodes(message);
-  //       }
-  //     } catch (error) {
-  //       console.error("Error: ", error);
-  //     }
-  //   };
-
-  //   fetchInviteCodes();
-  // }, [user?.organizationId]);
-
-  // useEffect(() => {
-  //   if (organizationData) {
-  //     setSeatUserIds(organizationData.seats.map((seat) => seat.userId));
-  //   }
-  // }, [organizationData]);
 
   // const isFiltered = (trainer: ITrainer) => {
   //   if (searchTerm) {
@@ -104,19 +74,56 @@ export default function Page() {
     <Section>
       <div>
         <h1>Våra tränare</h1>
-        <div className="flex gap-2 justify-center p-5">
-          <TrainersCard
-            invitedAmount={invitesAmount}
-            registeredAmount={coachesAmount}
-          />
-          {/* <CoursesCard
-            avaliableAmount={organization?.subscription?.seatLimit}
-            usedAmount={organization?.seats.length}
-          /> */}
+        <div className="grid grid-cols-2 gap-2 justify-center pb-6">
+          {/* Tränare */}
+          <StatsCard
+            buttons={[
+              {
+                label: "Bjud in tränare",
+                action: () => sendInviteModalRef.current?.open(),
+              },
+              {
+                label: "Visa inbjudningar",
+                action: () => invitesModalRef.current?.open(),
+              },
+            ]}
+          >
+            <div className="text-lg font-bold">Tränare</div>
+            <div>
+              <span>Registrerade: </span> {coachesAmount}
+            </div>
+            <div>
+              <span>Inbjudna: </span> {invitesAmount}
+            </div>
+          </StatsCard>
+
+          {/* Kursplatser */}
+          <StatsCard buttons={[{ label: "Ändra abonnemang" }]}>
+            <div className="text-lg font-bold">Kursplatser</div>
+            <div>
+              <span>Tillgängliga: </span> {seatLimit}
+            </div>
+            <div>
+              <span>Använda: </span> {usedSeatsAmount}
+            </div>
+            <div>
+              <span>Lediga: </span> {seatLimit! - usedSeatsAmount!}
+            </div>
+          </StatsCard>
         </div>
       </div>
 
       <CoachTable coaches={coaches} />
+
+      {/* Modal: Inbjudningar */}
+      <GeneralModal ref={invitesModalRef} title="Inbjudningar">
+        {(data) => <InvitesModal />}
+      </GeneralModal>
+
+      {/* Modal: Skicka inbjudningar */}
+      <GeneralModal ref={sendInviteModalRef} title="Bjud in till föreningen">
+        {(data) => <SendInviteModal />}
+      </GeneralModal>
 
       {/* <div className="bg-green-300 p-5 flex justify-center overflow-scroll">
         <div className="grid grid-cols-7 gap-2 w-3/4">

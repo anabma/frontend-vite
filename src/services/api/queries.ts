@@ -210,3 +210,46 @@ export function createSingleParamQuery<
     });
   };
 }
+
+/**
+ * Creates a hook for fetching data with multiple parameters and custom query key
+ */
+export function createQueryWithParams<
+  T,
+  TParams extends Record<string, any> = Record<string, any>,
+>({
+  queryKey,
+  queryFn,
+  enabled = () => true,
+}: {
+  queryKey: (params: TParams) => readonly unknown[];
+  queryFn: ({
+    queryKey,
+    signal,
+  }: {
+    queryKey: readonly unknown[];
+    signal?: AbortSignal;
+  }) => Promise<any>;
+  enabled?: (params: TParams) => boolean;
+}) {
+  return (
+    params: TParams,
+    options?: Omit<
+      UseQueryOptions<any, Error, any, readonly unknown[]>,
+      "queryKey" | "queryFn"
+    >,
+  ) => {
+    // Create the query key based on provided function
+    const finalQueryKey = queryKey(params);
+
+    // Determine if the query should run
+    const isQueryEnabled = enabled(params) && options?.enabled !== false;
+
+    return useQuery({
+      queryKey: finalQueryKey,
+      queryFn: ({ signal }) => queryFn({ queryKey: finalQueryKey, signal }),
+      enabled: isQueryEnabled,
+      ...options,
+    });
+  };
+}

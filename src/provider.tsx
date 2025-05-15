@@ -15,7 +15,7 @@ export function Provider({ children }: { children: React.ReactNode }) {
 
   return (
     <HeroUIProvider navigate={navigate} useHref={useHref}>
-      <ToastProvider placement="top-left" toastOffset={65} />
+      <ToastProvider placement="top-right" toastOffset={65} />
       {children}
     </HeroUIProvider>
   );

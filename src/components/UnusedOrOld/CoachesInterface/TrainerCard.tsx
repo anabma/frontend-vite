@@ -1,8 +1,7 @@
 import { Button } from "@heroui/react";
 import { useRef } from "react";
 
-import GeneralModal, { GeneralModalRef } from "../common/Modal";
-
+import GeneralModal, { GeneralModalRef } from "@/components/common/Modal";
 import { ITrainer } from "@/types";
 
 export default function TrainerCard({
