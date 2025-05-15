@@ -32,6 +32,10 @@ export default {
           DEFAULT: "#FFE4AA",
           500: "#FFE4AA", // Same as DEFAULT
         },
+        branding5: {
+          DEFAULT: "#FFF8EA",
+          500: "#FFF8EA", // Same as DEFAULT
+        },
       },
     },
   },
