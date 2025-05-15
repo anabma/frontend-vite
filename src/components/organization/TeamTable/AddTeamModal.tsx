@@ -29,28 +29,15 @@ export default function AddTeamModal({
   const { data: teamsData, isLoading: isLoadingTeams } =
     api.teams.useByOrganization(orgId);
 
-  // Generate year options based on existing teams and current year
+  // Generate year options based on current year
   const currentYear = new Date().getFullYear();
-  const usedYears = Array.from(
-    new Set((teamsData?.data || []).map((team) => team.year))
-  ).sort((a, b) => b - a); // Sort years in descending order
+  const yearOptions = Array.from({ length: 20 }, (_, i) => currentYear - i);
 
   // Fetch gender options from existing teams
-  const genderOptions = Array.from(
-    new Set((teamsData?.data || []).map((team) => team.gender))
-  ).map((gender) => ({
-    key: gender,
-    label: gender,
-  }));
-
-  // Add default options if none exist
-  if (genderOptions.length === 0) {
-    genderOptions.push(
-      { key: "Pojkar", label: "Pojkar" },
-      { key: "Flickor", label: "Flickor" },
-      { key: "Mix", label: "Mix" }
-    );
-  }
+  const genderOptions = [
+    { key: "Pojkar", label: "Pojkar" },
+    { key: "Flickor", label: "Flickor" },
+  ];
 
   // Fetch game formats
   const { data: gameFormatsData, isLoading: isLoadingFormats } =
@@ -173,9 +160,8 @@ export default function AddTeamModal({
                     });
                   }}
                   required
-                  isLoading={isLoadingTeams}
                 >
-                  {usedYears.map((year) => (
+                  {yearOptions.map((year) => (
                     <SelectItem key={year.toString()}>{year}</SelectItem>
                   ))}
                 </Select>
