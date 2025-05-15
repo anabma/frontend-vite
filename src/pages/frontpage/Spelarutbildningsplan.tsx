@@ -48,7 +48,7 @@ export default function Page() {
         <div className="flex items-center">
         <img 
           className="rounded-lg"
-          src={firstSectionImage} alt="team image" />
+          src={firstSectionImage} alt="team" />
         </div>
       </Section>
       <Section classes={{innerContainer: "flex flex-col"}}
@@ -118,8 +118,8 @@ export default function Page() {
           <FeatureCardGroup>
             <FeatureCard
               className="text-primary"
-              title="Små spelformer
-              (3v3 – 5v5)"
+              title="Små spelformer"
+              subtitle="(3v3 – 5v5)"
               icon="ph:soccer-ball-thin"
               textContent="Fokus på en-mot-en-situationer, individuell markering och grundläggande speldjup och spelbredd. "
               // textContent={
@@ -131,7 +131,8 @@ export default function Page() {
               />
               <FeatureCard
               className="text-primary"
-              title="Mellanstora spelformer (7v7 – 9v9)"
+              title="Mellanstora spelformer"
+              subtitle="(7v7 – 9v9)"
               icon="icon-park-twotone:soccer-one"
               textContent="Introduktion av zonförsvar, understöd och samarbete för att skapa struktur i spelet."
               // textContent={
@@ -143,7 +144,8 @@ export default function Page() {
               />
               <FeatureCard
               className="text-primary"
-              title="Större spelformer (11v11)"
+              title="Större spelformer"
+              subtitle="(11v11)"
               icon="game-icons:soccer-kick"
               textContent="Tydliga lagdelar, samverkan mellan försvar, mittfält och anfall samt taktiska principer som press, understöd och spelytor."
               // textContent={
