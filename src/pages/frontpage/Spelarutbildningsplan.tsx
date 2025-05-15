@@ -1,17 +1,199 @@
 import Section from "@/components/layout/Section";
+import Hero from "@/components/layout/Hero";
 import useConfigStore from "@/store/useConfigStore";
-import backendHelper from "@/utils/backendConfigHelper"
+// import backendHelper from "@/utils/backendConfigHelper"
+import firstSectionImage from "@/assets/images/team.jpg"
+import svffImage from "@/assets/images/SVFF.png"
+import uefaImage from "@/assets/images/UEFA.png"
+import thirdSectionImage from "@/assets/images/players_player.png"
+import fourthSectionImage from "@/assets/images/emilio-garcia-AWdCgDDedH0-unsplash.jpg"
 
 import { LoremIpsum } from "lorem-ipsum";
+import { Icon } from "@iconify/react/dist/iconify.js";
+import FeatureCardGroup from "@/components/common/FeatureCardGroup";
+import FeatureCard from "@/components/common/FeatureCard";
+import { Button } from "@heroui/react";
 const lorem = new LoremIpsum();
 
 export default function Page() {
   const { config } = useConfigStore();
   
   return (
-    <Section>
-      <h1>{config ? backendHelper(config.spelarutbildningsplan.sections, "main")?.title : "Vår Spelarutbildningsplan"}</h1>
-      <p>{config ? backendHelper(config.spelarutbildningsplan.sections, "main")?.text : lorem.generateSentences(3)}</p>
-    </Section>
+    <>
+      <Section classes={{innerContainer: "flex flex-col md:flex-row gap-10" }}
+        maxWidth="5xl">
+        <div className="flex flex-col">
+          <h1 className="text-primary">
+            Vår filosofi
+            {/* {config ? backendHelper(config.spelarutbildningsplan.sections, "main")?.title : "Vår Spelarutbildningsplan"} */}
+          </h1>
+          <div className="flex flex-col gap-10">
+            <p>
+              Vi hjälper föreningar att ge barn och ungdomar den fotbollsutbildning de efterfrågar – mer fotboll, fler utmaningar och en tydlig utvecklingsväg.
+              {/* {config ? backendHelper(config.spelarutbildningsplan.sections, "main")?.text : lorem.generateSentences(3)} */}
+            </p>
+            <p>
+              Förutom att utveckla spelarna höjer vi även lägstanivån på föreningens tränare. 
+              Vi säkerställer att alla tränare följer en tydlig plan där utbildningsnivån ökar inkrementellt varje år – oavsett vem som står på sidlinjen. Detta ger föreningen en hållbar modell för spelarutveckling och garanterar att varje generation av spelare får rätt utmaningar vid rätt tidpunkt.
+            </p>
+            <p>
+              Med en metodik baserad på SvFF:s och UEFA:s utbildningsmodeller tar vi teorin in i praktiken och skapar en utvecklingsmiljö där spelarna kan växa tekniskt, taktiskt och mentalt över tid. 
+            </p>
+            <div className="flex justify-around items-center">
+              <img className="w-12" src={svffImage} alt="svff logo" />
+              <img className="w-16" src={uefaImage} alt="uefa logo" />
+            </div>
+          </div>
+        </div>
+        <div className="flex items-center">
+        <img 
+          className="rounded-lg"
+          src={firstSectionImage} alt="team image" />
+        </div>
+      </Section>
+      <Section classes={{innerContainer: "flex flex-col"}}
+        className="bg-amber-100"
+        maxWidth="5xl">
+        <div className="flex flex-col">
+          <h2 className="text-3xl text-primary">En utbildningsstege från 5 mot 5 till 11 mot 11 </h2>
+            <div className="flex flex-col gap-10 sm:flex-row">
+              <div className="flex flex-col gap-6">
+                <h3 className="mt-6 text-4xl">
+                  <Icon className="place-self-center" icon="game-icons:stairs-goal"/>
+                </h3>
+                <p>
+                  Vår utbildning följer spelarnas naturliga utveckling genom de olika spelformerna – från 5 mot 5 i unga år till 11 mot 11 innan seniorspel. 
+                </p>
+                <p>
+                  För varje år ökar vi gradvis svårighetsgraden inom teknik, fysik och spelförståelse, samtidigt som vi ser till att varje spelare får rätt utmaningar vid rätt tidpunkt. 
+                </p>
+                <p>
+                  Vi arbetar alltid med en långsiktig plan för spelarens utveckling som atlet, där vi säkerställer att både fotbollsmässiga och fysiska färdigheter byggs upp steg för steg. 
+                </p>
+              </div>
+              <div className="flex flex-col gap-2 sm:mt-20">
+                <h3 className="text-2xl">
+                  <span className="text-primary">Målet?</span> Spelare som är redo för seniorspel eller en elitsatsning 
+                </h3>
+                <p className="mb-3">
+                  Genom vår metodik får föreningens spelare en stabil grund att stå på – oavsett om de vill ta klivet upp i seniorlaget eller satsa på en elitkarriär. 
+                </p>
+                <p>
+                  Med en tydlig plan, strukturerad uppföljning och kunniga tränare hjälper vi föreningar att skapa framtidens fotbollsspelare.
+                </p>
+              </div>
+            </div>
+        </div>
+      </Section>
+      <Section
+        maxWidth="4xl">
+        <div>
+          <h3 className="text-primary mb-2">
+            Spelaren i centrum
+          </h3>
+          <p className="mb-6 font-medium">Spelaren står i centrum för 
+            samtliga utbildningssteg och alla spelformer.</p>
+          <div className="flex flex-col md:flex-row md:gap-12 border border-amber-400 rounded-lg p-8 shadow-lg shadow-amber-400/70">
+            <div className="flex flex-col gap-5">
+              <p>Första åren är helt fokuserade på att bygga 
+                en stark <span className="text-primary font-semibold">teknisk plattform</span> som ligger till grund för all fotboll.</p>
+              <p>Utan en god<span className="text-primary font-semibold"> fotbollsfysik </span>klarar inte spelaren av att spela 95 minuter med fullt fokus och god teknik. </p>
+              <p>Intelligenta spelare som<span className="text-primary font-semibold"> förstår spelet </span>och kan ta egna beslut utifrån en kommunicerad spelplan.</p>
+              <p>Sista delen är<span className="text-primary font-semibold"> den mentala, </span>vi bygger starka spelare som alltid tar nästa aktion med fullt fokus</p>
+            </div>
+            <div>
+              <img src={thirdSectionImage} alt="fotballplayer" />
+            </div>
+          </div>
+        </div>
+      </Section>
+      <Section
+        maxWidth="6xl">
+        <div className="flex flex-col gap-3">
+          <h3 className="text-primary">Från markeringsspel till lagdelar – stegvis utveckling av spelförståelse </h3>
+          <p className="mb-5">För att unga spelare ska gå från markeringsspel i små spelformer till att arbeta med lagdelar i större spelformationer krävs en metodisk progression.</p>
+          <p>Genom denna stegvisa utveckling lär sig spelarna att först hantera sin individuella roll, sedan samarbeta i mindre enheter och slutligen förstå helheten i ett organiserat lagspel.</p>
+        </div>
+        <div className="bg-amber-100 rounded-xl mt-8">
+          <FeatureCardGroup>
+            <FeatureCard
+              className="text-primary"
+              title="Små spelformer
+              (3v3 – 5v5)"
+              icon="ph:soccer-ball-thin"
+              textContent="Fokus på en-mot-en-situationer, individuell markering och grundläggande speldjup och spelbredd. "
+              // textContent={
+              //   config
+              //     ? backendHelper(config.landingpage.sections, "featureCard1")
+              //         ?.text
+              //     : lorem.generateSentences(1)
+              // }
+              />
+              <FeatureCard
+              className="text-primary"
+              title="Mellanstora spelformer (7v7 – 9v9)"
+              icon="icon-park-twotone:soccer-one"
+              textContent="Introduktion av zonförsvar, understöd och samarbete för att skapa struktur i spelet."
+              // textContent={
+              //   config
+              //     ? backendHelper(config.landingpage.sections, "featureCard1")
+              //         ?.text
+              //     : lorem.generateSentences(1)
+              // }
+              />
+              <FeatureCard
+              className="text-primary"
+              title="Större spelformer (11v11)"
+              icon="game-icons:soccer-kick"
+              textContent="Tydliga lagdelar, samverkan mellan försvar, mittfält och anfall samt taktiska principer som press, understöd och spelytor."
+              // textContent={
+              //   config
+              //     ? backendHelper(config.landingpage.sections, "featureCard1")
+              //         ?.text
+              //     : lorem.generateSentences(1)
+              // }
+              />
+          </FeatureCardGroup>
+        </div>
+      </Section>
+      <Section
+        maxWidth="5xl">
+        <div className="mb-16">
+          <h3 className="text-primary mb-5">Så levererar vi detta till er förening</h3>
+          <div className="flex flex-col gap-5">
+            <p className="flex items-center gap-4">
+              <Icon icon="simple-line-icons:check"/>
+              En tydlig plan för föreningens barn & ungdomar från 5v5 till 11v11. 
+            </p>
+            <p className="flex items-center gap-4">
+              <Icon icon="simple-line-icons:check"/>
+              Introduktionsutbildning för tränare – en på våren och en på hösten. 
+            </p>
+            <p className="flex items-center gap-4">
+              <Icon icon="simple-line-icons:check"/>
+              Mallar för säsongsplanering & träningsplanering för att skapa struktur 
+            </p>
+            </div>
+        </div>
+      </Section>
+      <Hero
+        dark
+        bgImg={fourthSectionImage}
+        overlay="bg-green-800/50 "
+        minHeight="sm">
+        <Section
+          maxWidth="4xl">
+          <div className="flex flex-col gap-5">
+            <h3>Vill ni skapa en långsiktig, hållbar spelarutbildning?</h3>
+              <p>Vi har verktygen och erfarenheten för att hjälpa er.  Vi ser fram emot att diskutera hur vi kan anpassa detta efter just er förening.  
+              Låt oss ta nästa steg tillsammans! </p>
+              <div>
+              <Button 
+                className="bg-amber-400">Kom igång</Button>
+              </div>
+          </div>
+        </Section>
+      </Hero>
+    </>
   );
 }
