@@ -7,21 +7,19 @@ import { useApi } from "@/services/useApi";
 // Custom hook for organization data
 function useOrganizationData(orgId: string | null) {
   const api = useApi();
-  
+
   const { data: usersData } = api.organizations.useOrganizationUsers(
-    orgId || undefined,
+    orgId || undefined
   );
   const { data: seatsData } = api.seats.useOrganizationSeats(
-    orgId || undefined,
+    orgId || undefined
   );
-  const { data: teamsData } = api.teams.useByOrganization(
-    orgId || undefined,
-  );
+  const { data: teamsData } = api.teams.useByOrganization(orgId || undefined);
   const { data: coursesData } = api.orgcourses.useByOrganization(
-    orgId || undefined,
+    orgId || undefined
   );
   const { data: subscriptionData } = api.subscriptions.useByOrganizationId(
-    orgId || undefined,
+    orgId || undefined
   );
 
   return {
@@ -34,19 +32,24 @@ function useOrganizationData(orgId: string | null) {
 }
 
 // Stats card component
-function StatCard({ title, value, description, color }: {
+function StatCard({
+  title,
+  value,
+  description,
+  color,
+}: {
   title: string;
   value: number;
   description: string;
   color: string;
 }) {
   return (
-    <Card className="border-none shadow-md">
+    <Card className="border-none shadow-md bg-primary-500">
       <CardBody>
         <div className="flex flex-col">
-          <p className="text-sm text-default-500">{title}</p>
-          <p className="text-2xl font-bold">{value}</p>
-          <p className="text-xs text-default-400">{description}</p>
+          <p className="text-sm text-white">{title}</p>
+          <p className="text-2xl font-bold text-yellow-400">{value}</p>
+          <p className="text-xs text-white">{description}</p>
         </div>
       </CardBody>
     </Card>
@@ -64,11 +67,7 @@ function OrganizationInfo({ org }: { org: IOrganization }) {
       <div>
         <h5 className="font-medium">Prenumeration:</h5>
         <Chip
-          color={
-            org.subscription?.status === "ACTIVE"
-              ? "success"
-              : "danger"
-          }
+          color={org.subscription?.status === "ACTIVE" ? "success" : "danger"}
           variant="flat"
         >
           {org.subscription?.status === "ACTIVE" ? "Aktiv" : "Inaktiv"}
@@ -89,8 +88,8 @@ export default function OrgTableModal({
 
   return (
     <div>
-      <GeneralModal 
-        ref={modalRef} 
+      <GeneralModal
+        ref={modalRef}
         title={(data) => (data as IOrganization)?.name || "Föreningsdetaljer"}
       >
         {(data) => {

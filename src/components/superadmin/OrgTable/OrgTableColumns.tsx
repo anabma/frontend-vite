@@ -1,15 +1,27 @@
-import { Button, Modal, ModalContent, ModalHeader, ModalBody } from "@heroui/react";
+import {
+  Button,
+  Modal,
+  ModalContent,
+  ModalHeader,
+  ModalBody,
+} from "@heroui/react";
 import { MdLogin } from "react-icons/md";
 import { useState } from "react";
 
 import { Column } from "@/components/common/DataTable";
 import { IOrganization } from "@/types/models/organization";
 import { useApi } from "@/services/useApi";
+import logo from "@/assets/logo_02.svg";
 
 function UserCountCell({ orgId }: { orgId: string }) {
   const api = useApi();
   const { data: usersData } = api.organizations.useOrganizationUsers(orgId);
-  return <>{usersData?.data?.length || 0}</>;
+  return (
+    <div className="flex items-center gap-2">
+      <span>{usersData?.data?.length || 0}</span>
+      <img src={logo} alt="Users" className="w-4 h-4" />
+    </div>
+  );
 }
 
 function LoginButton() {
@@ -40,7 +52,7 @@ function LoginButton() {
 }
 
 export function createOrgTableColumns(
-  onEdit: (org: IOrganization) => void,
+  onEdit: (org: IOrganization) => void
 ): Column<IOrganization>[] {
   return [
     { name: "Namn", uid: "name", sortable: true },
@@ -82,10 +94,10 @@ export function createOrgTableColumns(
         </div>
       ),
     },
-    {
-      name: "Logga in som admin",
-      uid: "login",
-      renderCell: () => <LoginButton />,
-    },
+    // {
+    //   name: "Logga in som admin",
+    //   uid: "login",
+    //   renderCell: () => <LoginButton />,
+    // },
   ];
 }
