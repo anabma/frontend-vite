@@ -1,12 +1,12 @@
 import { Button } from "@heroui/react";
-import { useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 import { createTeamTableColumns } from "./TeamTableColumns";
 import { filterTeams, sortTeams } from "./TeamTableUtils";
 import { useTeamSelectionActions } from "./TeamSelectionActions";
 import AddTeamModal from "./AddTeamModal";
+import ManageTeamModal from "./ManageTeamModal";
 
 import DataTable from "@/components/common/DataTable";
 import { useDataTableFilters } from "@/components/common/DataTable/hooks";
@@ -15,13 +15,17 @@ import { useTableActions } from "@/components/common/DataTable/hooks";
 import { GeneralModalRef } from "@/components/common/Modal";
 
 export default function TeamTable({ teams }: TeamTableProps) {
-  const navigate = useNavigate();
   const queryClient = useQueryClient();
   const addTeamModalRef = useRef<GeneralModalRef>(null);
+  const manageTeamModalRef = useRef<GeneralModalRef>(null);
+  const [selectedTeam, setSelectedTeam] = useState<ITeam | null>(null);
 
   // Setup table actions
   const { handleEdit } = useTableActions<ITeam>(teams, {
-    onEdit: (team) => navigate(`/teams/${team.id}`),
+    onEdit: (team) => {
+      setSelectedTeam(team);
+      manageTeamModalRef.current?.open(team);
+    },
   });
 
   // Get selection actions with callback for refreshing data
@@ -69,7 +73,7 @@ export default function TeamTable({ teams }: TeamTableProps) {
         items={filteredItems}
         columns={createTeamTableColumns(handleEdit)}
         getRowKey={(team) => team.id}
-        initialSortDescriptor={{ column: "name", direction: "ascending" }}
+        initialSortDescriptor={{ column: "coaches", direction: "ascending" }}
         title="Lagöversikt"
         searchPlaceholder="Sök lag..."
         noDataContent="Inga lag hittades"
@@ -82,6 +86,7 @@ export default function TeamTable({ teams }: TeamTableProps) {
         selectionActions={selectionActions}
       />
       <AddTeamModal modalRef={addTeamModalRef} />
+      <ManageTeamModal modalRef={manageTeamModalRef} team={selectedTeam} />
     </>
   );
 }

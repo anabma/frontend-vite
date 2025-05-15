@@ -14,7 +14,7 @@ export interface GeneralModalRef {
 }
 
 interface GeneralModalProps {
-  title?: string | ((data: unknown) => string);
+  title?: string | ((data: unknown) => string | React.ReactNode);
   footer?: React.ReactNode;
   size?:
     | "2xl"

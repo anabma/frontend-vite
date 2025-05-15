@@ -31,7 +31,7 @@ export function createTeamTableColumns(
               </div>
             ))
           ) : (
-            <span className="text-gray-500">Ingen tränare</span>
+            <span className="text-danger">Ingen tränare</span>
           )}
         </div>
       ),

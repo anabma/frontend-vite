@@ -18,26 +18,6 @@ export function useTeamSelectionActions(options?: {
 
   return [
     {
-      label: "Lägg till tränare",
-      icon: "mingcute:user-add-line",
-      color: "primary",
-      onClick: (selectedTeams) => {
-        console.log("Add coaches to teams:", selectedTeams);
-        // In a real implementation, you would open a modal to add coaches
-        // For example:
-        // openCoachAssignmentModal(selectedTeams);
-
-        // Show success message when done
-        addToast({
-          title: "Tränare tillagda",
-          description: `Tränare har lagts till för ${selectedTeams.length} lag`,
-          timeout: 3000,
-          icon: "mingcute:check-circle-fill",
-        });
-        if (options?.onSuccess) options.onSuccess();
-      },
-    },
-    {
       label: "Ta bort",
       icon: "mingcute:delete-line",
       color: "danger",
