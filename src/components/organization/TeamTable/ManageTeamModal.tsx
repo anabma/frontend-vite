@@ -154,7 +154,6 @@ export default function ManageTeamModal({
                         </span>
                       </div>
                       <Button
-                        isIconOnly
                         size="sm"
                         variant="light"
                         color="danger"
@@ -164,7 +163,7 @@ export default function ManageTeamModal({
                         {loadingCoachId === coach.id ? (
                           <Spinner size="sm" />
                         ) : (
-                          <Icon icon="mingcute:close-line" />
+                          "Ta bort"
                         )}
                       </Button>
                     </div>

@@ -41,7 +41,7 @@ export function createTeamTableColumns(
       uid: "format",
       sortable: true,
       renderCell: (team) => (
-        <Chip size="sm" variant="flat" color="primary" className="capitalize">
+        <Chip size="sm" variant="flat" color="warning" className="capitalize">
           {team.format?.name || "Ej angiven"}
         </Chip>
       ),

@@ -7,6 +7,7 @@ import { useApi } from "@/services/useApi";
 import useUserStore from "@/store/useUserStore";
 import { IGameFormat } from "@/types/models/gameFormat";
 import { ApiError } from "@/services/api/client";
+import logo from "@/assets/logo_02.svg";
 
 export default function AddTeamModal({
   modalRef,
@@ -101,9 +102,12 @@ export default function AddTeamModal({
           addToast({
             title: "Fel",
             description:
-              error.data?.error ||
-              error.message ||
-              "Ett fel uppstod när laget skulle skapas",
+              error.data?.error ===
+              "No game format found for the given birth year"
+                ? "Inget spelformat hittades för den angivna årskullen"
+                : error.data?.error ||
+                  error.message ||
+                  "Ett fel uppstod när laget skulle skapas",
             icon: "mingcute:close-circle-fill",
           });
         } else {
@@ -125,7 +129,16 @@ export default function AddTeamModal({
   return (
     <GeneralModal
       ref={modalRef}
-      title={isSuccess ? "Lag skapat" : "Skapa nytt lag"}
+      title={(data: unknown) =>
+        isSuccess ? (
+          "Lag skapat"
+        ) : (
+          <div className="flex items-center gap-2">
+            <img src={logo} alt="Logo" className="w-8 h-8" />
+            <span>Skapa nytt lag</span>
+          </div>
+        )
+      }
       aria-label={isSuccess ? "Lag skapat" : "Skapa nytt lag"}
     >
       {(data) => (
