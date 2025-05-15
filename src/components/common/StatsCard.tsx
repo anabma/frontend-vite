@@ -16,13 +16,13 @@ export default function StatsCard({ buttons, children, className }: Props) {
   return (
     <div
       className={clsx(
-        "bg-yellow-400 p-4 rounded-[8px] flex flex-col",
+        "bg-branding4 p-4 rounded-[8px] flex flex-col",
         className,
       )}
     >
       <div className="flex-1">{children}</div>
       {buttons && (
-        <div className="flex gap-2 mt-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-4">
           {buttons.map((btn) => (
             <Button
               key={btn.label}

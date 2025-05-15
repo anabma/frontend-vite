@@ -4,7 +4,7 @@ import { Icon } from "@iconify/react";
 
 import { useApi } from "@/services/useApi";
 import GeneralModal, { GeneralModalRef } from "@/components/common/Modal";
-import AddTeamModal from "@/components/organization/AddTeamModal";
+import AddTeamModal from "@/components/organization/modals/AddTeamModal";
 import { ITeam, IUser, ICourse } from "@/types";
 import Logo from "@/assets/logo_02.svg";
 

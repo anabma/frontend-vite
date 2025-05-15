@@ -6,7 +6,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { createCoachTableColumns } from "./CoachTableColumns";
 import { filterCoaches, sortCoaches } from "./CoachTableUtils";
 // import { useCoachSelectionActions } from "./CoachSelectionActions";
-import CoachModal from "../CoachModal";
+import CoachModal from "../modals/CoachModal";
 
 import DataTable from "@/components/common/DataTable";
 import { useDataTableFilters } from "@/components/common/DataTable/hooks";

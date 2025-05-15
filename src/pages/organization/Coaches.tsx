@@ -5,11 +5,9 @@ import { useApi } from "@/services/useApi";
 import { IOrganization, ITrainer, IInvitationCode } from "@/types";
 import { ReadOneOrganizationResponse } from "@/types/responses";
 import Section from "@/components/layout/Section";
-import GeneralModal, { GeneralModalRef } from "@/components/common/Modal";
-import StatsCard from "@/components/common/StatsCard";
 import CoachTable from "@/components/organization/CoachTable";
-import SeatsCard from "@/components/organization/SeatsCard";
-import CoachesCard from "@/components/organization/CoachesCard";
+import SeatsCard from "@/components/organization/cards/SeatsCard";
+import CoachesCard from "@/components/organization/cards/CoachesCard";
 
 export default function Page() {
   const api = useApi();
@@ -57,7 +55,7 @@ export default function Page() {
     <Section>
       <div>
         <h1>Våra tränare</h1>
-        <div className="grid grid-cols-2 gap-2 justify-center pb-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 justify-center pb-6">
           <CoachesCard />
           <SeatsCard />
         </div>

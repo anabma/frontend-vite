@@ -3,8 +3,8 @@ import { useRef } from "react";
 import useUserStore from "@/store/useUserStore";
 import { useApi } from "@/services/useApi";
 import GeneralModal, { GeneralModalRef } from "@/components/common/Modal";
-import EditSubscriptionModal from "@/components/organization/EditSubscriptionModal";
-import SeatsModal from "@/components/organization/SeatsModal";
+import EditSubscriptionModal from "@/components/organization/modals/EditSubscriptionModal";
+import SeatsModal from "@/components/organization/modals/SeatsModal";
 import StatsCard from "@/components/common/StatsCard";
 
 export default function SeatsCard() {
@@ -35,15 +35,15 @@ export default function SeatsCard() {
           },
         ]}
       >
-        <div className="text-lg font-bold">Kursplatser</div>
+        <div className="text-xl font-bold">Kursplatser</div>
         <div>
-          <span>Tillgängliga: </span> {seatLimit} st
+          <span className="font-semibold">Tillgängliga:</span> {seatLimit} st
         </div>
         <div>
-          <span>Använda: </span> {usedSeatsAmount} st
+          <span className="font-semibold">Använda:</span> {usedSeatsAmount} st
         </div>
         <div>
-          <span>Lediga: </span> {seatLimit! - usedSeatsAmount!} st
+          <span className="font-semibold">Lediga:</span> {seatLimit! - usedSeatsAmount!} st
         </div>
       </StatsCard>
 

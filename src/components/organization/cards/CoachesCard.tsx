@@ -4,8 +4,8 @@ import useUserStore from "@/store/useUserStore";
 import { useApi } from "@/services/useApi";
 import GeneralModal, { GeneralModalRef } from "@/components/common/Modal";
 import StatsCard from "@/components/common/StatsCard";
-import InvitesModal from "@/components/organization/InvitesModal";
-import SendInviteModal from "@/components/organization/SendInviteModal";
+import InvitesModal from "@/components/organization/modals/InvitesModal";
+import SendInviteModal from "@/components/organization/modals/SendInviteModal";
 
 export default function SeatsCard() {
   const api = useApi();
@@ -42,12 +42,12 @@ export default function SeatsCard() {
           },
         ]}
       >
-        <div className="text-lg font-bold">Tränare</div>
+        <div className="text-xl font-bold">Tränare</div>
         <div>
-          <span>Registrerade: </span> {coachesAmount} st
+          <span className="font-semibold">Registrerade:</span> {coachesAmount} st
         </div>
         <div>
-          <span>Inbjudna: </span> {invitesAmount} st
+          <span className="font-semibold">Inbjudna:</span> {invitesAmount} st
         </div>
       </StatsCard>
 
