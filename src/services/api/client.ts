@@ -59,62 +59,66 @@ export class ApiError extends Error {
  *   }
  * }
  */
-async function apiClient<T>(
+const apiClient = async <T>(
   endpoint: string,
-  { method = "GET", body, headers, ...customConfig }: RequestOptions = {},
-): Promise<T> {
+  { body, headers = {}, ...customConfig }: RequestInit & { body?: unknown } = {}
+): Promise<T> => {
   const config: RequestInit = {
-    method,
+    method: customConfig.method || (body ? "POST" : "GET"),
+    ...customConfig,
     headers: {
       ...headers,
     },
-    credentials: "include",
-    ...customConfig,
+    credentials: "include", // Include credentials for auth cookies
   };
 
+  //*TODO const token = localStorage.getItem("authToken");
+
   // Handle different body types
-  if (body instanceof FormData) {
-    // Don't set Content-Type for FormData - browser will set it with proper boundary
-    config.body = body;
-  } else if (body) {
-    // For JSON data, set Content-Type and stringify
-    config.headers = {
-      "Content-Type": "application/json",
-      ...config.headers,
-    };
-    config.body = JSON.stringify(body);
+  if (body) {
+    if (body instanceof FormData) {
+      // FormData should be sent as-is
+      config.body = body;
+    } else if (typeof body === "string") {
+      // If body is already a string, use it directly
+      config.headers = {
+        ...config.headers,
+        "Content-Type": "application/json",
+      };
+      config.body = body;
+    } else {
+      // For objects, stringify and set appropriate header
+      config.headers = {
+        ...config.headers,
+        "Content-Type": "application/json",
+      };
+      config.body = JSON.stringify(body);
+    }
   }
 
   try {
     const response = await fetch(`${API_URL}/${endpoint}`, config);
 
-    // Handle 204 No Content responses
-    if (response.status === 204) {
-      return {} as T;
-    }
-
-    const data = await response.json();
+    // Log response for debugging
+    console.log(`API Response: ${response.status} ${response.statusText}`);
 
     if (!response.ok) {
+      const errorData = await response.json().catch(() => ({
+        message: response.statusText,
+      }));
+
       throw new ApiError(
-        data.message || "An error occurred during the API request",
+        errorData.message || "An error occurred",
         response.status,
-        data,
+        errorData,
       );
     }
 
-    return data;
+    return await response.json();
   } catch (error) {
-    if (error instanceof ApiError) {
-      throw error;
-    }
-
-    // Handle network errors or JSON parsing errors
-    throw new ApiError(
-      error instanceof Error ? error.message : "Unknown error",
-      500,
-    );
+    console.error("API Request Failed:", error);
+    throw error;
   }
-}
+};
 
 export default apiClient;

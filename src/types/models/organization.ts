@@ -27,8 +27,11 @@ export type SubStatus = "ACTIVE" | "INACTIVE";
 export interface ISubscription {
   id: string;
   paymentInfo: string;
+  pricePlan: string;
   seatLimit: number;
   organizationId: string;
   status: SubStatus;
   organization?: IOrganization;
 }
+
+export type PlanType = "MONTHLY" | "YEARLY";

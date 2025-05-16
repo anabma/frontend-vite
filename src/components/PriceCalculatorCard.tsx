@@ -12,7 +12,7 @@ export default function PriceCalculatorCard() {
     period === "monthly" ? pricePerMonth : pricePerMonth * 12;
 
   return (
-    <Card className="bg-yellow-500 p-4" aria-label="Kalkulera priser">
+    <Card className="bg-branding2 p-4" aria-label="Kalkulera priser">
       <CardBody className="flex flex-col md:flex-row 0 gap-4">
         <div className="flex flex-col md:w-3/5 gap-5 ">
           <h4>Kalkylera priset för din förening</h4>
