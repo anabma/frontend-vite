@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Button, Textarea } from "@heroui/react";
+import Markdown from "react-markdown";
 import { FaPen } from "react-icons/fa";
 
 import useUserStore from "@/store/useUserStore";
@@ -109,7 +110,9 @@ export default function WelcomeMessage() {
               </div>
             ) : (
               <div className="flex gap-2">
-                <p>{introText}</p>
+                <p>
+                  <Markdown>{introText}</Markdown>
+                </p>
                 {user.role === "ADMIN" && (
                   <Button
                     isIconOnly
