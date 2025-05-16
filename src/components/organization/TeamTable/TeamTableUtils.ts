@@ -16,10 +16,19 @@ export const { filterFunction: filterTeams, sortFunction: sortTeams } =
       // Add custom sort handlers for specific columns
       columnHandlers: {
         name: (a, b) => [`${a.gender} ${a.year}`, `${b.gender} ${b.year}`],
-        coaches: (a, b) => [a.coaches?.length || 0, b.coaches?.length || 0],
+        coaches: (a, b) => {
+          // First sort by whether teams have coaches (teams with no coaches come first)
+          const aHasCoaches = a.coaches?.length > 0;
+          const bHasCoaches = b.coaches?.length > 0;
+          if (aHasCoaches !== bHasCoaches) {
+            return [aHasCoaches ? 1 : 0, bHasCoaches ? 1 : 0];
+          }
+          // Then sort by number of coaches
+          return [a.coaches?.length || 0, b.coaches?.length || 0];
+        },
         format: (a, b) => [a.format?.name || "", b.format?.name || ""],
       },
       // Default sort field
-      defaultField: "year",
+      defaultField: "coaches",
     },
   });
