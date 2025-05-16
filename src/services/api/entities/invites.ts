@@ -33,7 +33,7 @@ export const createInviteApiHooks = (queryClient: QueryClient) => {
         mutate: async (data: { email: string }, options?: any) => {
           if (!orgId) throw new Error("Organization ID is required");
 
-          const apiBaseUrl = import.meta.env.VITE_BACKEND_URL || "";
+          const apiBaseUrl = import.meta.env.VITE_API_URL || "";
 
           try {
             // Use the invites endpoint with organization prefix
@@ -94,7 +94,7 @@ export const createInviteApiHooks = (queryClient: QueryClient) => {
         mutateAsync: async (data: { email: string }) => {
           if (!orgId) throw new Error("Organization ID is required");
 
-          const apiBaseUrl = import.meta.env.VITE_BACKEND_URL || "";
+          const apiBaseUrl = import.meta.env.VITE_API_URL || "";
 
           // Use the invites endpoint with organization prefix
           const response = await fetch(
@@ -130,7 +130,7 @@ export const createInviteApiHooks = (queryClient: QueryClient) => {
           if (!orgId) throw new Error("Organization ID is required");
 
           const apiBaseUrl =
-            import.meta.env.VITE_BACKEND_URL || "http://localhost:3000";
+            import.meta.env.VITE_API_URL || "http://localhost:3000";
 
           const response = await fetch(
             `${apiBaseUrl}/organizations/${orgId}/invites/${inviteId}`,

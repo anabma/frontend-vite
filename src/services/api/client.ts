@@ -61,7 +61,7 @@ export class ApiError extends Error {
  */
 async function apiClient<T>(
   endpoint: string,
-  { method = "GET", body, headers, ...customConfig }: RequestOptions = {}
+  { method = "GET", body, headers, ...customConfig }: RequestOptions = {},
 ): Promise<T> {
   const config: RequestInit = {
     method,
@@ -99,7 +99,7 @@ async function apiClient<T>(
       throw new ApiError(
         data.message || "An error occurred during the API request",
         response.status,
-        data
+        data,
       );
     }
 
@@ -112,7 +112,7 @@ async function apiClient<T>(
     // Handle network errors or JSON parsing errors
     throw new ApiError(
       error instanceof Error ? error.message : "Unknown error",
-      500
+      500,
     );
   }
 }
