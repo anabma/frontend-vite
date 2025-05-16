@@ -12,15 +12,6 @@ interface SubscriptionFormValues {
 }
 
 export default function EditSubscriptionModal() {
-  const { control, handleSubmit, formState } = useForm<SubscriptionFormValues>({
-    defaultValues: {
-      plan: "YEARLY",
-      seats: 20,
-    },
-  });
-
-  // console.log("errors: ", formState.errors);
-
   const api = useApi();
   const { user, refreshUser } = useUserStore();
   const orgId = user?.organizationId;
@@ -28,7 +19,14 @@ export default function EditSubscriptionModal() {
 
   const [submitted, setSubmitted] = useState(false);
 
+  const { control, handleSubmit, formState } = useForm<SubscriptionFormValues>({
+    defaultValues: {
+      plan: subscription?.pricePlan,
+      seats: subscription?.seatLimit,
+    },
+  });
 
+  // console.log("errors: ", formState.errors);
 
   const {
     mutate: updateSubscription,
@@ -62,8 +60,6 @@ export default function EditSubscriptionModal() {
       return;
     }
 
-    console.log("sub data: ", subscription);
-
     updateSubscription(
       {
         orgId,
@@ -91,7 +87,7 @@ export default function EditSubscriptionModal() {
             color: "danger",
           });
         },
-      },
+      }
     );
   };
 
@@ -145,20 +141,20 @@ export default function EditSubscriptionModal() {
               field.onChange(Number(Array.from(keys)[0]))
             }
           >
-            <SelectItem key="20">20 Kursplatser</SelectItem>
-            <SelectItem key="40">40 Kursplatser</SelectItem>
-            <SelectItem key="60">60 Kursplatser</SelectItem>
-            <SelectItem key="80">80 Kursplatser</SelectItem>
+            <SelectItem key="25">25 Kursplatser</SelectItem>
+            <SelectItem key="50">50 Kursplatser</SelectItem>
+            <SelectItem key="75">75 Kursplatser</SelectItem>
+            <SelectItem key="100">100 Kursplatser</SelectItem>
+            <SelectItem key="125">125 Kursplatser</SelectItem>
           </Select>
         )}
       />
       <PriceCalculatorCard />
-      {/* {updateSubscription.isError && (
+      {isError && (
         <p className="text-red-600 text-sm mt-2">
-          Ett fel uppstod:{" "}
-          {updateSubscription.error?.message || "Något gick fel"}
+          Ett fel uppstod: {error?.message || "Något gick fel"}
         </p>
-      )} */}
+      )}
       <div className="flex justify-end mt-4">
         <Button type="submit" className="bg-branding2">
           Spara ändringar
