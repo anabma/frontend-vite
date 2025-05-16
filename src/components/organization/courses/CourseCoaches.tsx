@@ -1,7 +1,3 @@
-// export default function CourseTeams() {
-//   return <h2>Tränare</h2>;
-// }
-
 import { useApi } from "@/services/useApi";
 import useUserStore from "@/store/useUserStore";
 import DataTable from "@/components/common/DataTable/DataTable";

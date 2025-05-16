@@ -1,14 +1,11 @@
 import { useState } from "react";
 import {
-  // Button,
   Modal,
   ModalContent,
   ModalHeader,
   ModalBody,
-  // ModalFooter,
   Tabs,
   Tab,
-  // Input,
 } from "@heroui/react";
 
 import CourseTeams from "./CourseTeams";
@@ -36,7 +33,9 @@ export default function CourseModal({
       <ModalContent>
         <ModalHeader>
           <h2 className="text-xl font-bold">{course.course.name}</h2>
-          <button onClick={onClose} className="text-2xl font-bold">&times;</button>
+          <button onClick={onClose} className="text-2xl font-bold">
+            &times;
+          </button>
         </ModalHeader>
 
         <ModalBody>

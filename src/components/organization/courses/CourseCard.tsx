@@ -4,8 +4,6 @@ import { Card, Button } from "@heroui/react";
 import AddCoachModal from "./AddCoachModal";
 import EditDescriptionModal from "./EditDescriptionModal";
 
-// import { IUser } from "@/types";
-
 import image from "@/assets/images/tobias-flyckt-5yNJx9NO3Yc-unsplash.jpg";
 
 interface Coach {
@@ -62,7 +60,9 @@ export default function CourseCard({
               </Button>
             </div>
 
-            <p className="text-gray-700 mt-2 line-clamp-3 overflow-hidden">{description}</p>
+            <p className="text-gray-700 mt-2 line-clamp-3 overflow-hidden">
+              {description}
+            </p>
 
             {/* Lag och tränare info */}
             {playerCount !== undefined && trainerCount !== undefined && (
@@ -74,10 +74,14 @@ export default function CourseCard({
             {/* Tillagda tränare */}
             {selectedCoaches.length > 0 && (
               <div className="mt-2">
-                <p className="text-sm font-medium text-gray-700 mb-1">Tillagda tränare:</p>
+                <p className="text-sm font-medium text-gray-700 mb-1">
+                  Tillagda tränare:
+                </p>
                 <ul className="text-sm text-gray-600 list-disc list-inside">
                   {selectedCoaches.map((c) => (
-                    <li key={c.id}>{c.name} – {c.team}</li>
+                    <li key={c.id}>
+                      {c.name} – {c.team}
+                    </li>
                   ))}
                 </ul>
               </div>

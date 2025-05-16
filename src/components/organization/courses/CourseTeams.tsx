@@ -8,7 +8,7 @@ export default function CourseTeams() {
   const api = useApi();
   const { user } = useUserStore();
 
-  // Get teams using the USI API
+  // Get teams
   const { data: teamsResponse, isLoading: isLoadingTeams } =
     api.teams.useByOrganization(user?.organizationId);
 
