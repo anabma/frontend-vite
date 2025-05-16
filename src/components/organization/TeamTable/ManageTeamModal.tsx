@@ -145,7 +145,7 @@ export default function ManageTeamModal({
                     >
                       <div className="flex items-center gap-2">
                         <img
-                          src={coach.profileImage}
+                          src={coach.profileImage || logo}
                           alt={coach.firstName}
                           className="w-8 h-8 rounded-full"
                         />

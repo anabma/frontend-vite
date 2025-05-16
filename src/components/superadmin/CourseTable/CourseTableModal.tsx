@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import GeneralModal, { GeneralModalRef } from "@/components/common/Modal";
 import { ICourse } from "@/types/models/course";
-import { Button } from "@heroui/react";
+import { Button, Input, Textarea } from "@heroui/react";
 import { createCourseApiHooks } from "@/services/api/entities/courses";
 import { useQueryClient } from "@tanstack/react-query";
 import { addToast } from "@heroui/react";
@@ -63,7 +63,7 @@ export default function CourseTableModal({
                   learnifierId,
                   playerCount: 0,
                   trainerCount: 0,
-                  image: "", 
+                  image: "",
                 });
                 addToast({
                   title: "Ny kurs skapad!",
@@ -88,28 +88,31 @@ export default function CourseTableModal({
             <div className="flex flex-col gap-4">
               <div>
                 <label className="font-medium">Titel:</label>
-                <input
-                  className="border rounded p-2 w-full"
+                <Input
                   value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  onValueChange={setName}
+                  placeholder="Ange kursens titel"
+                  className="w-full"
                 />
               </div>
 
               <div>
                 <label className="font-medium">Beskrivning:</label>
-                <textarea
-                  className="border rounded p-2 w-full"
+                <Textarea
                   value={description}
-                  onChange={(e) => setDescription(e.target.value)}
+                  onValueChange={setDescription}
+                  placeholder="Ange kursens beskrivning"
+                  className="w-full"
                 />
               </div>
 
               <div>
                 <label className="font-medium">Learnifier ID:</label>
-                <input
-                  className="border rounded p-2 w-full"
+                <Input
                   value={learnifierId}
-                  onChange={(e) => setLearnifierId(e.target.value)}
+                  onValueChange={setLearnifierId}
+                  placeholder="Ange Learnifier ID"
+                  className="w-full"
                 />
               </div>
 

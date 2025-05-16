@@ -1,5 +1,11 @@
 import { useState } from "react";
-import { Button, Select, SelectItem } from "@heroui/react";
+import {
+  Button,
+  Select,
+  SelectItem,
+  Autocomplete,
+  AutocompleteItem,
+} from "@heroui/react";
 import { addToast } from "@heroui/react";
 
 import GeneralModal, { GeneralModalRef } from "@/components/common/Modal";
@@ -161,25 +167,25 @@ export default function AddTeamModal({
                 >
                   Årskull
                 </label>
-                <Select
+                <Autocomplete
                   id="year"
-                  selectedKeys={
-                    formData.year ? new Set([formData.year]) : new Set()
-                  }
-                  onSelectionChange={(keys) => {
-                    const selectedYear = Array.from(keys)[0] as string;
+                  value={formData.year}
+                  defaultSelectedKey={formData.year}
+                  onSelectionChange={(key) => {
                     setFormData({
                       ...formData,
-                      year: selectedYear,
+                      year: key?.toString() || "",
                     });
                   }}
                   required
                   placeholder="Välj årskull"
                 >
                   {yearOptions.map((year) => (
-                    <SelectItem key={year.toString()}>{year}</SelectItem>
+                    <AutocompleteItem key={year.toString()}>
+                      {year}
+                    </AutocompleteItem>
                   ))}
-                </Select>
+                </Autocomplete>
               </div>
 
               <div>
@@ -189,21 +195,25 @@ export default function AddTeamModal({
                 >
                   Kön
                 </label>
-                <Select
+                <Autocomplete
                   id="gender"
-                  selectedKeys={[formData.gender]}
-                  onSelectionChange={(keys) =>
+                  value={formData.gender}
+                  defaultSelectedKey={formData.gender}
+                  onSelectionChange={(key) => {
                     setFormData({
                       ...formData,
-                      gender: Array.from(keys)[0] as string,
-                    })
-                  }
+                      gender: key?.toString() || "",
+                    });
+                  }}
                   required
+                  placeholder="Välj kön"
                 >
                   {genderOptions.map((option) => (
-                    <SelectItem key={option.key}>{option.label}</SelectItem>
+                    <AutocompleteItem key={option.key}>
+                      {option.label}
+                    </AutocompleteItem>
                   ))}
-                </Select>
+                </Autocomplete>
               </div>
 
               <div className="flex gap-2 pt-4">
