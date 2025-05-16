@@ -45,7 +45,7 @@ export const createSubscriptionApiHooks = (queryClient: QueryClient) => {
           data,
         }: {
           orgId: string;
-          data: { paymentInfo?: string; seatLimit?: number };
+          data: { paymentInfo?: string; seatLimit?: number; pricePlan?: string };
         }) => {
           const response = await apiClient<{ data: ISubscription }>(
             `subscriptions/organization/${orgId}`,
