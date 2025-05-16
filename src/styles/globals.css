@@ -54,7 +54,7 @@ h6 { font-size: 1rem; font-style: italic; }
 }
 
 .site-header {
-  @apply text-primary border-b-[1rem] border-primary;
+  @apply text-branding1 border-b-[1rem] border-branding1;
 }
 
 /* LAYOUT COMPONENTS --------------------------------- */
@@ -99,6 +99,11 @@ h6 { font-size: 1rem; font-style: italic; }
     font-family: 'Barlow Semi Condensed', sans-serif;
     font-weight: 600;
     font-size: 1.3rem;
+  }
+  .subtitle {
+    font-family: 'Barlow Semi Condensed', sans-serif;
+    font-weight: 500;
+    font-size: 1.1rem;
   }
 
   .text-content {

@@ -23,7 +23,7 @@ export default function Page() {
       <Section classes={{innerContainer: "flex flex-col md:flex-row gap-10" }}
         maxWidth="5xl">
         <div className="flex flex-col">
-          <h1 className="text-primary">
+          <h1 className="text-branding1">
             Vår filosofi
             {/* {config ? backendHelper(config.spelarutbildningsplan.sections, "main")?.title : "Vår Spelarutbildningsplan"} */}
           </h1>
@@ -48,14 +48,14 @@ export default function Page() {
         <div className="flex items-center">
         <img 
           className="rounded-lg"
-          src={firstSectionImage} alt="team image" />
+          src={firstSectionImage} alt="team" />
         </div>
       </Section>
       <Section classes={{innerContainer: "flex flex-col"}}
-        className="bg-amber-100"
+        className="bg-branding5"
         maxWidth="5xl">
         <div className="flex flex-col">
-          <h2 className="text-3xl text-primary">En utbildningsstege från 5 mot 5 till 11 mot 11 </h2>
+          <h2 className="text-3xl text-branding3">En utbildningsstege från 3 mot 3 till 11 mot 11 </h2>
             <div className="flex flex-col gap-10 sm:flex-row">
               <div className="flex flex-col gap-6">
                 <h3 className="mt-6 text-4xl">
@@ -73,7 +73,7 @@ export default function Page() {
               </div>
               <div className="flex flex-col gap-2 sm:mt-20">
                 <h3 className="text-2xl">
-                  <span className="text-primary">Målet?</span> Spelare som är redo för seniorspel eller en elitsatsning 
+                  <span className="text-branding3 text-3xl">Målet?<br></br></span> Spelare som är redo för seniorspel eller en elitsatsning 
                 </h3>
                 <p className="mb-3">
                   Genom vår metodik får föreningens spelare en stabil grund att stå på – oavsett om de vill ta klivet upp i seniorlaget eller satsa på en elitkarriär. 
@@ -88,7 +88,7 @@ export default function Page() {
       <Section
         maxWidth="4xl">
         <div>
-          <h3 className="text-primary mb-2">
+          <h3 className="text-branding1 mb-2">
             Spelaren i centrum
           </h3>
           <p className="mb-6 font-medium">Spelaren står i centrum för 
@@ -96,10 +96,10 @@ export default function Page() {
           <div className="flex flex-col md:flex-row md:gap-12 border border-amber-400 rounded-lg p-8 shadow-lg shadow-amber-400/70">
             <div className="flex flex-col gap-5">
               <p>Första åren är helt fokuserade på att bygga 
-                en stark <span className="text-primary font-semibold">teknisk plattform</span> som ligger till grund för all fotboll.</p>
-              <p>Utan en god<span className="text-primary font-semibold"> fotbollsfysik </span>klarar inte spelaren av att spela 95 minuter med fullt fokus och god teknik. </p>
-              <p>Intelligenta spelare som<span className="text-primary font-semibold"> förstår spelet </span>och kan ta egna beslut utifrån en kommunicerad spelplan.</p>
-              <p>Sista delen är<span className="text-primary font-semibold"> den mentala, </span>vi bygger starka spelare som alltid tar nästa aktion med fullt fokus</p>
+                en stark <span className="text-branding1 font-semibold">teknisk plattform</span> som ligger till grund för all fotboll.</p>
+              <p>Utan en god<span className="text-branding1 font-semibold"> fotbollsfysik </span>klarar inte spelaren av att spela 95 minuter med fullt fokus och god teknik. </p>
+              <p>Intelligenta spelare som<span className="text-branding1 font-semibold"> förstår spelet </span>och kan ta egna beslut utifrån en kommunicerad spelplan.</p>
+              <p>Sista delen är<span className="text-branding1 font-semibold"> den mentala, </span>vi bygger starka spelare som alltid tar nästa aktion med fullt fokus</p>
             </div>
             <div>
               <img src={thirdSectionImage} alt="fotballplayer" />
@@ -108,18 +108,33 @@ export default function Page() {
         </div>
       </Section>
       <Section
-        maxWidth="6xl">
+        maxWidth="4xl">
         <div className="flex flex-col gap-3">
-          <h3 className="text-primary">Från markeringsspel till lagdelar – stegvis utveckling av spelförståelse </h3>
-          <p className="mb-5">För att unga spelare ska gå från markeringsspel i små spelformer till att arbeta med lagdelar i större spelformationer krävs en metodisk progression.</p>
-          <p>Genom denna stegvisa utveckling lär sig spelarna att först hantera sin individuella roll, sedan samarbeta i mindre enheter och slutligen förstå helheten i ett organiserat lagspel.</p>
+          <h3 className="text-branding1 mb-2">Från markeringsspel till lagdelar – stegvis utveckling av spelförståelse </h3>
+          <div className="flex flex-col sm:flex-row sm:gap-10">
+          {/* <div className="flex items-center text-center"> */}
+            <p className="flex flex-col items-center text-center gap-3 font-medium mb-4 sm:mb-0">
+            <Icon className="text-4xl text-branding3" icon="uis:process"/>
+              För att unga spelare ska gå från markeringsspel i små spelformer till att arbeta med lagdelar i större spelformationer krävs en metodisk progression.</p>
+          {/* </div> */}
+          {/* <div className="flex items-center text-center"> */}
+            <p className="flex flex-col items-center text-center gap-3 font-medium">
+            <Icon className="text-4xl text-branding3" icon="fluent:people-team-16-regular"/>
+              Genom denna stegvisa utveckling lär sig spelarna att först hantera sin individuella roll, sedan samarbeta i mindre enheter och slutligen förstå helheten i ett organiserat lagspel.</p>
+          {/* </div> */}
         </div>
-        <div className="bg-amber-100 rounded-xl mt-8">
+        </div>
+        </Section>
+        <Section
+          classes={{innerContainer: "px-0 py-0"}}
+          className="bg-branding5"
+          maxWidth="5xl">
+        <div>
           <FeatureCardGroup>
             <FeatureCard
-              className="text-primary"
-              title="Små spelformer
-              (3v3 – 5v5)"
+              className="text-branding3"
+              title="Små spelformer"
+              subtitle="(3v3 – 5v5)"
               icon="ph:soccer-ball-thin"
               textContent="Fokus på en-mot-en-situationer, individuell markering och grundläggande speldjup och spelbredd. "
               // textContent={
@@ -130,8 +145,9 @@ export default function Page() {
               // }
               />
               <FeatureCard
-              className="text-primary"
-              title="Mellanstora spelformer (7v7 – 9v9)"
+              className="text-branding3"
+              title="Mellanstora spelformer"
+              subtitle="(7v7 – 9v9)"
               icon="icon-park-twotone:soccer-one"
               textContent="Introduktion av zonförsvar, understöd och samarbete för att skapa struktur i spelet."
               // textContent={
@@ -142,8 +158,9 @@ export default function Page() {
               // }
               />
               <FeatureCard
-              className="text-primary"
-              title="Större spelformer (11v11)"
+              className="text-branding3"
+              title="Större spelformer"
+              subtitle="(11v11)"
               icon="game-icons:soccer-kick"
               textContent="Tydliga lagdelar, samverkan mellan försvar, mittfält och anfall samt taktiska principer som press, understöd och spelytor."
               // textContent={
@@ -158,19 +175,19 @@ export default function Page() {
       </Section>
       <Section
         maxWidth="5xl">
-        <div className="mb-16">
-          <h3 className="text-primary mb-5">Så levererar vi detta till er förening</h3>
-          <div className="flex flex-col gap-5">
+        <div className="mb-16 mt-10">
+          <h3 className="text-branding1 mb-5 text-center">Så levererar vi detta till er förening</h3>
+          <div className="flex flex-col gap-5 justify-self-center">
             <p className="flex items-center gap-4">
-              <Icon icon="simple-line-icons:check"/>
+              <Icon icon="simple-line-icons:check" className="text-branding3"/>
               En tydlig plan för föreningens barn & ungdomar från 5v5 till 11v11. 
             </p>
             <p className="flex items-center gap-4">
-              <Icon icon="simple-line-icons:check"/>
+              <Icon icon="simple-line-icons:check" className="text-branding3"/>
               Introduktionsutbildning för tränare – en på våren och en på hösten. 
             </p>
             <p className="flex items-center gap-4">
-              <Icon icon="simple-line-icons:check"/>
+              <Icon icon="simple-line-icons:check" className="text-branding3"/>
               Mallar för säsongsplanering & träningsplanering för att skapa struktur 
             </p>
             </div>
@@ -179,17 +196,17 @@ export default function Page() {
       <Hero
         dark
         bgImg={fourthSectionImage}
-        overlay="bg-green-800/50 "
+        overlay="bg-green-900/60 "
         minHeight="sm">
         <Section
           maxWidth="4xl">
-          <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-5 text-center">
             <h3>Vill ni skapa en långsiktig, hållbar spelarutbildning?</h3>
               <p>Vi har verktygen och erfarenheten för att hjälpa er.  Vi ser fram emot att diskutera hur vi kan anpassa detta efter just er förening.  
               Låt oss ta nästa steg tillsammans! </p>
               <div>
               <Button 
-                className="bg-amber-400">Kom igång</Button>
+                className="bg-branding2">Kom igång</Button>
               </div>
           </div>
         </Section>
