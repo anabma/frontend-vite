@@ -2,6 +2,8 @@ import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Button, Textarea } from "@heroui/react";
 import Markdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import breaks from "remark-breaks";
 import { FaPen } from "react-icons/fa";
 
 import useUserStore from "@/store/useUserStore";
@@ -78,7 +80,7 @@ export default function WelcomeMessage() {
       : `${import.meta.env.VITE_BACKEND_URL}/${org.profile.logo}`;
 
   return (
-    <Section>
+    <Section maxWidth="5xl">
       <div className="flex gap-10 flex-col sm:flex-row items-center">
         <img
           alt="deras logga"
@@ -110,9 +112,11 @@ export default function WelcomeMessage() {
               </div>
             ) : (
               <div className="flex gap-2">
-                <p>
-                  <Markdown>{introText}</Markdown>
-                </p>
+                <div className="welcome-message flex flex-col gap-3">
+                  <Markdown remarkPlugins={[remarkGfm, breaks]}>
+                    {introText}
+                  </Markdown>
+                </div>
                 {user.role === "ADMIN" && (
                   <Button
                     isIconOnly

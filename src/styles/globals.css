@@ -115,6 +115,12 @@ h6 { font-size: 1rem; font-style: italic; }
   }
 }
 
+.welcome-message {
+  a {
+    @apply text-red-800 underline decoration-red-200 underline-offset-2 hover:text-red-950;
+  }
+}
+
 @layer base {
   .site-header {
 
