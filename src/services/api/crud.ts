@@ -122,7 +122,7 @@ export function createCreateHook<T, TInput = Omit<T, "id">>(
       mutationFn: (data) =>
         apiClient<T>(resource, {
           method: "POST",
-          body: data,
+          body: JSON.stringify(data),
         }),
       onSuccess: (_, __, ___) => {
         // Invalidate the list query to reflect the new entity
@@ -158,7 +158,7 @@ export function createUpdateHook<T extends Entity, TInput = Partial<T>>(
       mutationFn: ({ id, data }) =>
         apiClient<T>(`${resource}/${id}`, {
           method: "PUT",
-          body: data,
+          body: JSON.stringify(data),
         }),
       onSuccess: (updatedEntity, { id }) => {
         // Update the cache for this specific entity

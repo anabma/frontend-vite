@@ -45,7 +45,11 @@ export const createSubscriptionApiHooks = (queryClient: QueryClient) => {
           data,
         }: {
           orgId: string;
-          data: { paymentInfo?: string; seatLimit?: number; pricePlan?: string };
+          data: {
+            paymentInfo?: string;
+            seatLimit?: number;
+            pricePlan?: string;
+          };
         }) => {
           const response = await apiClient<{ data: ISubscription }>(
             `subscriptions/organization/${orgId}`,
@@ -61,6 +65,10 @@ export const createSubscriptionApiHooks = (queryClient: QueryClient) => {
           // Invalidate relevant queries
           queryClient.invalidateQueries({
             queryKey: ["subscriptions", "organization", variables.orgId],
+          });
+          // Also update the user data since it contains the subscription
+          queryClient.invalidateQueries({
+            queryKey: ["me"],
           });
         },
       });
