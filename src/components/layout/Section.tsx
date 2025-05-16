@@ -26,7 +26,7 @@ export default function Section({
     <Component className={clsx("section", className)}>
       <div
         className={clsx(
-          "inner-container w-full h-full mx-auto p-12",
+          "inner-container w-full h-full overflow-visible mx-auto p-12",
           `max-w-${maxWidth}`,
           classes?.innerContainer,
         )}
