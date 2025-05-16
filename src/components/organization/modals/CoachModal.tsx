@@ -18,29 +18,12 @@ export default function CoachModal({
 }) {
   const api = useApi();
   const [isRemoving, setIsRemoving] = useState(false);
-  const [selectedTeam, setSelectedTeam] = useState<ITeam | null>(null);
-  const [refreshedUser, setRefreshedUser] = useState<IUser | null>(null);
 
   // Modals
   const addTeamModalRef = useRef<GeneralModalRef>(null);
   const addCourseModalRef = useRef<GeneralModalRef>(null);
 
   const { mutate: removeCoach } = api.teams.useRemoveCoach();
-
-  const { data: freshUserData, refetch: refetchUserData, isRefetching} = api.users.useById(user.id);
-
-  useEffect(() => {
-    if (freshUserData?.data) {
-      setRefreshedUser(freshUserData.data);
-    }
-  }, [freshUserData]);
-
-  const displayUser = refreshedUser || user;
-
-    const refreshUserData = async () => {
-    console.log("Refreshing user data for:", user.id);
-    await refetchUserData();
-  };
 
   function getFormatById(id: string) {
     const { data: formatResponse } = api.gameformats.useById(id);
@@ -61,7 +44,6 @@ export default function CoachModal({
             timeout: 5000,
           });
           setIsRemoving(false);
-          await refreshUserData();
           if (onTeamChange) onTeamChange();
         },
         onError: (error) => {
@@ -79,7 +61,6 @@ export default function CoachModal({
 
   const onTeamAdded = async () => {
     addTeamModalRef.current?.close();
-    await refreshUserData();
     if (onTeamChange) onTeamChange();
   };
 
@@ -185,7 +166,7 @@ export default function CoachModal({
 
       {/* Modal: Add team */}
       <GeneralModal ref={addTeamModalRef} title="Lägg till lag" size="md">
-        {(data) => <AddTeamModal user={displayUser} onSuccess={onTeamAdded} />}
+        {(data) => <AddTeamModal user={user} onSuccess={onTeamAdded} />}
       </GeneralModal>
 
       {/* Modal: Add course */}

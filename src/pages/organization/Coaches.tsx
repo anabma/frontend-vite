@@ -26,14 +26,14 @@ export default function Page() {
   });
   const coaches = usersResponse?.data || [];
 
-  // Old useState
-  const [trainers, setTrainers] = useState<ITrainer[]>();
-  const [organizationData, setOrganizationData] = useState<IOrganization>();
-  const [inviteCodes, setInviteCodes] = useState<IInvitationCode[]>();
+  // // Old useState
+  // const [trainers, setTrainers] = useState<ITrainer[]>();
+  // const [organizationData, setOrganizationData] = useState<IOrganization>();
+  // const [inviteCodes, setInviteCodes] = useState<IInvitationCode[]>();
   // const [seatUserIds, setSeatUserIds] = useState<string[]>([]);
-  const [searchTerm, setSearchTerm] = useState<string>();
-  const [courseFilter, setCourseFilter] = useState<string>();
-  const [seatFilter, setSeatFilter] = useState<boolean | null>(null);
+  // const [searchTerm, setSearchTerm] = useState<string>();
+  // const [courseFilter, setCourseFilter] = useState<string>();
+  // const [seatFilter, setSeatFilter] = useState<boolean | null>(null);
 
   const handleCoachChange = useCallback(() => {
     console.log("Refreshing coaches list...");

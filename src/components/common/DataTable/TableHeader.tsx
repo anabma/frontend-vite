@@ -1,4 +1,6 @@
 import { Select, SelectItem } from "@heroui/react";
+import { useMemo, useCallback } from "react";
+import debounce from "lodash/debounce";
 
 import { TableHeaderProps } from "./types";
 import TableSearchBar from "./TableSearchBar";
@@ -34,16 +36,27 @@ export default function TableHeader<T extends Record<string, any>>({
    *
    * @returns An array of SelectItem components
    */
-  const renderSelectOptions = (options: { label: string; value: string }[]) => {
-    // First add the "All" option
-    // const allOptions = [{ label: "Alla", value: "" }, ...options];
-    const allOptions = options;
+  const renderSelectOptions = useCallback(
+    (options: { label: string; value: string }[]) => {
+      // First add the "All" option
+      // const allOptions = [{ label: "Alla", value: "" }, ...options];
+      const allOptions = options;
 
-    // Return the JSX elements one by one, not as an array
-    return allOptions.map((option) => (
-      <SelectItem key={option.value}>{option.label}</SelectItem>
-    ));
-  };
+      // Return the JSX elements one by one, not as an array
+      return allOptions.map((option) => (
+        <SelectItem key={option.value}>{option.label}</SelectItem>
+      ));
+    },
+    [],
+  );
+
+  // Debounce the search change handler
+  const debouncedSearchChange = useCallback(
+    debounce((value: string) => {
+      onSearchChange(value);
+    }, 250),
+    [onSearchChange],
+  );
 
   /**
    * Handles selection changes in filter dropdowns
@@ -51,22 +64,82 @@ export default function TableHeader<T extends Record<string, any>>({
    * Extracts the selected value from the Hero UI selection keys format
    * and passes the value to the provided onChange handler.
    */
-  const handleSelectionChange = (
-    keys: any,
-    onSelectionChange: (value: string) => void,
-  ) => {
-    let value = "";
+  const handleSelectionChange = useCallback(
+    (keys: any, onSelectionChange: (value: string) => void) => {
+      let value = "";
 
-    if (keys && typeof keys === "object" && "has" in keys) {
-      const keySet = keys as Set<string>;
+      if (keys && typeof keys === "object" && "has" in keys) {
+        const keySet = keys as Set<string>;
 
-      if (keySet.size > 0) {
-        value = Array.from(keySet)[0];
+        if (keySet.size > 0) {
+          value = Array.from(keySet)[0];
+        }
       }
+
+      // Use setTimeout to avoid blocking the UI thread
+      setTimeout(() => {
+        onSelectionChange(value);
+      }, 0);
+    },
+    []
+  );
+
+  // Memoize filter selects to prevent unnecessary re-renders
+  const filterSelectsSection = useMemo(() => {
+    if (!filterSelects || filterSelects.length === 0) return null;
+
+    return (
+      <div className="flex gap-2 items-center">
+        {filterSelects.map((filter) => (
+          <div key={filter.id} className="min-w-[120px]">
+            <Select
+              label={filter.label}
+              size="md"
+              labelPlacement="outside"
+              className="max-w-xs"
+              onSelectionChange={(keys) =>
+                handleSelectionChange(keys, filter.onSelectionChange)
+              }
+            >
+              {renderSelectOptions(filter.options)}
+            </Select>
+          </div>
+        ))}
+      </div>
+    );
+  }, [filterSelects, handleSelectionChange, renderSelectOptions]);
+
+  // Memoize selection bar
+  const selectionBar = useMemo(() => {
+    if (
+      selectionMode !== "multiple" ||
+      !selectedKeys ||
+      (selectedKeys !== "all" && (selectedKeys as Set<React.Key>).size === 0)
+    ) {
+      return null;
     }
 
-    onSelectionChange(value);
-  };
+    return (
+      <TableSelection
+        selectedKeys={selectedKeys}
+        selectionActions={selectionActions || []}
+        selectedItems={selectedItems}
+        totalItems={totalItems}
+        onClearSelection={onClearSelection}
+      />
+    );
+  }, [
+    selectionMode,
+    selectedKeys,
+    selectionActions,
+    selectedItems,
+    totalItems,
+    onClearSelection,
+  ]);
+
+  const handleClearSearch = useCallback(() => {
+    setFilterValue("");
+  }, [setFilterValue]);
 
   return (
     <div className="flex flex-col gap-4">
@@ -75,46 +148,18 @@ export default function TableHeader<T extends Record<string, any>>({
         <TableSearchBar
           value={filterValue}
           placeholder={searchPlaceholder}
-          onValueChange={onSearchChange}
-          onClear={() => setFilterValue("")}
+          onValueChange={debouncedSearchChange}
+          onClear={handleClearSearch}
         />
 
         {/* Filter selects */}
-        {filterSelects && filterSelects.length > 0 && (
-          <div className="flex gap-2 items-center">
-            {filterSelects.map((filter) => (
-              <div key={filter.id} className="min-w-[120px]">
-                <Select
-                  label={filter.label}
-                  size="md"
-                  labelPlacement="outside"
-                  className="max-w-xs"
-                  onSelectionChange={(keys) =>
-                    handleSelectionChange(keys, filter.onSelectionChange)
-                  }
-                >
-                  {renderSelectOptions(filter.options)}
-                </Select>
-              </div>
-            ))}
-          </div>
-        )}
+        {filterSelectsSection}
 
         <div>{actionButtons}</div>
       </div>
 
       {/* Selection bar - only show for multiple selection mode */}
-      {selectionMode === "multiple" && selectedKeys &&
-        (selectedKeys === "all" ||
-          (selectedKeys as Set<React.Key>).size > 0) && (
-          <TableSelection
-            selectedKeys={selectedKeys}
-            selectionActions={selectionActions || []}
-            selectedItems={selectedItems}
-            totalItems={totalItems}
-            onClearSelection={onClearSelection}
-          />
-        )}
+      {selectionBar}
 
       {/* Bottom row with table info */}
       <div className="flex justify-between items-center">

@@ -9,6 +9,7 @@ import {
   Selection,
   SortDescriptor,
 } from "@heroui/react";
+import debounce from "lodash/debounce";
 
 import { DataTableProps } from "./types";
 import { defaultFilterFunction, defaultSortFunction } from "./utils";
@@ -51,6 +52,18 @@ export default function DataTable<T extends Record<string, any>>({
     initialSortDescriptor
   );
   const [page, setPage] = useState(1);
+
+  const handleRowClick = useCallback(
+    (item: T) => {
+      if (onRowClick) {
+        // Use setTimeout to prevent long-running operations from blocking the UI
+        setTimeout(() => {
+          onRowClick(item);
+        }, 0);
+      }
+    },
+    [onRowClick],
+  );
 
   /**
    * Updates the selected rows and notifies parent components of the selection change
@@ -144,7 +157,7 @@ export default function DataTable<T extends Record<string, any>>({
 
       return String(value);
     },
-    [columns]
+    [columns],
   );
 
   /**
@@ -166,9 +179,10 @@ export default function DataTable<T extends Record<string, any>>({
   }, []);
 
   return (
-    <div className="w-full">
+    <div className="w-full overflow-visible">
       <Table
         aria-label={title}
+        className="overflow-visible"
         bottomContent={
           <TablePagination
             page={page}
@@ -224,13 +238,15 @@ export default function DataTable<T extends Record<string, any>>({
           isLoading={isLoading}
         >
           {(item) => (
-            <TableRow 
-              key={getRowKey(item)} 
+            <TableRow
+              key={getRowKey(item)}
               className="cursor-pointer hover:bg-default-100 rounded-lg"
-              onClick={() => onRowClick?.(item)}
+              onClick={() => handleRowClick(item)}
             >
               {(columnKey) => (
-                <TableCell className="first:rounded-l-lg last:rounded-r-lg">{renderCell(item, columnKey)}</TableCell>
+                <TableCell className="first:rounded-l-lg last:rounded-r-lg">
+                  {renderCell(item, columnKey)}
+                </TableCell>
               )}
             </TableRow>
           )}
