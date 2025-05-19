@@ -78,13 +78,13 @@ deploy_review:
       if [[ "$STACK_ID" = "" ]]
       then
         echo "Creating stack $STACK_NAME"
-        curl -X POST https://portainer.doe24-2.cc25.chasacademy.dev/api/stacks/create/swarm/file?endpointId=$ENDPOINT_ID -H "Authorization: Bearer $PORTAINER_TOKEN" -F Name="$STACK_NAME" -F SwarmID="$SWARM_ID" -F file=@deployable-compose.yml | jq
+        curl -X POST https://portainer.cc25.chasacademy.dev/api/stacks/create/swarm/file?endpointId=$ENDPOINT_ID -H "Authorization: Bearer $PORTAINER_TOKEN" -F Name="$STACK_NAME" -F SwarmID="$SWARM_ID" -F file=@deployable-compose.yml | jq
       else
         echo "Updating stack $STACK_ID $STACK_NAME"
         export COMPOSE_CONTENTS=$(cat deployable-compose.yml)
         export JSON_PAYLOAD=$(jq --null-input --arg compose "$COMPOSE_CONTENTS" '{"prune": true, "pullImage": true, "stackFileContent": $compose}')
         echo "$JSON_PAYLOAD"
-        curl -X PUT https://portainer.doe24-2.cc25.chasacademy.dev/api/stacks/$STACK_ID?endpointId=$ENDPOINT_ID -H "Authorization: Bearer $PORTAINER_TOKEN" --json "$JSON_PAYLOAD" | jq
+        curl -X PUT https://portainer.cc25.chasacademy.dev/api/stacks/$STACK_ID?endpointId=$ENDPOINT_ID -H "Authorization: Bearer $PORTAINER_TOKEN" --json "$JSON_PAYLOAD" | jq
       fi
 
 # Deploy Production stage
