@@ -12,7 +12,7 @@ interface PopUpInputPros {
     onSave: () => void;
 }
 
-export default function PopUpInput({ content, label, page, titleOrText, sectionId, onCancel, onSave }: PopUpInputPros) {
+export default function UpdateSection({ content, label, page, titleOrText, sectionId, onCancel, onSave }: PopUpInputPros) {
 
     const [text, setText] = useState(content);
     const updatePageSection = async () => {

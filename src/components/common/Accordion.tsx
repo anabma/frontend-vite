@@ -1,4 +1,3 @@
-import useConfigStore from "@/store/useConfigStore";
 import { Accordion as HeroAccordion, AccordionItem } from "@heroui/react";
 
 interface AccordionItemData {
@@ -10,13 +9,9 @@ interface AccordionItemData {
 
 interface AccordionIndexProps {
   items?: AccordionItemData[];
-  variant?: "splitted" | "bordered" | "shadow" | "light";
 }
 
-export default function Accordion({
-  variant = "splitted",
-}: AccordionIndexProps) {
-  const { config } = useConfigStore();
+export default function Accordion({items}: AccordionIndexProps) {
   // Default content if no items provided
   const defaultItems: AccordionItemData[] = [
     {
@@ -41,16 +36,15 @@ export default function Accordion({
       ariaLabel: "Accordion 3",
     },
   ];
-
-  const accordionItems = config?.accordion.sections || defaultItems;
-
+  const itemsExists = (items || defaultItems);
   return (
-    <HeroAccordion variant={variant}>
-      {accordionItems.map((item) => (
+    <HeroAccordion variant="splitted">
+      {itemsExists && itemsExists.map((item) => (
         <AccordionItem
           key={item.id}
           title={item.title}
-          classNames={{ content: "mb-6" }}
+          classNames={{ content: "text-xl", title: "text-xl font-medium" }}
+          className="mb-3"
         >
           {item.text}
         </AccordionItem>

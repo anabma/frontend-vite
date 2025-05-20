@@ -1,11 +1,11 @@
 import { ButtonGroup, Button } from "@heroui/react";
-import { IconfigBackendSection } from "@/types/configBackend";
+import { IConfigBackendSection } from "@/types/configBackend";
 import { useState } from "react";
-import PopUpInput from "./PopupInputField";
+import UpdateSection from "@/components/superadmin/ContentManagementSystem/EditTextOrTitle/UpdateSection";
 
 interface SectionRendererProps {
     page: string;
-    section: IconfigBackendSection;
+    section: IConfigBackendSection;
     onSave: () => void;
 }
 export default function SectionRenderer({ page, section, onSave }: SectionRendererProps) {
@@ -47,7 +47,7 @@ export default function SectionRenderer({ page, section, onSave }: SectionRender
                         setEditPage(true);
                     }}
                 >
-                    Content
+                    Text
                 </Button>
                 <Button
                     color="primary"
@@ -62,7 +62,7 @@ export default function SectionRenderer({ page, section, onSave }: SectionRender
                     Title
                 </Button>
             </ButtonGroup>) : (
-                <PopUpInput
+                <UpdateSection
                     onCancel={handleCancel}
                     onSave={onSave}
                     sectionId={section.id}

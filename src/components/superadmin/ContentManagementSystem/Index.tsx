@@ -1,55 +1,84 @@
-import useConfigStore from "@/store/useConfigStore";
-import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem, Button, addToast } from "@heroui/react"
-import { useState } from "react";
-import SectionRenderer from "./SectionRenderer";
-import { IconfigBackendSection } from "@/types/configBackend";
-import { Alert } from "@heroui/react"; //temporary remove later 
+import { Button } from "@heroui/react"
+import { useEffect, useState } from "react";
+import { IConfigBackendSection } from "@/types/configBackend";
+import EditTextOrTitle from "./EditTextOrTitle/Index";
+import AddOrRemove from "./AddOrRemove/Index";
 
 interface SelectedSectionType {
     page: string;
-    section: IconfigBackendSection;
+    section: IConfigBackendSection;
 }
-//TODO gitignore på JSON filen i backend medans vi utvecklar så får alla ha en egen? kommer skapa många merge conflicts annars i onödan
-export default function CMS() {
-    const { config } = useConfigStore();
-    const [selectedSection, setSelectedSection] = useState<null | SelectedSectionType>(null);
 
-    const handleSave = () => {
-        setSelectedSection(null)
-        addToast({
-            title: "Sparad",
-            description: `${selectedSection!.page} är nu uppdaterad!`,
-            color: "success",
-            variant: "solid",
-            timeout: 3000
-        });
+export default function CMS() {
+    const [editing, setEditing] = useState<string>("");
+    const [selectedSection, setSelectedSection] = useState<null | SelectedSectionType | string>(null);
+    const [iterablePages, setIterablePages] = useState([]);
+    const [config, setConfig] = useState({});
+
+    useEffect(() => {
+        fetchIterablePages();
+        fetchConfig();
+    }, [])
+    const fetchIterablePages = async () => {
+        try {
+            const response = await fetch("http://localhost:3000/pages/iterable", {
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json",
+                }
+            });
+            const { data } = await response.json();
+            setIterablePages(data);
+            return;
+        } catch (error) {
+            console.error("Error: ", error);
+        }
+    }
+    const fetchConfig = async () => {
+        try {
+            const response = await fetch("http://localhost:3000/pages/config", {
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json",
+                }
+            });
+            const { data } = await response.json();
+            setConfig(data);
+            return;
+        } catch (error) {
+            console.error("Error: ", error);
+        }
+    }
+    const handleSelectedSection = (state: null | SelectedSectionType | string) => {
+        setSelectedSection(state);
     }
     return (
-        <div className="mt-4 p-4">
-            <Alert className="m-1" variant="solid" title="OM NI ÄNDRAR NÅGOT SÅ PUSHA INTE ÄNDRINGEN I BACKEND i filen src/config/pageContent.json (ta bort denna innan deploy)" color="danger" />
-            <div className="flex justify-center flex-wrap gap-1">
-                {config && Object.entries(config).map(([page, data]) =>
-                    <Dropdown key={page}>
-                        <DropdownTrigger>
-                            <Button color="primary">{data.id}</Button>
-                        </DropdownTrigger>
-                        <DropdownMenu color="primary" aria-label="Sections">
-                            {data.sections.map(section =>
-                                <DropdownItem
-                                    onPress={async () => {
-                                        await setSelectedSection(null);
-                                        setSelectedSection({ page: page, section: section });
-                                    }}
-                                    key={section.id}
-                                >
-                                    {section.id}
-                                </DropdownItem>
-                            )}
-                        </DropdownMenu>
-                    </Dropdown>
-                )}
+        <>
+            <div className="flex justify-center gap-3">
+                <Button
+                    variant={(editing === "editTextOrTitle") ? "bordered" : "solid"}
+                    color="primary"
+                    onPress={() => {
+                        setSelectedSection(null);
+                        setEditing("editTextOrTitle");
+                    }}
+                >
+                    Text/titel
+                </Button>
+                <Button
+                    variant={(editing === "addOrRemove") ? "bordered" : "solid"}
+                    color="primary"
+                    onPress={async () => {
+
+                        setSelectedSection(null);
+                        setEditing("addOrRemove");
+                    }}
+                >
+                    Lägg till/ta bort
+                </Button>
             </div>
-            {selectedSection && <SectionRenderer onSave={handleSave} page={selectedSection.page} section={selectedSection.section} />}
-        </div>
+            {(editing === "editTextOrTitle") && <EditTextOrTitle data={config} handleSelectedSection={handleSelectedSection} selectedSection={selectedSection} />}
+            {(editing === "addOrRemove") && <AddOrRemove arr={iterablePages} handleSelectedSection={handleSelectedSection} selectedSection={selectedSection} />}
+        </>
     )
 }

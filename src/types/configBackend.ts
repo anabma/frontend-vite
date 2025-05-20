@@ -1,4 +1,4 @@
-export interface IconfigBackendSection {
+export interface IConfigBackendSection {
     id: string;
     title: string;
     text: string;
@@ -7,7 +7,8 @@ export interface IconfigBackendSection {
 interface IConfigBackendData {
     id: string;
     url?: string;
-    sections: IconfigBackendSection[]
+    isIterable: boolean;
+    sections: IConfigBackendSection[]
 }
 
 export interface IConfigBackend {
