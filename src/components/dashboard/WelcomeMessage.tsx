@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { Button, Textarea, addToast } from "@heroui/react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -12,13 +13,23 @@ import { IOrganization } from "@/types";
 import Logo from "@/assets/logo_01.svg";
 
 export default function WelcomeMessage() {
-  const { user, setUser } = useUserStore();
+  const { user, setUser, refreshUser } = useUserStore();
   const api = useApi();
+  const queryClient = useQueryClient();
   const orgId = user?.organization?.id;
   const [logoError, setLogoError] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [newIntroText, setNewIntroText] = useState("");
   const [isSaving, setIsSaving] = useState(false);
+
+  useEffect(() => {
+    if (orgId) {
+      queryClient.invalidateQueries({
+        queryKey: ["organizations", orgId],
+      });
+      refreshUser();
+    }
+  }, [orgId, queryClient, refreshUser]);
 
   const {
     data: orgResponse,

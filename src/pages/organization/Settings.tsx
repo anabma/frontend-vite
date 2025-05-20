@@ -12,7 +12,7 @@ export default function Page() {
   const [description, setDescription] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [logoRemoved, setLogoRemoved] = useState(false);
-  const { user, setUser } = useUserStore();
+  const { user, setUser, refreshUser } = useUserStore();
   const api = useApi();
 
   const organizationId = user?.organization?.id;
@@ -24,7 +24,6 @@ export default function Page() {
   }, [user?.organization?.profile?.introText]);
 
   const { mutate: updateProfile } = api.organizations.useUpdateProfile();
-  // const { refetch: refetchUser } = api.users.useMe();
 
   const handleSaveSettings = async () => {
     if (!organizationId) {
@@ -100,6 +99,7 @@ export default function Page() {
                 };
                 setUser(updatedUser);
               }
+              refreshUser();
             }
           },
           onError: (error) => {
