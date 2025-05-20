@@ -4,11 +4,11 @@ import { Column } from "@/components/common/DataTable";
 import { ITeam } from "@/types/models/team";
 
 export function createTeamTableColumns(
-  onEdit: (team: ITeam) => void
+  onEdit: (team: ITeam) => void,
 ): Column<ITeam>[] {
   return [
     {
-      name: "Lagnamn",
+      name: "Lag",
       uid: "name",
       sortable: true,
       renderCell: (team) => (

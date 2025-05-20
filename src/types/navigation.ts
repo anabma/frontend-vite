@@ -18,6 +18,7 @@ export interface SiteHeaderNavItem {
   showOnMobile?: boolean;
   roles?: string[];
   includeDashboardLinks?: boolean;
+  bordered?: boolean;
 }
 
 export interface SiteSection {

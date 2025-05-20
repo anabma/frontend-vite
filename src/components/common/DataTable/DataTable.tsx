@@ -43,13 +43,14 @@ export default function DataTable<T extends Record<string, any>>({
   isLoading = false,
   selectionActions = [],
   onRowClick,
+  dark = false,
 }: DataTableProps<T>) {
   // Table state
   const [filterValue, setFilterValue] = useState("");
   const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set([]));
   const [rowsPerPage, setRowsPerPage] = useState(initialRowsPerPage);
   const [sortDescriptor, setSortDescriptor] = useState<SortDescriptor>(
-    initialSortDescriptor
+    initialSortDescriptor,
   );
   const [page, setPage] = useState(1);
 
@@ -81,11 +82,14 @@ export default function DataTable<T extends Record<string, any>>({
   const filteredItems = useMemo(() => {
     if (!filterValue.trim()) return items;
 
+    // To improve performance, only re-filter when items or filterValue change
+    const normalizedFilter = filterValue.toLowerCase().trim();
+
     // Use custom filter function if provided, or default
     return items.filter((item) =>
       filterFunction
-        ? filterFunction(item, filterValue)
-        : defaultFilterFunction(item, filterValue)
+        ? filterFunction(item, normalizedFilter)
+        : defaultFilterFunction(item, normalizedFilter),
     );
   }, [items, filterValue, filterFunction]);
 
@@ -120,16 +124,19 @@ export default function DataTable<T extends Record<string, any>>({
       setRowsPerPage(Number(e.target.value));
       setPage(1);
     },
-    []
+    [],
   );
 
   /**
    * Handles changes to the search input, resets to first page
    */
-  const onSearchChange = useCallback((value: string) => {
-    setFilterValue(value);
-    setPage(1);
-  }, []);
+  const onSearchChange = useCallback(
+    debounce((value: string) => {
+      setFilterValue(value);
+      setPage(1);
+    }, 300),
+    [],
+  );
 
   /**
    * Renders a cell's content based on column definition and item data
@@ -167,7 +174,7 @@ export default function DataTable<T extends Record<string, any>>({
     if (selectedKeys === "all") return items;
 
     return items.filter((item) =>
-      (selectedKeys as Set<React.Key>).has(getRowKey(item))
+      (selectedKeys as Set<React.Key>).has(getRowKey(item)),
     );
   }, [items, selectedKeys, getRowKey]);
 
@@ -182,9 +189,11 @@ export default function DataTable<T extends Record<string, any>>({
     <div className="w-full overflow-visible">
       <Table
         aria-label={title}
+        color="warning"
         className="overflow-visible"
         bottomContent={
           <TablePagination
+            dark={dark}
             page={page}
             pages={pages}
             setPage={setPage}
@@ -196,6 +205,7 @@ export default function DataTable<T extends Record<string, any>>({
         bottomContentPlacement="outside"
         topContent={
           <TableHeaderComponent
+            dark={dark}
             filterValue={filterValue}
             rowsPerPage={rowsPerPage}
             filteredItemsCount={filteredItems.length}
@@ -207,10 +217,10 @@ export default function DataTable<T extends Record<string, any>>({
             selectionActions={selectionActions}
             selectedItems={selectedItems}
             totalItems={items.length}
+            selectionMode={selectionMode}
             onSearchChange={onSearchChange}
             onRowsPerPageChange={onRowsPerPageChange}
             onClearSelection={handleClearSelection}
-            selectionMode={selectionMode}
           />
         }
         topContentPlacement="outside"

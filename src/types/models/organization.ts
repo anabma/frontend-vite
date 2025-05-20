@@ -2,6 +2,13 @@ import { IUser } from "./user";
 import { ISeat } from "./seat";
 import { ITrainer } from "./trainer";
 
+export interface ISeatStats {
+  total: number;
+  used: number;
+  available: number;
+  availabilityPercentage?: number;
+}
+
 export interface IOrganization {
   id: string;
   name: string;
@@ -11,8 +18,8 @@ export interface IOrganization {
   users: ITrainer[];
   owner: IUser;
   profile: IOrgProfile;
+  seatStats?: ISeatStats | null;
 }
-
 
 export interface IOrgProfile {
   id: string;

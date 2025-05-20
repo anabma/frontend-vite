@@ -6,4 +6,5 @@ export interface IOrgCourse {
   courseId: string;
   course: ICourse;
   organizationId?: string;
+  allAccess?: boolean;
 }

@@ -1,25 +1,23 @@
 import { useRef } from "react";
+import { CircularProgress } from "@heroui/react";
+import clsx from "clsx";
+
+import StatsCard from "../../common/StatsCard";
+import GeneralModal, { GeneralModalRef } from "../../common/Modal";
+import SeatsModal from "../modals/SeatsModal";
 
 import useUserStore from "@/store/useUserStore";
-import { useApi } from "@/services/useApi";
-import GeneralModal, { GeneralModalRef } from "@/components/common/Modal";
 import EditSubscriptionModal from "@/components/organization/modals/EditSubscriptionModal";
-import SeatsModal from "@/components/organization/modals/SeatsModal";
-import StatsCard from "@/components/common/StatsCard";
 
-export default function SeatsCard() {
-  const api = useApi();
-  const { user } = useUserStore();
-  const orgId = user?.organizationId;
-
-  // Modals
+export default function AvailableSeats({ className }: { className?: string }) {
   const seatsModalRef = useRef<GeneralModalRef>(null);
   const subscriptionModalRef = useRef<GeneralModalRef>(null);
 
-  const { data: seatsResponse } = api.seats.useOrganizationSeats(orgId);
-
-  const usedSeatsAmount = seatsResponse?.data.length || 0;
-  const seatLimit = user?.organization?.subscription?.seatLimit || 0;
+  const { user } = useUserStore();
+  const seatStats = user?.organization?.seatStats;
+  const total = seatStats?.total || 0;
+  const usedSeats = seatStats?.used || 0;
+  const availableSeats = seatStats?.available || 0;
 
   return (
     <>
@@ -27,34 +25,51 @@ export default function SeatsCard() {
         buttons={[
           {
             label: "Hantera kursplatser",
+            classes: "bg-orange-700",
             action: () => seatsModalRef.current?.open(),
           },
           {
             label: "Ändra abonnemang",
+            classes: "bg-orange-700",
             action: () => subscriptionModalRef.current?.open(),
           },
         ]}
+        className={clsx("bg-transparent", className)}
       >
-        <div className="text-xl font-bold">Kursplatser</div>
-        <div>
-          <span className="font-semibold">Tillgängliga:</span> {seatLimit} st
-        </div>
-        <div>
-          <span className="font-semibold">Använda:</span> {usedSeatsAmount} st
-        </div>
-        <div>
-          <span className="font-semibold">Lediga:</span> {seatLimit! - usedSeatsAmount!} st
+        <div className="flex justify-between">
+          <div>
+            <div className="text-xl font-bold">Kursplatser</div>
+            <div>
+              <span className="font-semibold">Totalt:</span> {total} st
+            </div>
+            <div>
+              <span className="font-semibold">Använda:</span> {usedSeats} st
+            </div>
+            <div>
+              <span className="font-semibold">Lediga:</span> {availableSeats} st
+            </div>
+          </div>
+
+          <CircularProgress
+            classNames={{
+              svg: "w-28 h-28",
+            }}
+            strokeWidth={5}
+            value={Math.max(availableSeats, 0)}
+            color="success"
+            aria-label="Antal kursplatser"
+          />
         </div>
       </StatsCard>
 
       {/* Modal: Hantera kursplatser */}
       <GeneralModal ref={seatsModalRef} title="Hantera kursplatser">
-        {(data) => <SeatsModal />}
+        {() => <SeatsModal />}
       </GeneralModal>
 
       {/* Modal: Ändra abonnemang */}
       <GeneralModal ref={subscriptionModalRef} title="Ändra abonnemang">
-        {(data) => <EditSubscriptionModal />}
+        {() => <EditSubscriptionModal />}
       </GeneralModal>
     </>
   );

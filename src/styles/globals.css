@@ -25,6 +25,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Responsive heading sizes for better mobile experience */
 h1 {
+  @apply text-branding1;
   font-size: 2.5rem;
   margin-bottom: 1rem;
   -webkit-hyphens: manual;
@@ -147,4 +148,8 @@ h6 { font-size: 1rem; font-style: italic; }
 
 .list-card {
   @apply border-1 border-gray-300 p-2 rounded-md;
+}
+
+.dark-label [data-slot="label"] {
+  color: white !important;
 }

@@ -11,14 +11,27 @@ export const createUserApiHooks = (queryClient: QueryClient) => {
 
     useFilterUsers: createParameterizedQuery<
       IUser,
-      { role?: string; organizationId?: string }
+      {
+        organizationId?: string;
+        role?: string;
+        courseId?: string;
+        include?: string;
+      }
     >({
       resource: "users",
       queryKeyPrefix: "filtered-users",
-      // Optional: transform params if needed
-      paramTransformer: (params) => params,
-      // Only run the query if at least one filter parameter is provided
-      enabledFn: (params) => Boolean(params.role || params.organizationId),
+      paramTransformer: (params) => {
+        const transformed: Record<string, string> = {};
+
+        if (params.organizationId)
+          transformed.organizationId = params.organizationId;
+        if (params.role) transformed.role = params.role;
+        if (params.courseId) transformed.courseId = params.courseId;
+        if (params.include) transformed.include = params.include;
+
+        return transformed;
+      },
+      enabledFn: (params) => true, // Can be used without any parameters
     }),
   };
 };

@@ -54,7 +54,7 @@ export default function CourseStatsCard({
           <div className="relative">
             <h3 className="text-lg font-semibold mb-4">Statistik</h3>
             <div className="grid grid-cols-2 gap-4">
-              <div className="bg-primary-500 p-4 rounded-lg">
+              <div className="bg-branding3 p-4 rounded-lg">
                 <p className="text-sm text-white">Laddar...</p>
               </div>
             </div>
@@ -71,7 +71,7 @@ export default function CourseStatsCard({
           <div className="relative">
             <h3 className="text-lg font-semibold mb-4">Statistik</h3>
             <div className="grid grid-cols-2 gap-4">
-              <div className="bg-primary-500 p-4 rounded-lg">
+              <div className="bg-branding3 p-4 rounded-lg">
                 <p className="text-sm text-white">Kunde inte ladda statistik</p>
               </div>
             </div>
@@ -87,20 +87,20 @@ export default function CourseStatsCard({
         <div className="relative">
           <h3 className="text-lg font-semibold mb-4">Statistik</h3>
           <div className="grid grid-cols-2 gap-4">
-            <div className="bg-primary-500 p-4 rounded-lg">
+            <div className="bg-branding3 p-4 rounded-lg">
               <p className="text-sm text-white">Tilldelade användare</p>
               <p className="text-2xl font-semibold text-white">
                 {assignedUsers}
               </p>
             </div>
-            <div className="bg-primary-500 p-4 rounded-lg">
+            <div className="bg-branding3 p-4 rounded-lg">
               <p className="text-sm text-white">Används av föreningar</p>
               <p className="text-2xl font-semibold text-white">{orgCount}</p>
             </div>
           </div>
           <Button
             isIconOnly
-            color="primary"
+            aria-label="Stäng"
             variant="light"
             className="absolute top-0 right-0"
             onPress={onClose}

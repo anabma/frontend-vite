@@ -49,18 +49,18 @@ export default function SiteHeader({
         <NavbarBrand as="li" className="gap-3 max-w-fit">
           <Link className="flex justify-start items-center gap-4" href="/">
             <img src={Logo} alt="Logga" className="w-8" />
-            <p className="font-semibold text-branding1">{siteConfig.name}</p>
+            <p className="hidden lg:block font-semibold text-branding1">{siteConfig.name}</p>
           </Link>
         </NavbarBrand>
       </NavbarContent>
 
       {/* Desktop navigation with left/right aligned items */}
-      <NavbarContent className="hidden md:flex basis-4/5" justify="center">
+      <NavbarContent className="hidden sm:flex basis-4/5" justify="center">
         <DesktopNav navItems={navItems} />
       </NavbarContent>
 
       {/* Mobile navigation toggle */}
-      <NavbarContent className="md:hidden basis-1 pl-4" justify="end">
+      <NavbarContent className="sm:hidden basis-1 pl-4" justify="end">
         <NavbarMenuToggle />
       </NavbarContent>
 

@@ -1,4 +1,4 @@
-import { QueryClient, useMutation } from "@tanstack/react-query";
+import { QueryClient, useMutation, useQuery } from "@tanstack/react-query";
 
 import { createApiHooks } from "../hooks";
 import { createQueryWithParams } from "../queries";
@@ -23,25 +23,33 @@ export const createCourseApiHooks = (queryClient: QueryClient) => {
         const urlParams = orgId ? `?org=${orgId}` : "";
 
         return await apiClient<EntityResponse<IUser[]>>(
-          `courses/${courseId}/users${urlParams}`,
+          `courses/${courseId}/users${urlParams}`
         );
       },
       enabled: (params) => !!params.courseId,
     }),
+
+    useCourseStats: (organizationId?: string) => {
+      return useQuery({
+        queryKey: ["courses", "stats", organizationId],
+        queryFn: () => apiClient(`courses/stats/${organizationId}`),
+        enabled: !!organizationId,
+      });
+    },
 
     // Assign a user to a course
     useAssignUserToCourse: () => {
       return useMutation({
         mutationFn: async ({
           courseId,
-          user,
+          userId,
         }: {
           courseId: string;
-          user: IUser;
+          userId: string;
         }) => {
           const response = await apiClient(`courses/${courseId}/users`, {
             method: "POST",
-            body: JSON.stringify({ user }),
+            body: JSON.stringify({ userId }), // Only send userId, not the whole user object
           });
 
           return response;
@@ -50,6 +58,16 @@ export const createCourseApiHooks = (queryClient: QueryClient) => {
           // Invalidate relevant queries
           queryClient.invalidateQueries({
             queryKey: ["courses", variables.courseId, "users"],
+          });
+
+          // Also invalidate user's data
+          queryClient.invalidateQueries({
+            queryKey: ["users", variables.userId],
+          });
+
+          // Invalidate filtered users list if it exists
+          queryClient.invalidateQueries({
+            queryKey: ["filtered-users"],
           });
         },
       });
@@ -69,7 +87,7 @@ export const createCourseApiHooks = (queryClient: QueryClient) => {
             `courses/${courseId}/users/${userId}`,
             {
               method: "DELETE",
-            },
+            }
           );
 
           return response;

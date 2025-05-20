@@ -30,7 +30,7 @@ export default function ImageUpload({
       // If using current logo from the server, display it
       const logoUrl = currentLogo.startsWith("http")
         ? currentLogo
-        : `${import.meta.env.VITE_BACKEND_URL}/${currentLogo}`;
+        : `${import.meta.env.VITE_API_URL}/${currentLogo}`;
 
       setPreview(logoUrl);
     } else {

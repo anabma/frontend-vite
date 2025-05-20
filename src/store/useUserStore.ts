@@ -27,7 +27,7 @@ const useUserStore = create<UserStore>((set, get) => ({
 
       // Request organization, subscription, and profile to be included
       const response = await apiClient<{ data: IUser }>(
-        `users/${user.id}?include=organization,subscription,orgprofile`,
+        `users/${user.id}?include=organization,subscription,orgprofile,seatstats`,
       );
 
       if (response && response.data) {

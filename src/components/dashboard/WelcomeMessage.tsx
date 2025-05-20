@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { useQueryClient } from "@tanstack/react-query";
-import { Button, Textarea } from "@heroui/react";
+import { Button, Textarea, addToast } from "@heroui/react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import breaks from "remark-breaks";
@@ -13,13 +12,13 @@ import { IOrganization } from "@/types";
 import Logo from "@/assets/logo_01.svg";
 
 export default function WelcomeMessage() {
-  const { user } = useUserStore();
+  const { user, setUser } = useUserStore();
   const api = useApi();
   const orgId = user?.organization?.id;
   const [logoError, setLogoError] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [newIntroText, setNewIntroText] = useState("");
-  const queryClient = useQueryClient();
+  const [isSaving, setIsSaving] = useState(false);
 
   const {
     data: orgResponse,
@@ -28,34 +27,87 @@ export default function WelcomeMessage() {
     error,
   } = api.organizations.useById(orgId);
 
-  const handleSave = async () => {
-    try {
-      const response = await fetch(
-        `${import.meta.env.VITE_BACKEND_URL}/orgprofiles/${orgId}`,
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            introText: newIntroText,
-            logo: org.profile.logo,
-            colors: org.profile.colors,
-          }),
-        }
-      );
+  const { mutateAsync: updateProfile } = api.organizations.useUpdateProfile();
 
-      if (!response.ok) {
-        throw new Error("Something went wrong while updating");
+  const handleSave = async () => {
+    if (!orgId) return;
+
+    setIsSaving(true);
+
+    try {
+      const formData = new FormData();
+
+      formData.append("introText", newIntroText);
+
+      if (org.profile?.logo) {
       }
 
-      await queryClient.invalidateQueries({
-        queryKey: ["organizations", orgId],
-      });
+      if (org.profile?.colors) {
+        formData.append("colors", JSON.stringify(org.profile.colors));
+      }
 
-      setIsEditing(false);
+      updateProfile(
+        { orgId, formData },
+        {
+          onSuccess: (result) => {
+            addToast({
+              title: "Välkomsttexten uppdaterad",
+              description: "Din välkomsttext har sparats",
+              icon: "mingcute:check-circle-fill",
+              timeout: 5000,
+            });
+
+            setIsEditing(false);
+
+            if (orgResponse && orgResponse.data) {
+              orgResponse.data.profile.introText = newIntroText;
+            }
+
+            // Update the user state with new data
+            if (user && result.data) {
+              const updatedUser = { ...user };
+
+              if (
+                updatedUser.organization &&
+                updatedUser.organization.profile
+              ) {
+                updatedUser.organization.profile = {
+                  ...updatedUser.organization.profile,
+                  introText: result.data.introText,
+                };
+                setUser(updatedUser);
+              }
+            }
+          },
+          onError: (error) => {
+            console.error("Error updating profile:", error);
+
+            addToast({
+              title: "Fel vid uppdatering",
+              description: "Det gick inte att spara välkomsttexten",
+              color: "danger",
+              icon: "mingcute:close-circle-fill",
+              timeout: 5000,
+            });
+          },
+          onSettled: () => {
+            setIsSaving(false);
+          },
+        }
+      );
     } catch (error) {
-      console.error("Error:", error);
+      console.error("Error updating profile:", error);
+
+      // Error toast notification
+      addToast({
+        title: "Fel vid uppdatering",
+        description: "Det gick inte att spara välkomsttexten",
+        color: "danger",
+        icon: "mingcute:close-circle-fill",
+        timeout: 5000,
+      });
+    } finally {
+      setIsSaving(false);
     }
   };
 
@@ -72,12 +124,14 @@ export default function WelcomeMessage() {
   if (isError) return <Section>Fel: {error.message}</Section>;
 
   const org = orgResponse?.data || ({} as IOrganization);
-  const introText = org.profile.introText || "Välkommen till vår förening!";
+  const introText = isEditing
+    ? newIntroText
+    : org.profile?.introText || "Välkommen till vår förening!";
 
   const logoSrc =
     logoError || !org.profile?.logo
       ? Logo
-      : `${import.meta.env.VITE_BACKEND_URL}/${org.profile.logo}`;
+      : `${import.meta.env.VITE_API_URL}/${org.profile.logo}`;
 
   return (
     <Section maxWidth="5xl">
@@ -99,11 +153,17 @@ export default function WelcomeMessage() {
                   onChange={(e) => setNewIntroText(e.target.value)}
                 />
                 <div className="flex justify-end gap-2">
-                  <Button color="success" onPress={handleSave}>
+                  <Button
+                    color="success"
+                    isLoading={isSaving}
+                    isDisabled={isSaving}
+                    onPress={handleSave}
+                  >
                     Spara
                   </Button>
                   <Button
                     className="border-medium border-primary bg-white"
+                    isDisabled={isSaving}
                     onPress={() => setIsEditing(false)}
                   >
                     Avbryt

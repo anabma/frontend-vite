@@ -13,9 +13,13 @@ import useUserStore from "@/store/useUserStore";
 
 interface DropdownNavItemProps {
   item: SiteHeaderNavItem;
+  bordered?: boolean;
 }
 
-export default function DropdownNavItem({ item }: DropdownNavItemProps) {
+export default function DropdownNavItem({
+  item,
+  bordered,
+}: DropdownNavItemProps) {
   const { user } = useUserStore();
 
   const displayLabel =
@@ -24,7 +28,14 @@ export default function DropdownNavItem({ item }: DropdownNavItemProps) {
   return (
     <Dropdown className="ml-auto">
       <DropdownTrigger>
-        <Button className="bg-white text-branding3 border-branding3 border-1" variant="bordered" radius="sm">
+        <Button
+          className={clsx(
+            "bg-white text-branding3 text-md",
+            bordered && "border-branding3 border-1",
+          )}
+          variant={bordered ? "bordered" : "light"}
+          radius="sm"
+        >
           {displayLabel}
           <Icon icon="fe:arrow-down" />
         </Button>

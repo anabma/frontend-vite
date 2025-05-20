@@ -3,6 +3,7 @@ import { ITeam } from "./team";
 import { ICourse } from "./course";
 import { IOrgCourse } from "./orgCourse";
 import { IFeedback } from "./feedback";
+import { ISeat } from "./seat";
 
 export interface IUser {
   id: string;
@@ -19,4 +20,5 @@ export interface IUser {
   teams?: ITeam[];
   profileImage: string;
   feedback?: IFeedback[];
+  seat?: ISeat;
 }

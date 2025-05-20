@@ -1,3 +1,4 @@
+import { useState, useEffect, useCallback } from "react";
 import { Input } from "@heroui/react";
 import { Icon } from "@iconify/react";
 
@@ -16,17 +17,42 @@ export default function TableSearchBar({
   onClear,
   placeholder,
 }: TableSearchBarProps) {
+  // Create a local state to track input changes
+  const [inputValue, setInputValue] = useState(value);
+
+  // Sync local state with props when value changes from outside
+  useEffect(() => {
+    setInputValue(value);
+  }, [value]);
+
+  // Debounce the actual search
+  useEffect(() => {
+    if (inputValue === value) return; // Skip if unchanged
+
+    const timer = setTimeout(() => {
+      onValueChange(inputValue);
+    }, 300); // 300ms delay before applying the search
+
+    return () => clearTimeout(timer);
+  }, [inputValue, onValueChange, value]);
+
+  // Handle clear action
+  const handleClear = useCallback(() => {
+    setInputValue("");
+    if (onClear) onClear();
+  }, [onClear]);
+
   return (
     <Input
       isClearable
       placeholder={placeholder}
+      value={inputValue}
       startContent={
         <Icon icon="mingcute:search-line" className="text-default-300" />
       }
-      value={value}
       className="w-full md:max-w-[40%]"
-      onValueChange={onValueChange}
-      onClear={onClear}
+      onValueChange={setInputValue}
+      onClear={handleClear}
     />
   );
 }

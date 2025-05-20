@@ -71,7 +71,7 @@ export default function IndexPage() {
             alt="Logga"
             className="w-full max-w-[100px] mx-auto mb-4"
           />
-          <h1 className="title text-5xl">
+          <h1 className="title text-white text-5xl">
             {config
               ? backendHelper(config.landingpage.sections, "hero")?.title
               : siteConfig.name}

@@ -1,72 +1,131 @@
-import { useState } from "react";
+import { useState, useMemo, useRef, useEffect, useCallback } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 
-const teams = [
-  { name: "Flickor 2018", coaches: "Börje Thoresson, Linnéa Walldén" },
-  { name: "Pojkar 2017", coaches: "Anders Svensson, Emma Olsson" },
-];
+import ManageTeamModal from "../TeamTable/ManageTeamModal";
 
-export default function CourseTeams() {
-  const [searchTerm, setSearchTerm] = useState("");
+import { createCourseTeamsColumns } from "./CourseTeamsColumns";
 
-  const filteredTeams = teams.filter((team) => {
-    const lowerSearch = searchTerm.toLowerCase();
+import GeneralModal, { GeneralModalRef } from "@/components/common/Modal";
+import { useApi } from "@/services/useApi";
+import useUserStore from "@/store/useUserStore";
+import DataTable from "@/components/common/DataTable/DataTable";
+import { useTableActions } from "@/components/common/DataTable";
+import { ITeam, IOrgCourse } from "@/types";
 
-    return (
-      team.name.toLowerCase().includes(lowerSearch) ||
-      team.coaches.toLowerCase().includes(lowerSearch)
-    );
+export default function CourseTeams({ course }: { course: IOrgCourse }) {
+  const [selectedTeam, setSelectedTeam] = useState<ITeam | null>(null);
+  const [refreshKey, setRefreshKey] = useState(0);
+  const manageTeamModalRef = useRef<GeneralModalRef>(null);
+  const queryClient = useQueryClient();
+  const api = useApi();
+  const { user } = useUserStore();
+
+  // Get teams
+  const {
+    data: teamsResponse,
+    isLoading: isLoadingTeams,
+    refetch: refetchTeams,
+  } = api.teams.useByOrganization({
+    organizationId: user?.organizationId,
+    courseId: course.course.id,
   });
 
-  // const handleSave = () => {
-  //   console.log("Spara klickad! Just nu filtrerade lag:", filteredTeams);
-  //   alert("Lag sparade (simulerat)!");
-  // };
+  const teams = teamsResponse?.data || [];
+
+  // Get all coaches for the organization
+  const { data: coachesResponse, isLoading: isLoadingCoaches } =
+    api.users.useFilterUsers({
+      organizationId: user?.organizationId,
+      role: "USER",
+    });
+
+  const coaches = coachesResponse?.data || [];
+  const isLoading = isLoadingTeams || isLoadingCoaches;
+
+  // Add coaches to teams data
+  const teamsWithCoaches = useMemo(
+    () =>
+      teams.map((team) => ({
+        ...team,
+        coaches: coaches.filter((coach) =>
+          coach.teams?.some((t) => t.id === team.id),
+        ),
+        currentCourse: course.course,
+      })),
+    [teams, coaches, course],
+  );
+
+  useEffect(() => {
+    if (selectedTeam) {
+      const updatedTeam = teamsWithCoaches.find(
+        (t) => t.id === selectedTeam.id,
+      );
+
+      if (updatedTeam) {
+        setSelectedTeam(updatedTeam);
+        setRefreshKey((prev) => prev + 1);
+      }
+    }
+  }, [teamsWithCoaches, selectedTeam?.id]);
+
+  const tableActions = useTableActions<ITeam>(teamsWithCoaches, {
+    onEdit: (team) => {
+      setSelectedTeam(team);
+      manageTeamModalRef.current?.open();
+    },
+  });
+
+  const handleTeamCourseChange = useCallback(() => {
+    queryClient.invalidateQueries({ queryKey: ["teams"] });
+
+    if (selectedTeam) {
+      queryClient.invalidateQueries({ queryKey: ["teams", selectedTeam.id] });
+    }
+
+    queryClient.invalidateQueries({
+      queryKey: [
+        "teams",
+        { organizationId: user?.organizationId, courseId: course.course.id },
+      ],
+    });
+    refetchTeams();
+
+    queryClient.invalidateQueries({ queryKey: ["users"] });
+
+    setRefreshKey((prev) => prev + 1);
+
+    console.log(
+      "Team change detected - data refreshed, new key:",
+      refreshKey + 1
+    );
+  }, [queryClient, refetchTeams, selectedTeam, refreshKey]);
 
   return (
-    <div className="space-y-4">
-      {/* Sökfält + sortera */}
-      <div className="flex items-center mb-4">
-        <input
-          type="text"
-          placeholder="Sök efter lag"
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          className="border border-gray-300 p-2 rounded-md flex-grow mr-2"
-        />
-        <button className="border border-gray-300 px-3 py-2 rounded-md text-sm">
-          Sortera efter
-        </button>
-      </div>
-
-      {/* Lista av lag */}
-      {filteredTeams.length > 0 ? (
-        filteredTeams.map((team) => (
-          <div
-            key={team.name}
-            className="border rounded-lg p-4 flex justify-between items-center"
-          >
-            {/* Vänster: ikon + laginfo */}
-            <div className="flex items-center gap-3">
-              {/* Ikon */}
-              <div className="bg-gray-100 p-2 rounded-full">
-                ⚽️
-              </div>
-              {/* Laginfo */}
-              <div>
-                <p className="font-semibold text-base">{team.name}</p>
-                <p className="text-sm text-gray-600">{team.coaches}</p>
-              </div>
-            </div>
-
-            {/* Hantera-knapp */}
-            <button className="border border-gray-300 px-3 py-1 rounded-md text-sm">
-              Hantera lag
-            </button>
-          </div>
-        ))
-      ) : (
-        <p className="text-sm text-gray-500 italic">Inga lag matchar din sökning.</p>
-      )}
-    </div>
+    <>
+      <DataTable
+        items={teamsWithCoaches}
+        columns={createCourseTeamsColumns(tableActions.handleEdit)}
+        getRowKey={(team) => team.id}
+        isLoading={isLoading}
+        title="Lag"
+        searchPlaceholder="Sök efter lag"
+        noDataContent="Inga lag hittades"
+        loadingContent="Laddar lag..."
+        initialSortDescriptor={{ column: "name", direction: "ascending" }}
+      />
+      <GeneralModal
+        ref={manageTeamModalRef}
+        size="md"
+        title={`Hantera lag: ${selectedTeam?.gender} ${selectedTeam?.year}`}
+      >
+        {() => (
+          <ManageTeamModal
+            key={`coach-modal-${selectedTeam?.id}-${refreshKey}`}
+            team={selectedTeam as ITeam}
+            onCoachChange={handleTeamCourseChange}
+          />
+        )}
+      </GeneralModal>
+    </>
   );
 }

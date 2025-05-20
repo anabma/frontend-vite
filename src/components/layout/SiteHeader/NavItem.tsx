@@ -9,14 +9,15 @@ import useUserStore from "@/store/useUserStore";
 
 interface NavItemProps {
   item: SiteHeaderNavItem;
+  bordered: boolean;
 }
 
-export default function NavItem({ item }: NavItemProps) {
+export default function NavItem({ item, bordered }: NavItemProps) {
   const { user } = useUserStore();
 
   // Handle dropdown variant
   if (item.variant === "dropdown" && item.children?.length) {
-    return <DropdownNavItem item={item} />;
+    return <DropdownNavItem item={item} bordered={bordered} />;
   }
 
   // Handle other variants
