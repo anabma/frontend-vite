@@ -164,10 +164,6 @@ export const siteConfig = {
           { label: "Gratis material", href: "/superadmin/edit-free-resources" },
         ],
       },
-      {
-        label: "Hantera gratismaterial",
-        href: "/superadmin/edit-free-resources",
-      },
 
       {
         label: "Inställningar",
