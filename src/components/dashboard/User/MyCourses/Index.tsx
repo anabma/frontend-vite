@@ -4,7 +4,6 @@ import CourseCard from "../CourseCard";
 
 import useUserStore from "@/store/useUserStore";
 import { ICourse } from "@/types";
-import CreateOrgCourse from "@/components/testing/CreateOrgCourse";
 import { useApi } from "@/services/useApi";
 
 export default function MyCourses() {
@@ -16,9 +15,9 @@ export default function MyCourses() {
   const { data } = api.users.useById(user!.id);
   useEffect(() => {
     if (data?.data.courses) {
-      setUserCourses(data?.data.courses)
+      setUserCourses(data?.data.courses);
     }
-  })
+  });
 
   return (
     <div className="w-full flex flex-col items-center">
