@@ -13,7 +13,7 @@ export default function ContactRequestForm() {
 
   return (
     <Form
-      className="gap-4 p-6 border-small border-branding3 bg-white shadow-md shadow-stone-400 "
+      className="gap-4 p-6 border-small border-branding3 bg-white  rounded-medium"
       onSubmit={handleSubmit(onSubmit)}
     >
       <div className="flex flex-col sm:flex-row gap-4 w-full">

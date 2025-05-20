@@ -4,8 +4,7 @@ import { Button, Card } from "@heroui/react";
 import EditDocumentForm from "./EditDocumentForm";
 
 import { GeneralModalRef } from "@/components/common/Modal";
-import { IDocument, FormData } from "@/types";
-
+import { IDocument } from "@/types";
 import defaultImage from "@/assets/images/tobias-flyckt-5yNJx9NO3Yc-unsplash.jpg";
 
 export default function DocumentCard({
@@ -14,7 +13,7 @@ export default function DocumentCard({
   description,
   fileURL,
   imgURL,
-}: FormData) {
+}: IDocument) {
   const modalRef = useRef<GeneralModalRef>(null);
   const [documentData, setDocumentData] = useState<IDocument>({
     id,

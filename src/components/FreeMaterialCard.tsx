@@ -1,17 +1,15 @@
 import { useState } from "react";
 import { Button, Accordion, AccordionItem } from "@heroui/react";
-import { Icon } from "@iconify/react/dist/iconify.js";
-import image from "@/assets/images/fotball.jpg"
 
+import defaultImage from "@/assets/images/fotball.jpg";
 import { IDocument } from "@/types";
-import { loremIpsum } from "lorem-ipsum";
 
 export default function FreeMaterialCard({
   id,
   title,
   description,
   fileURL,
-  imgURL
+  imgURL,
 }: IDocument) {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -24,16 +22,17 @@ export default function FreeMaterialCard({
       <AccordionItem
         key={id}
         aria-label={`Visa material för ${title}`}
-        onPress={handleToggle}
         classNames={{
-          indicator: "text-branding1 text-2xl sm:text-4xl",
+          indicator: "text-branding3 text-2xl sm:text-4xl",
         }}
         className="bg-white flex-row items-center justify-between hover:brightness-95 transition-colors duration-1000"
         title={
           <div className="flex flex-row justify-between items-center text-branding1">
             <div className="flex flex-row items sm:h-40">
               <img
-                src={image}
+                // src={imgURL || defaultImage} //När ladda upp bild fungerar på hantera gratismaterial
+                src={defaultImage}
+                alt="Dokumentbild"
                 className="hidden sm:flex mr-4 w-auto h-auto flex-shrink-0 rounded-lg"
               />
               <div className="flex flex-col gap-3">
@@ -49,6 +48,7 @@ export default function FreeMaterialCard({
             </div>
           </div>
         }
+        onPress={handleToggle}
       >
         <div className="flex flex-col items-end sm:gap-4">
           <a href={fileURL}>
