@@ -11,7 +11,7 @@ export const siteConfig = {
         href: "/spelarutbildningsplan",
       },
       { label: "Frågor & Svar", href: "/faq" },
-      { label: "Kom igång", href: "/register" },
+      { label: "Kom igång", href: "/onboarding" },
       {
         label: "Logga in",
         href: "/login",
@@ -27,13 +27,33 @@ export const siteConfig = {
         children: [
           { label: "Dashboard", href: "/dashboard", roles: ["USER", "ADMIN"] },
           { label: "Dashboard", href: "/superadmin", roles: ["SUPERADMIN"] },
-          { label: "Våra tränare", href: "/organization/coaches", roles: ["ADMIN"] },
+          {
+            label: "Våra tränare",
+            href: "/organization/coaches",
+            roles: ["ADMIN"],
+          },
           { label: "Våra lag", href: "/organization/teams", roles: ["ADMIN"] },
           { label: "Kurser", href: "/organization/courses", roles: ["ADMIN"] },
-          { label: "Föreningsinställningar", href: "/organization/settings", roles: ["ADMIN"] },
-          { label: "Föreningar", href: "/superadmin/organizations", roles: ["SUPERADMIN"] },
-          { label: "Hantera sidor", href: "/superadmin/edit-pages", roles: ["SUPERADMIN"] },
-          { label: "Hantera kurser", href: "/superadmin/edit-courses", roles: ["SUPERADMIN"] },
+          {
+            label: "Föreningsinställningar",
+            href: "/organization/settings",
+            roles: ["ADMIN"],
+          },
+          {
+            label: "Föreningar",
+            href: "/superadmin/organizations",
+            roles: ["SUPERADMIN"],
+          },
+          {
+            label: "Hantera sidor",
+            href: "/superadmin/edit-pages",
+            roles: ["SUPERADMIN"],
+          },
+          {
+            label: "Hantera kurser",
+            href: "/superadmin/edit-courses",
+            roles: ["SUPERADMIN"],
+          },
           { label: "Mitt konto", href: "/my-account/settings" },
           { label: "Logga ut", href: "/logout", variant: "danger" },
         ],
@@ -42,10 +62,15 @@ export const siteConfig = {
     mobileNavItems: [
       { label: "Vår spelarutbildningsplan", href: "/spelarutbildningsplan" },
       { label: "Frågor & Svar", href: "/faq" },
-      { label: "Kom igång", href: "/register" },
+      { label: "Kom igång", href: "/onboarding" },
       { label: "Dashboard", href: "/dashboard", roles: ["USER", "ADMIN"] },
       { label: "Logga in", href: "/login", showWhenLoggedOut: true },
-      { label: "Logga ut", href: "/logout", variant: "danger", showWhenLoggedIn: true },
+      {
+        label: "Logga ut",
+        href: "/logout",
+        variant: "danger",
+        showWhenLoggedIn: true,
+      },
     ],
   } as SiteSection,
   userDashboard: {
@@ -139,6 +164,11 @@ export const siteConfig = {
         label: "Hantera kurser",
         href: "/superadmin/edit-courses",
       },
+      {
+        label: "Hantera gratismaterial",
+        href: "/superadmin/edit-free-resources",
+      },
+
       {
         label: "Inställningar",
         href: "#",

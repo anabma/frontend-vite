@@ -6,9 +6,10 @@ import Terms from "@/pages/Terms";
 import Contact from "@/pages/frontpage/Contact";
 import FreeMaterial from "@/pages/frontpage/FreeMaterial";
 import Login from "@/pages/auth/Login";
-import Register from "@/pages/auth/Register";
+import Onboarding from "@/pages/auth/Onboarding";
 import PaymentPage from "@/pages/payment/PaymentPage";
 import PaymentSuccess from "@/pages/payment/PaymentSuccess";
+import Register from "@/pages/auth/Register";
 
 export const publicRoutes = [
   { index: true, element: <Index /> },
@@ -20,6 +21,7 @@ export const publicRoutes = [
   { path: "free-resources", element: <FreeMaterial /> },
 
   { path: "/login", element: <Login /> },
+  { path: "/onboarding", element: <Onboarding /> },
   { path: "/register", element: <Register /> },
 
   { path: "payment-page", element: <PaymentPage /> },
