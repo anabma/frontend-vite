@@ -63,7 +63,7 @@ export const siteConfig = {
       { label: "Vår spelarutbildningsplan", href: "/spelarutbildningsplan" },
       { label: "Frågor & Svar", href: "/faq" },
       { label: "Kom igång", href: "/onboarding" },
-      { label: "Dashboard", href: "/dashboard", roles: ["USER", "ADMIN"] },
+      { label: "Dashboard", href: "/dashboard", roles: ["USER", "ADMIN"], showWhenLoggedIn: true },
       { label: "Logga in", href: "/login", showWhenLoggedOut: true },
       {
         label: "Logga ut",
