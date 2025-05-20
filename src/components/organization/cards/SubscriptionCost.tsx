@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 
-import StatsCard from "../common/StatsCard";
+import StatsCard from "../../common/StatsCard";
 
 import useUserStore from "@/store/useUserStore";
 import GeneralModal, { GeneralModalRef } from "@/components/common/Modal";
@@ -21,7 +21,7 @@ export default function SubscriptionCost() {
     try {
       // TODO: fetch URLen ska uppdateras senare och byta ut yearly mot någon var med det valet orgen har (yearly/monthly) när funktionalitet finns
       const response = await fetch(
-        `http://localhost:3000/prices/yearly/${seats}`,
+        `${import.meta.env.VITE_API_URL}/prices/yearly/${seats}`,
         {
           method: "GET",
           headers: {
@@ -44,6 +44,7 @@ export default function SubscriptionCost() {
         buttons={[
           {
             label: "Ändra abonnemang",
+            action: () => subscriptionModalRef.current?.open(),
           },
         ]}
       >
