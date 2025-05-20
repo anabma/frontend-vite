@@ -78,7 +78,7 @@ export default function FeedbackFormModal({
                 Vi uppskattar att du tog dig tid att skriva till oss.
               </p>
               <Button
-                className="mt-4 bg-yellow-500"
+                className="mt-4 bg-branding2"
                 onPress={() => setSubmitted(false)}
               >
                 Skicka mer feedback
@@ -149,7 +149,7 @@ export default function FeedbackFormModal({
             <div className="flex flex-col sm:flex-row w-full justify-end items-center mt-6 gap-4">
               {/* <div className="flex flex-col sm:flex-row w-full justify-between items-center mt-6 gap-4"> */}
               {/* <Checkbox color="warning">Gör mig anonym</Checkbox> */}
-              <Button className="bg-yellow-500" type="submit">
+              <Button className="bg-branding2" type="submit">
                 Skicka feedback
               </Button>
             </div>
