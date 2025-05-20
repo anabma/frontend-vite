@@ -14,7 +14,6 @@ export const superadminRoutes = [
       { path: "edit-pages", element: <EditPages /> },
       { path: "organizations", element: <Organizations /> },
       { path: "inbox", element: <Inbox /> },
-
       { path: "edit-free-resources", element: <EditFreeResources /> },
     ],
   },

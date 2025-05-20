@@ -11,7 +11,7 @@ export const siteConfig = {
         href: "/spelarutbildningsplan",
       },
       { label: "Frågor & Svar", href: "/faq" },
-      { label: "Kom igång", href: "/register" },
+      { label: "Kom igång", href: "/onboarding" },
       {
         label: "Logga in",
         href: "/login",
@@ -62,7 +62,7 @@ export const siteConfig = {
     mobileNavItems: [
       { label: "Vår spelarutbildningsplan", href: "/spelarutbildningsplan" },
       { label: "Frågor & Svar", href: "/faq" },
-      { label: "Kom igång", href: "/register" },
+      { label: "Kom igång", href: "/onboarding" },
       { label: "Dashboard", href: "/dashboard", roles: ["USER", "ADMIN"] },
       { label: "Logga in", href: "/login", showWhenLoggedOut: true },
       {
@@ -164,6 +164,11 @@ export const siteConfig = {
           { label: "Gratis material", href: "/superadmin/edit-free-resources" },
         ],
       },
+      {
+        label: "Hantera gratismaterial",
+        href: "/superadmin/edit-free-resources",
+      },
+
       {
         label: "Inställningar",
         href: "#",

@@ -10,3 +10,12 @@ export interface IFormInput {
   phone: number;
   message: string;
 }
+
+export interface IRegisterFormInput {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: number;
+  association: string;
+  seats: number;
+}
