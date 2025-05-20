@@ -34,7 +34,7 @@ export default function Layout() {
   //   shouldBeTransparent && !isScrolled ? "transparent" : undefined;
 
   return (
-    <div className="relative flex flex-col h-screen">
+    <div className="relative flex flex-col min-h-screen">
       {/* <Header
         bg={headerBg}
         className="transition-colors duration-300"

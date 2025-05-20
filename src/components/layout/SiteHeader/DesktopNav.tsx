@@ -15,7 +15,7 @@ export default function DesktopNav({ navItems }: DesktopNavProps) {
       <ul className="flex gap-6 justify-end items-center mr-2">
         {navItems.map((item: SiteHeaderNavItem, index: number) => (
           <NavbarItem key={`${item.href}-${item.label}-${index}`}>
-            <NavItem item={item} />
+            <NavItem item={item} bordered={item.bordered || false} />
           </NavbarItem>
         ))}
       </ul>

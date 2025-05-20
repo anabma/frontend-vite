@@ -11,6 +11,7 @@ import { createGameFormatApiHooks } from "./api/entities/gameformats";
 import { createDocumentApiHooks } from "./api/entities/documents";
 import { createFeedbackApiHooks } from "./api/entities/feedback";
 import { createSubscriptionApiHooks } from "./api/entities/subscriptions";
+import { createTestApiHooks } from "./api/entities/test";
 
 /**
  * Custom hook that provides access to all API services in the application
@@ -65,5 +66,6 @@ export function useApi() {
     feedback: createFeedbackApiHooks(queryClient),
     gameformats: createGameFormatApiHooks(queryClient),
     subscriptions: createSubscriptionApiHooks(queryClient),
+    test: createTestApiHooks(queryClient),
   };
 }

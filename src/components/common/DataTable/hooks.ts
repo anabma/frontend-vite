@@ -18,63 +18,72 @@ export function useTableActions<T extends { id: string }>(
     onDelete?: (item: T) => void;
     onAdd?: () => void;
     onSelectionChange?: (selectedItems: T[]) => void;
+    customActions?: Record<string, (item: T) => void>;
   },
 ): TableActions<T> {
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set());
 
-  /**
-   * Filtered items based on the current selection state
-   */
+  // Filtered items based on the current selection state
   const selectedItems = items.filter((item) =>
     selectedKeys.has(item.id.toString()),
   );
 
-  /**
-   * Handles edit action for an item, invoking the provided onEdit callback
-   */
-  const handleEdit = (item: T) => {
-    if (options.onEdit) {
-      options.onEdit(item);
-    }
-  };
+  // Create standard action handlers
+  const standardActions = {
+    // Handle edit action
+    handleEdit: (item: T) => {
+      if (options.onEdit) {
+        options.onEdit(item);
+      }
+    },
 
-  /**
-   * Handles delete action for an item, invoking the provided onDelete callback
-   */
-  const handleDelete = (item: T) => {
-    if (options.onDelete) {
-      options.onDelete(item);
-    }
-  };
+    // Handle delete action
+    handleDelete: (item: T) => {
+      if (options.onDelete) {
+        options.onDelete(item);
+      }
+    },
 
-  /**
-   * Handles add action, invoking the provided onAdd callback
-   */
-  const handleAdd = () => {
-    if (options.onAdd) {
-      options.onAdd();
-    }
-  };
+    // Handle add action
+    handleAdd: () => {
+      if (options.onAdd) {
+        options.onAdd();
+      }
+    },
 
-  /**
-   * Updates selected keys and notifies parent components via onSelectionChange callback
-   */
-  const handleSelectionChange = (keys: Set<string>) => {
-    setSelectedKeys(keys);
+    // Handle selection change
+    handleSelectionChange: (keys: Set<string>) => {
+      setSelectedKeys(keys);
 
-    if (options.onSelectionChange) {
-      const selected = items.filter((item) => keys.has(item.id.toString()));
+      if (options.onSelectionChange) {
+        const selected = items.filter((item) => keys.has(item.id.toString()));
 
-      options.onSelectionChange(selected);
-    }
-  };
+        options.onSelectionChange(selected);
+      }
+    },
 
-  return {
-    handleEdit,
-    handleDelete,
-    handleAdd,
-    handleSelectionChange,
+    // Current selection state
     selectedItems,
+  };
+
+  // Create custom action handlers (prefixed with 'handle')
+  const customActionHandlers: Record<string, (item: T) => void> = {};
+
+  if (options.customActions) {
+    for (const [actionName, actionFn] of Object.entries(
+      options.customActions,
+    )) {
+      // Convert from camelCase to handle format (e.g., assignSeat -> handleAssignSeat)
+      const handlerName = `handle${actionName.charAt(0).toUpperCase()}${actionName.slice(1)}`;
+
+      customActionHandlers[handlerName] = actionFn;
+    }
+  }
+
+  // Combine standard and custom actions
+  return {
+    ...standardActions,
+    ...customActionHandlers,
   };
 }
 
@@ -95,6 +104,7 @@ export function useDataTableFilters<T extends Record<string, any>>(
       label: string;
       field: keyof T | string;
       sortFn?: (a: string, b: string) => number;
+      transform?: (item: T) => string;
     }[];
   },
 ) {
@@ -110,12 +120,16 @@ export function useDataTableFilters<T extends Record<string, any>>(
    */
   const filterSelects = useMemo(() => {
     return filterConfig.filters.map((filter) => {
-      // Extract field values, handling potential dot notation
-      const values = items.map((item) =>
-        filter.field.toString().includes(".")
-          ? getValueByPath(item, filter.field.toString())
-          : item[filter.field as keyof T],
-      );
+      // Extract values using the transform function if provided
+      const values = items.map((item) => {
+        if (filter.transform) {
+          return filter.transform(item);
+        } else if (filter.field.toString().includes(".")) {
+          return getValueByPath(item, filter.field.toString());
+        } else {
+          return item[filter.field as keyof T];
+        }
+      });
 
       // Get unique values
       const uniqueValues = new Set(values.map(String));
@@ -152,11 +166,22 @@ export function useDataTableFilters<T extends Record<string, any>>(
 
         if (!filterValue) return true;
 
-        const itemValue = filter.field.toString().includes(".")
-          ? String(getValueByPath(item, filter.field.toString()))
-          : String(item[filter.field as keyof T]);
+        // Use the transform function for filtering if provided
+        if (filter.transform) {
+          const transformedValue = filter.transform(item);
 
-        return itemValue === filterValue;
+          return String(transformedValue) === filterValue;
+        } else if (filter.field.toString().includes(".")) {
+          const itemValue = String(
+            getValueByPath(item, filter.field.toString()),
+          );
+
+          return itemValue === filterValue;
+        } else {
+          const itemValue = String(item[filter.field as keyof T]);
+
+          return itemValue === filterValue;
+        }
       });
     });
   }, [items, filterValues, filterConfig.filters]);
@@ -166,9 +191,6 @@ export function useDataTableFilters<T extends Record<string, any>>(
     filteredItems,
     filterValues,
     setFilterValues,
-    /**
-     * Resets all filters to their initial empty state
-     */
     resetFilters: () =>
       setFilterValues(
         Object.fromEntries(

@@ -1,19 +1,18 @@
 import { useState, useRef, useEffect } from "react";
-import { Selection } from "@heroui/react";
-import { useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 
-import CoachModal from "../modals/CoachModal";
-
+import ManageCoachModal from "./ManageCoachModal";
 import { createCoachTableColumns } from "./CoachTableColumns";
 import { filterCoaches, sortCoaches } from "./CoachTableUtils";
-// import { useCoachSelectionActions } from "./CoachSelectionActions";
+import { useCoachSelectionActions } from "./CoachSelectionActions";
 
+import ConfirmationModal from "@/components/common/ConfirmationModal";
 import DataTable from "@/components/common/DataTable";
 import { useDataTableFilters } from "@/components/common/DataTable/hooks";
 import GeneralModal, { GeneralModalRef } from "@/components/common/Modal";
 import { IUser } from "@/types/models/user";
 import { useTableActions } from "@/components/common/DataTable/hooks";
+import { useSeatManager } from "@/hooks/useSeatManager";
 
 interface CoachTableProps {
   coaches: IUser[];
@@ -26,18 +25,34 @@ export default function CoachTable({
   isLoading,
   onCoachChange,
 }: CoachTableProps) {
-  const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const { assignSeat, removeSeat } = useSeatManager();
+
   const modalRef = useRef<GeneralModalRef>(null);
   const [selectedCoach, setSelectedCoach] = useState<IUser | null>(null);
-
   const [refreshKey, setRefreshKey] = useState(0);
 
+  const {
+    confirmAssignSeat,
+    confirmRemoveSeat,
+    assignSeatModalRef,
+    removeSeatModalRef,
+    renderAssignSeatModal,
+    renderRemoveSeatModal,
+  } = useSeatManager({
+    onSuccess: onCoachChange,
+    onError: (error) => console.error("Seat operation failed:", error)
+  });
+
   //Setup table actions
-  const { handleEdit } = useTableActions<IUser>(coaches, {
+  const tableActions = useTableActions<IUser>(coaches, {
     onEdit: (user) => {
       setSelectedCoach(user);
       modalRef.current?.open();
+    },
+    customActions: {
+      assignSeat: confirmAssignSeat,
+      removeSeat: confirmRemoveSeat,
     },
   });
 
@@ -66,26 +81,42 @@ export default function CoachTable({
     }
   }, [coaches, selectedCoach?.id]);
 
-  // Get selection actions with callback for refreshing data
-  // const selectionActions = useCoachSelectionActions({
-  //   onSuccess: () => {
-  //     // Invalidate team queries to refresh the data
-  //     queryClient.invalidateQueries({ queryKey: ["users"] });
-  //   },
-  //   onError: (error: any) => {
-  //     console.error("Selection action failed:", error);
-  //   },
-  // });
+  const { filterSelects, filteredItems } = useDataTableFilters(coaches, {
+    filters: [
+      {
+        label: "Kursplats",
+        id: "seat",
+        field: "seat",
+        transform: (coach: IUser) => coach.seat ? "Ja" : "Nej",
+      },
+    ],
+  });
 
-  // function selectCoach(selection: Selection) {
-  //   modalRef.current?.open();
-  // }
+  // Get selection actions with callback for refreshing data
+  const selectionActions = useCoachSelectionActions({
+    onSuccess: () => {
+      // Invalidate team queries to refresh the data
+      queryClient.invalidateQueries({ queryKey: ["users"] });
+    },
+    onError: (error: any) => {
+      console.error("Selection action failed:", error);
+    },
+  });
+
+  function selectCoach(selection: Selection) {
+    modalRef.current?.open();
+  }
 
   return (
     <>
       <DataTable<IUser>
-        items={coaches}
-        columns={createCoachTableColumns(handleEdit)}
+        dark
+        items={filteredItems}
+        columns={createCoachTableColumns(
+          tableActions.handleEdit,
+          tableActions.handleAssignSeat,
+          tableActions.handleRemoveSeat,
+        )}
         getRowKey={(team) => team.id}
         initialSortDescriptor={{ column: "name", direction: "ascending" }}
         title="Tränare"
@@ -94,19 +125,37 @@ export default function CoachTable({
         loadingContent="Laddar tränare..."
         filterFunction={filterCoaches}
         sortFunction={sortCoaches}
-        // filterSelects={filterSelects}
-        // selectionActions={selectionActions}
+        filterSelects={filterSelects}
+        selectionActions={selectionActions}
         // onSelectionChange={selectCoach}
         selectionMode="multiple"
       />
-      <GeneralModal ref={modalRef} title="Hantera tränare">
+      <GeneralModal ref={modalRef} title="Hantera tränare" size="md">
         {() => (
-          <CoachModal
+          <ManageCoachModal
             key={`coach-modal-${selectedCoach?.id}-${refreshKey}`}
             user={selectedCoach as IUser}
             onTeamChange={handleTeamChange}
           />
         )}
+      </GeneralModal>
+
+      {/* Seat assignment confirmation modal */}
+      <GeneralModal
+        ref={assignSeatModalRef}
+        title="Lägg till kursplats"
+        size="md"
+      >
+        {() => <ConfirmationModal {...renderAssignSeatModal()} />}
+      </GeneralModal>
+
+      {/* Seat removal confirmation modal */}
+      <GeneralModal
+        ref={removeSeatModalRef}
+        title="Ta bort kursplats"
+        size="md"
+      >
+        {() => <ConfirmationModal {...renderRemoveSeatModal()} />}
       </GeneralModal>
     </>
   );

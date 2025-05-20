@@ -7,7 +7,7 @@ import StatsCard from "@/components/common/StatsCard";
 import InvitesModal from "@/components/organization/modals/InvitesModal";
 import SendInviteModal from "@/components/organization/modals/SendInviteModal";
 
-export default function SeatsCard() {
+export default function CoachesCard() {
   const api = useApi();
   const { user } = useUserStore();
   const orgId = user?.organizationId;

@@ -52,7 +52,7 @@ const CourseModal = forwardRef<CourseModalRef>((_, ref) => {
 
         <ModalBody>
           <p>{course.description}</p>
-          <Tabs
+          {/* <Tabs
             selectedKey={activeTab}
             onSelectionChange={(key) => setActiveTab(key as string)}
           >
@@ -62,7 +62,7 @@ const CourseModal = forwardRef<CourseModalRef>((_, ref) => {
             <Tab key="teams" title="Lag">
               <CourseTeams />
             </Tab>
-          </Tabs>
+          </Tabs> */}
         </ModalBody>
       </ModalContent>
     </Modal>

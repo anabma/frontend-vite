@@ -30,6 +30,7 @@ export default function TableHeader<T extends Record<string, any>>({
   totalItems,
   onClearSelection,
   selectionMode,
+  dark = false,
 }: TableHeaderProps<T>) {
   /**
    * Creates select dropdown options from the provided options array
@@ -47,7 +48,7 @@ export default function TableHeader<T extends Record<string, any>>({
         <SelectItem key={option.value}>{option.label}</SelectItem>
       ));
     },
-    [],
+    []
   );
 
   // Debounce the search change handler
@@ -55,7 +56,7 @@ export default function TableHeader<T extends Record<string, any>>({
     debounce((value: string) => {
       onSearchChange(value);
     }, 250),
-    [onSearchChange],
+    [onSearchChange]
   );
 
   /**
@@ -95,8 +96,9 @@ export default function TableHeader<T extends Record<string, any>>({
             <Select
               label={filter.label}
               size="md"
+              placeholder={filter.label}
               labelPlacement="outside"
-              className="max-w-xs"
+              className={`max-w-xs ${dark ? "dark-label" : ""}`}
               onSelectionChange={(keys) =>
                 handleSelectionChange(keys, filter.onSelectionChange)
               }
@@ -155,7 +157,7 @@ export default function TableHeader<T extends Record<string, any>>({
         {/* Filter selects */}
         {filterSelectsSection}
 
-        <div>{actionButtons}</div>
+        {actionButtons && <div>{actionButtons}</div>}
       </div>
 
       {/* Selection bar - only show for multiple selection mode */}
@@ -163,13 +165,15 @@ export default function TableHeader<T extends Record<string, any>>({
 
       {/* Bottom row with table info */}
       <div className="flex justify-between items-center">
-        <span className="text-default-400 text-sm">
+        <span className={`${dark ? "text-white" : "text-default-400"} text-sm`}>
           Totalt {filteredItemsCount} objekt
         </span>
-        <label className="flex items-center text-default-400 text-sm">
+        <label
+          className={`flex items-center ${dark ? "text-white" : "text-default-400"} text-sm`}
+        >
           Rader per sida:
           <select
-            className="bg-transparent outline-none text-default-400 ml-2"
+            className={`bg-transparent outline-none ${dark ? "text-white" : "text-default-400"} ml-2`}
             value={String(rowsPerPage)}
             onChange={onRowsPerPageChange}
           >

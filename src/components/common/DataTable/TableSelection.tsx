@@ -29,7 +29,7 @@ export default function TableSelection<T>({
       <div className="flex items-center gap-2">
         <Icon
           icon="mingcute:check-fill"
-          className="text-primary"
+          className="text-branding3"
           width={20}
           height={20}
         />
@@ -48,7 +48,7 @@ export default function TableSelection<T>({
         {selectionActions.map((action, index) => (
           <Button
             key={index}
-            color={action.color || "primary"}
+            color={action.color || "warning"}
             variant={action.variant || "light"}
             size="sm"
             startContent={
@@ -62,7 +62,7 @@ export default function TableSelection<T>({
         <Button
           variant="flat"
           size="sm"
-          color="primary"
+          color="warning"
           startContent={<Icon icon="tdesign:clear" width={16} height={16} />}
           onPress={onClearSelection}
         >

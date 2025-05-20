@@ -30,24 +30,28 @@ export default function CreateOrgModal({
   });
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleChange = (field: string) => (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData(prev => ({
-      ...prev,
-      [field]: e.target.value
-    }));
-  };
+  const handleChange =
+    (field: string) => (e: React.ChangeEvent<HTMLInputElement>) => {
+      setFormData((prev) => ({
+        ...prev,
+        [field]: e.target.value,
+      }));
+    };
 
   const handleSubmit = () => {
-    if (!formData.name.trim() || !formData.ownerEmail.trim() || 
-        !formData.ownerFirstName.trim() ||
-        !formData.ownerLastName.trim() || 
-        !formData.ownerPassword.trim()
+    if (
+      !formData.name.trim() ||
+      !formData.ownerEmail.trim() ||
+      !formData.ownerFirstName.trim() ||
+      !formData.ownerLastName.trim() ||
+      !formData.ownerPassword.trim()
     ) {
       addToast({
         title: "Fel",
         description: "Alla fält måste fyllas i",
         color: "danger",
       });
+
       return;
     }
     onClose();
@@ -67,7 +71,9 @@ export default function CreateOrgModal({
               onChange={handleChange("name")}
             />
             <div className="border-t pt-4">
-              <h3 className="text-lg font-medium mb-4">Administratörsinformation</h3>
+              <h3 className="text-lg font-medium mb-4">
+                Administratörsinformation
+              </h3>
               <div className="flex flex-col gap-4">
                 <Input
                   id="owner-email"

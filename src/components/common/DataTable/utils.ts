@@ -25,7 +25,7 @@ export function getValueByPath(obj: any, path: string) {
  */
 function extractSearchableText<T>(
   item: T,
-  config: FilterConfig<T> = {}
+  config: FilterConfig<T> = {},
 ): string[] {
   const searchTexts: string[] = [];
 

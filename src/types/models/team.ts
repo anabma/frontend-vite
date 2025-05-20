@@ -8,7 +8,6 @@ export interface ITeam {
   coaches: IUser[];
   gameFormatId?: string | undefined;
   format?: GameFormat;
-  gameFormatId?: string;
 }
 
 interface GameFormat {

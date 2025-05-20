@@ -1,24 +1,37 @@
-import { Button } from "@heroui/react";
+import { useState, useRef, useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useRef, useState } from "react";
+import { Button } from "@heroui/react";
 
+import { useTeamSelectionActions } from "./TeamSelectionActions";
+import ManageTeamModal from "./ManageTeamModal";
 import { createTeamTableColumns } from "./TeamTableColumns";
 import { filterTeams, sortTeams } from "./TeamTableUtils";
-import { useTeamSelectionActions } from "./TeamSelectionActions";
 import AddTeamModal from "./AddTeamModal";
-import ManageTeamModal from "./ManageTeamModal";
 
+import {
+  useDataTableFilters,
+  useTableActions,
+} from "@/components/common/DataTable/hooks";
 import DataTable from "@/components/common/DataTable";
-import { useDataTableFilters } from "@/components/common/DataTable/hooks";
-import { TeamTableProps, ITeam } from "@/types/models/team";
-import { useTableActions } from "@/components/common/DataTable/hooks";
-import { GeneralModalRef } from "@/components/common/Modal";
+import GeneralModal, { GeneralModalRef } from "@/components/common/Modal";
+import { ITeam } from "@/types/models/team";
 
-export default function TeamTable({ teams }: TeamTableProps) {
+interface TeamTableProps {
+  teams: ITeam[];
+  isLoading?: boolean;
+  onTeamChange?: () => void;
+}
+
+export default function TeamTable({
+  teams,
+  isLoading,
+  onTeamChange,
+}: TeamTableProps) {
   const queryClient = useQueryClient();
-  const addTeamModalRef = useRef<GeneralModalRef>(null);
   const manageTeamModalRef = useRef<GeneralModalRef>(null);
+  const addTeamModalRef = useRef<GeneralModalRef>(null);
   const [selectedTeam, setSelectedTeam] = useState<ITeam | null>(null);
+  const [refreshKey, setRefreshKey] = useState(0);
 
   // Setup table actions
   const { handleEdit } = useTableActions<ITeam>(teams, {
@@ -56,37 +69,81 @@ export default function TeamTable({ teams }: TeamTableProps) {
     ],
   });
 
-  // Action button for adding a new team
   const actionButtons = (
     <Button
-      color="primary"
+      color="warning"
       variant="solid"
+      aria-label="Lägg till lag"
       onPress={() => addTeamModalRef.current?.open()}
     >
       + Lägg till lag
     </Button>
   );
 
+  // Handle coach changes
+  const handleCoachChange = () => {
+    queryClient.invalidateQueries({ queryKey: ["teams"] });
+
+    if (selectedTeam) {
+      queryClient.invalidateQueries({ queryKey: ["teams", selectedTeam.id] });
+    }
+
+    if (onTeamChange) onTeamChange();
+  };
+
+  useEffect(() => {
+    if (selectedTeam) {
+      const updatedTeam = teams.find((t) => t.id === selectedTeam.id);
+
+      if (updatedTeam) {
+        setSelectedTeam(updatedTeam);
+        setRefreshKey((prev) => prev + 1);
+      }
+    }
+  }, [teams, selectedTeam?.id]);
+
   return (
     <>
       <DataTable<ITeam>
+        dark
         items={filteredItems}
         columns={createTeamTableColumns(handleEdit)}
         getRowKey={(team) => team.id}
-        initialSortDescriptor={{ column: "coaches", direction: "ascending" }}
-        title="Lagöversikt"
+        initialSortDescriptor={{ column: "name", direction: "ascending" }}
+        title="Lag"
         searchPlaceholder="Sök lag..."
         noDataContent="Inga lag hittades"
         loadingContent="Laddar lag..."
         filterFunction={filterTeams}
         sortFunction={sortTeams}
+        selectionMode="multiple"
         actionButtons={actionButtons}
         filterSelects={filterSelects}
-        selectionMode="multiple"
         selectionActions={selectionActions}
       />
-      <AddTeamModal modalRef={addTeamModalRef} />
-      <ManageTeamModal modalRef={manageTeamModalRef} team={selectedTeam} />
+
+      {/* Team management modal */}
+      <GeneralModal ref={manageTeamModalRef} title="Hantera lag">
+        {() => (
+          <ManageTeamModal
+            key={`team-modal-${selectedTeam?.id}-${refreshKey}`}
+            team={selectedTeam as ITeam}
+            onCoachChange={handleCoachChange}
+          />
+        )}
+      </GeneralModal>
+
+      {/* Add new team modal */}
+      <GeneralModal ref={addTeamModalRef} title="Skapa nytt lag">
+        {() => (
+          <AddTeamModal
+            onSuccess={() => {
+              queryClient.invalidateQueries({ queryKey: ["teams"] });
+              addTeamModalRef.current?.close();
+            }}
+          />
+        )}
+      </GeneralModal>
     </>
   );
 }

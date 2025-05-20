@@ -31,6 +31,34 @@ export const createSeatApiHooks = (queryClient: QueryClient) => {
       enabled: (params) => !!params.orgId,
     }),
 
+    // Get available seats for an organization - using the available=true query param
+    getAvailableSeats: async (orgId: string) => {
+      if (!orgId) {
+        throw new Error("Organization ID is required");
+      }
+
+      return apiClient<{ data: ISeat[]; meta?: { total: number } }>(
+        `organizations/${orgId}/seats?available=true`,
+      );
+    },
+
+    // React Query hook version for getting available seats
+    useAvailableSeats: (orgId: string | undefined) => {
+      return useQuery({
+        queryKey: ["organizations", "seats", orgId, "available"],
+        queryFn: async () => {
+          if (!orgId) {
+            return { data: [], meta: { total: 0 } };
+          }
+
+          return apiClient<{ data: ISeat[]; meta?: { total: number } }>(
+            `organizations/${orgId}/seats?available=true`,
+          );
+        },
+        enabled: !!orgId,
+      });
+    },
+
     // Get a specific seat by ID for an organization
     useOrganizationSeatById: (
       orgId: string | undefined,
@@ -53,11 +81,19 @@ export const createSeatApiHooks = (queryClient: QueryClient) => {
     },
 
     // Update a seat (for assigning/unassigning users)
-    useUpdateSeat: (orgId: string | undefined, seatId: string | undefined) => {
+    useUpdateSeat: () => {
       const queryClient = useQueryClient();
 
       return useMutation({
-        mutationFn: async ({ userId }: { userId: string | "" }) => {
+        mutationFn: async ({
+          orgId,
+          seatId,
+          data,
+        }: {
+          orgId: string;
+          seatId: string;
+          data: { userId: string };
+        }) => {
           if (!orgId || !seatId) {
             throw new Error("Organization ID and Seat ID are required");
           }
@@ -66,18 +102,39 @@ export const createSeatApiHooks = (queryClient: QueryClient) => {
             `organizations/${orgId}/seats/${seatId}`,
             {
               method: "PUT",
-              body: JSON.stringify({ userId }),
+              body: JSON.stringify(data),
             },
           );
         },
-        onSuccess: () => {
+        onSuccess: (_, variables) => {
           // Invalidate relevant queries when a seat is updated
+          const { orgId } = variables;
+
           queryClient.invalidateQueries({
             queryKey: ["organizations", "seats"],
           });
+
+          if (orgId) {
+            queryClient.invalidateQueries({
+              queryKey: ["organizations", "seats", orgId],
+            });
+
+            queryClient.invalidateQueries({
+              queryKey: ["organizations", "seats", orgId, "available"],
+            });
+          }
+
           queryClient.invalidateQueries({
-            queryKey: ["organizations", "seats", { orgId }],
+            queryKey: ["users"],
           });
+
+          const userId = variables.data.userId;
+
+          if (userId && userId !== "") {
+            queryClient.invalidateQueries({
+              queryKey: ["users", userId],
+            });
+          }
         },
       });
     },

@@ -1,7 +1,7 @@
 import { QueryClient, useQuery, useMutation } from "@tanstack/react-query";
 
 import { createApiHooks } from "../hooks";
-import { createSingleParamQuery } from "../queries";
+import { createSingleParamQuery, createParameterizedQuery } from "../queries";
 import apiClient from "../client";
 
 import { ITeam, IUser } from "@/types";
@@ -19,13 +19,29 @@ export const createTeamApiHooks = (queryClient: QueryClient) => {
     // useDelete
 
     // Get teams by organization (query parameter)
-    useByOrganization: createSingleParamQuery<ITeam, "org", string | undefined>(
-      {
-        resource: "teams",
-        paramName: "org",
-        queryKeyPrefix: ["teams", "byOrg"],
-      }
-    ),
+    useByOrganization: createParameterizedQuery<
+      ITeam,
+      { organizationId?: string; courseId?: string; gender?: string }
+    >({
+      resource: "teams/organization",
+      queryKeyPrefix: "teams",
+      paramTransformer: (params) => {
+        // Transform params to the format expected by the API
+        const transformed: Record<string, string> = {};
+
+        // If we have an organizationId, use it as part of the URL path
+        // rather than a query parameter
+        if (params.organizationId) {
+          transformed._path = params.organizationId;
+        }
+
+        if (params.courseId) transformed.courseId = params.courseId;
+        if (params.gender) transformed.gender = params.gender;
+
+        return transformed;
+      },
+      enabledFn: (params) => !!params.organizationId,
+    }),
 
     // Get team courses
     useTeamCourses: (teamId: string | undefined) => {
@@ -126,9 +142,4 @@ export const createTeamApiHooks = (queryClient: QueryClient) => {
       });
     },
   };
-};
-
-// Add any team-specific operations that aren't covered by the generic CRUD
-export const useAddCoachToTeam = (queryClient: QueryClient) => {
-  // Implement custom team-specific operations
 };

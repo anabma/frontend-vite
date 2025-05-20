@@ -1,54 +1,64 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
+import clsx from "clsx";
 import { Card, Button } from "@heroui/react";
+import { Icon } from "@iconify/react";
 
-import AddCoachModal from "./AddCoachModal";
 import EditDescriptionModal from "./EditDescriptionModal";
+import AddCoachToCourseModal from "./AddCoachToCourseModal";
 
-// import { IUser } from "@/types";
-
+import GeneralModal, { GeneralModalRef } from "@/components/common/Modal";
 import image from "@/assets/images/tobias-flyckt-5yNJx9NO3Yc-unsplash.jpg";
-
-interface Coach {
-  id: string;
-  name: string;
-  team: string;
-}
+import { ICourse, IOrgCourse } from "@/types";
 
 interface CourseCardProps {
+  id: string;
+  courseId: string;
   title: string;
   description: string;
-  playerCount?: number;
-  trainerCount?: number;
+  isAllAccess?: boolean;
+  teamCount?: number;
+  coachCount?: number;
   imageUrl?: string;
   onManage?: () => void;
+  onDescriptionChange?: (newDescription: string) => void;
+  onCoachAdded?: () => void;
+  className?: string;
 }
 
 export default function CourseCard({
+  id,
+  courseId,
   title,
   description: initialDescription,
-  playerCount = 0,
-  trainerCount = 0,
   imageUrl = image,
   onManage,
+  onDescriptionChange,
+  onCoachAdded,
+  className,
+  isAllAccess = true,
+  teamCount = 0,
+  coachCount = 0,
 }: CourseCardProps) {
-  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
-  const [selectedCoaches, setSelectedCoaches] = useState<Coach[]>([]);
   const [description, setDescription] = useState(initialDescription);
-
-  const handleAddCoaches = (selected: Coach[]) => {
-    setSelectedCoaches(selected);
-    setIsAddModalOpen(false);
-  };
+  const addCoachModalRef = useRef<GeneralModalRef>(null);
 
   const handleSaveDescription = (newDesc: string) => {
     setDescription(newDesc);
     setIsEditModalOpen(false);
+    if (onDescriptionChange) onDescriptionChange(newDesc);
+  };
+
+  const handleCoachAdded = () => {
+    addCoachModalRef.current?.close();
+    if (onCoachAdded) onCoachAdded();
   };
 
   return (
     <>
-      <Card className="w-full max-w-6xl bg-white shadow rounded-2xl p-6">
+      <Card
+        className={clsx("w-full max-w-6xl  shadow rounded-2xl p-6", className)}
+      >
         <div className="flex flex-col md:flex-row justify-between gap-6">
           {/* Vänster - Text */}
           <div className="flex-1 flex flex-col justify-between">
@@ -62,25 +72,15 @@ export default function CourseCard({
               </Button>
             </div>
 
-            <p className="text-gray-700 mt-2 line-clamp-3 overflow-hidden">{description}</p>
+            <p className="text-gray-700 mt-2 line-clamp-3 overflow-hidden">
+              {description}
+            </p>
 
             {/* Lag och tränare info */}
-            {playerCount !== undefined && trainerCount !== undefined && (
+            {!isAllAccess && (
               <p className="mt-4 text-gray-800 font-semibold">
-                Lag: {playerCount} st, Tränare: {trainerCount} st
+                Lag: {teamCount} st, Tränare: {coachCount} st
               </p>
-            )}
-
-            {/* Tillagda tränare */}
-            {selectedCoaches.length > 0 && (
-              <div className="mt-2">
-                <p className="text-sm font-medium text-gray-700 mb-1">Tillagda tränare:</p>
-                <ul className="text-sm text-gray-600 list-disc list-inside">
-                  {selectedCoaches.map((c) => (
-                    <li key={c.id}>{c.name} – {c.team}</li>
-                  ))}
-                </ul>
-              </div>
             )}
 
             {/* Knappar */}
@@ -92,13 +92,16 @@ export default function CourseCard({
               >
                 Ändra beskrivning
               </Button>
-              <Button
-                variant="bordered"
-                className="w-full"
-                onPress={() => setIsAddModalOpen(true)}
-              >
-                + Lägg till tränare
-              </Button>
+              {!isAllAccess && (
+                <Button
+                  variant="bordered"
+                  className="w-full"
+                  startContent={<Icon icon="fluent:add-12-filled" />}
+                  onPress={() => addCoachModalRef.current?.open()}
+                >
+                  + Lägg till tränare
+                </Button>
+              )}
             </div>
           </div>
 
@@ -118,12 +121,6 @@ export default function CourseCard({
         </div>
       </Card>
 
-      {/* MODAL: Lägg till tränare */}
-      <AddCoachModal
-        isOpen={isAddModalOpen}
-        onClose={() => setIsAddModalOpen(false)}
-        onAdd={handleAddCoaches}
-      />
       {/* Modal: Ändra beskrivning */}
       <EditDescriptionModal
         isOpen={isEditModalOpen}
@@ -131,6 +128,16 @@ export default function CourseCard({
         onClose={() => setIsEditModalOpen(false)}
         onSave={handleSaveDescription}
       />
+
+      {/* Modal: Lägg till tränare */}
+      <GeneralModal ref={addCoachModalRef} title="Lägg till tränare" size="md">
+        {() => (
+          <AddCoachToCourseModal
+            course={{ id: courseId, name: title } as ICourse}
+            onSuccess={handleCoachAdded}
+          />
+        )}
+      </GeneralModal>
     </>
   );
 }

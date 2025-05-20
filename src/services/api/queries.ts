@@ -66,10 +66,15 @@ export function createParameterizedQuery<
     // Transform parameters if needed
     const transformedParams = paramTransformer(params);
 
-    // Create query key
-    const queryKey = [queryKeyPrefix, transformedParams] as const;
+    // Extract special _path parameter if it exists
+    const pathParam = transformedParams._path;
 
-    // Build URL with parameters
+    delete transformedParams._path;
+
+    // Create query key
+    const queryKey = [queryKeyPrefix, params] as const;
+
+    // Build URL query parameters
     const searchParams = new URLSearchParams();
 
     Object.entries(transformedParams).forEach(([key, value]) => {
@@ -78,8 +83,13 @@ export function createParameterizedQuery<
       }
     });
 
+    // Build the endpoint URL
+    const baseResource = pathParam
+      ? `${resource}/${encodeURIComponent(String(pathParam))}`
+      : resource;
+
     const queryString = searchParams.toString();
-    const endpoint = queryString ? `${resource}?${queryString}` : resource;
+    const endpoint = queryString ? `${baseResource}?${queryString}` : baseResource;
 
     // Create query
     return useQuery<

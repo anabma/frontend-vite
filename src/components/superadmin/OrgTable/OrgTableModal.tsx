@@ -9,17 +9,19 @@ function useOrganizationData(orgId: string | null) {
   const api = useApi();
 
   const { data: usersData } = api.organizations.useOrganizationUsers(
-    orgId || undefined
+    orgId || undefined,
   );
   const { data: seatsData } = api.seats.useOrganizationSeats(
-    orgId || undefined
+    orgId || undefined,
   );
-  const { data: teamsData } = api.teams.useByOrganization(orgId || undefined);
+  const { data: teamsData } = api.teams.useByOrganization({
+    organizationId: orgId || undefined,
+  });
   const { data: coursesData } = api.orgcourses.useByOrganization(
-    orgId || undefined
+    orgId || undefined,
   );
   const { data: subscriptionData } = api.subscriptions.useByOrganizationId(
-    orgId || undefined
+    orgId || undefined,
   );
 
   return {
@@ -36,19 +38,19 @@ function StatCard({
   title,
   value,
   description,
-  color,
+  color = "branding3",
 }: {
   title: string;
   value: number;
   description: string;
-  color: string;
+  color?: string;
 }) {
   return (
-    <Card className="border-none shadow-md bg-primary-500">
+    <Card className={`border-none shadow-md bg-${color}`}>
       <CardBody>
         <div className="flex flex-col">
           <p className="text-sm text-white">{title}</p>
-          <p className="text-2xl font-bold text-yellow-400">{value}</p>
+          <p className="text-2xl font-bold text-branding2">{value}</p>
           <p className="text-xs text-white">{description}</p>
         </div>
       </CardBody>
@@ -107,25 +109,21 @@ export default function OrgTableModal({
               title: "Användare",
               value: users?.length || 0,
               description: "Aktiva tränare",
-              color: "primary",
             },
             {
               title: "Platser",
               value: seats?.length || 0,
               description: `av ${org.subscription?.seatLimit || 0} möjliga`,
-              color: "success",
             },
             {
               title: "Lag",
               value: teams?.length || 0,
               description: "Totalt antal lag",
-              color: "warning",
             },
             {
               title: "Kurser",
               value: courses?.length || 0,
               description: "Aktiva kurser",
-              color: "secondary",
             },
           ];
 

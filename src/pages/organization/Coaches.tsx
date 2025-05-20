@@ -1,13 +1,11 @@
-import { useState, useCallback } from "react";
+import { useCallback } from "react";
 
 import useUserStore from "@/store/useUserStore";
 import { useApi } from "@/services/useApi";
-import { IOrganization, ITrainer, IInvitationCode } from "@/types";
-// import { ReadOneOrganizationResponse } from "@/types/responses";
 import Section from "@/components/layout/Section";
 import CoachTable from "@/components/organization/CoachTable";
-import SeatsCard from "@/components/organization/cards/SeatsCard";
 import CoachesCard from "@/components/organization/cards/CoachesCard";
+import SeatsCard from "@/components/organization/cards/SeatsCard";
 
 export default function Page() {
   const api = useApi();
@@ -62,20 +60,25 @@ export default function Page() {
   // };
 
   return (
-    <Section>
-      <div>
-        <h1>Våra tränare</h1>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 justify-center pb-6">
-          <CoachesCard />
-          <SeatsCard />
-        </div>
-      </div>
+    <>
+      <Section>
+        <div>
+          <h1 className="mb-0">Våra tränare</h1>
+          <p className="mb-4 font-bold">{user?.organization?.name}</p>
 
-      <CoachTable
-        coaches={coaches}
-        isLoading={isLoadingCoaches || isRefetchingCoaches}
-        onCoachChange={handleCoachChange}
-      />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 justify-center pb-6">
+            <CoachesCard />
+            <SeatsCard />
+          </div>
+        </div>
+      </Section>
+      <Section className="bg-branding3">
+        <CoachTable
+          coaches={coaches}
+          isLoading={isLoadingCoaches || isRefetchingCoaches}
+          onCoachChange={handleCoachChange}
+        />
+      </Section>
 
       {/* <div className="bg-green-300 p-5 flex justify-center overflow-scroll">
         <div className="grid grid-cols-7 gap-2 w-3/4">
@@ -103,6 +106,6 @@ export default function Page() {
             ))}
         </div>
       </div> */}
-    </Section>
+    </>
   );
 }
