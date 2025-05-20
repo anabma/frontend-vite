@@ -23,7 +23,7 @@ export default function FeedBackButton() {
       />
       <Button
         isIconOnly
-        className="fixed bottom-6 right-6 bg-red-900 w-16 h-16"
+        className="fixed bottom-6 right-6 bg-branding3 w-16 h-16 z-10"
         radius="full"
         onPress={openModal}
       >
