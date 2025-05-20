@@ -1,6 +1,7 @@
 import Accordion from "@/components/common/Accordion";
 import Section from "@/components/layout/Section";
 import useConfigStore from "@/store/useConfigStore";
+import { Link } from "@heroui/react";
 
 export default function Page() {
   const { config } = useConfigStore();
@@ -20,9 +21,9 @@ export default function Page() {
           <p className="text-lg mb-2">Hittar du inte det du söker?</p>
           <p>
             Tveka inte att kontakta oss{" "}
-            <a href="/onboarding" className="underline font-semibold">
+            <Link href="/onboarding" className="underline font-semibold text-white">
               HÄR
-            </a>{" "}
+            </Link>{" "}
             så hjälper vi dig!
           </p>
         </div>
