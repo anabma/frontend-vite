@@ -6,7 +6,7 @@ export default function Page() {
   return (
     <>
       <WelcomeMessage />
-      <Section className="bg-primary">
+      <Section className="bg-branding3">
         <MyCourses />
       </Section>
     </>

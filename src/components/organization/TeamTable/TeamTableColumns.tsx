@@ -8,7 +8,7 @@ export function createTeamTableColumns(
 ): Column<ITeam>[] {
   return [
     {
-      name: "Lagnamn",
+      name: "Lag",
       uid: "name",
       sortable: true,
       renderCell: (team) => (
@@ -31,7 +31,7 @@ export function createTeamTableColumns(
               </div>
             ))
           ) : (
-            <span className="text-gray-500">Ingen tränare</span>
+            <span className="text-danger">Ingen tränare</span>
           )}
         </div>
       ),
@@ -41,7 +41,7 @@ export function createTeamTableColumns(
       uid: "format",
       sortable: true,
       renderCell: (team) => (
-        <Chip size="sm" variant="flat" color="primary" className="capitalize">
+        <Chip size="sm" variant="flat" color="warning" className="capitalize">
           {team.format?.name || "Ej angiven"}
         </Chip>
       ),

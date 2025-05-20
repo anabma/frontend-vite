@@ -4,38 +4,20 @@ import CourseCard from "../CourseCard";
 
 import useUserStore from "@/store/useUserStore";
 import { ICourse } from "@/types";
-import CreateOrgCourse from "@/components/testing/CreateOrgCourse";
+import { useApi } from "@/services/useApi";
 
 export default function MyCourses() {
   const { user } = useUserStore();
   const [userCourses, setUserCourses] = useState<ICourse[] | []>([]);
   const myCoursesPClassNames = "text-white mb-3";
   const userIsTrueAndHasCourses = user && userCourses.length > 0;
-
+  const api = useApi();
+  const { data } = api.users.useById(user!.id);
   useEffect(() => {
-    fetchUserCourses();
-  }, []);
-  const fetchUserCourses = async () => {
-    try {
-      const response = await fetch(`http://localhost:3000/courses`, {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-        },
-      });
-
-      if (response.ok) {
-        const { data } = await response.json();
-        const filteredCourses = data.filter((course: ICourse) =>
-          user!.courses?.some((course) => course.id === course.id)
-        );
-
-        setUserCourses(filteredCourses);
-      }
-    } catch (error) {
-      console.error("Error: ", error);
+    if (data?.data.courses) {
+      setUserCourses(data?.data.courses);
     }
-  };
+  });
 
   return (
     <div className="w-full flex flex-col items-center">
@@ -68,7 +50,7 @@ export default function MyCourses() {
           )}
         </div>
       </div>
-      <CreateOrgCourse />
+      {/* <CreateOrgCourse /> */}
     </div>
   );
 }

@@ -6,7 +6,7 @@ import FeedBackButton from "@/components/Feedback/FeedbackButton";
 
 export default function Layout() {
   return (
-    <div className="relative flex flex-col h-screen">
+    <div className="relative flex flex-col min-h-screen">
       <Header />
       <main className="flex-1">
         <Outlet />

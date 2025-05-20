@@ -25,6 +25,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Responsive heading sizes for better mobile experience */
 h1 {
+  @apply text-branding1;
   font-size: 2.5rem;
   margin-bottom: 1rem;
   -webkit-hyphens: manual;
@@ -49,8 +50,12 @@ h6 { font-size: 1rem; font-style: italic; }
 
 /* SITE LAYOUT --------------------------------------- */
 
-.site-header, .site-footer {
+.site-footer {
   color: white;
+}
+
+.site-header {
+  @apply text-branding1 border-b-[1rem] border-branding1;
 }
 
 /* LAYOUT COMPONENTS --------------------------------- */
@@ -96,6 +101,11 @@ h6 { font-size: 1rem; font-style: italic; }
     font-weight: 600;
     font-size: 1.3rem;
   }
+  .subtitle {
+    font-family: 'Barlow Semi Condensed', sans-serif;
+    font-weight: 500;
+    font-size: 1.1rem;
+  }
 
   .text-content {
     font-size: .9rem;
@@ -106,14 +116,40 @@ h6 { font-size: 1rem; font-style: italic; }
   }
 }
 
+.welcome-message {
+  a {
+    @apply text-red-800 underline decoration-red-200 underline-offset-2 hover:text-red-950;
+  }
+}
+
 @layer base {
-  .site-footer, .site-header {
+  .site-header {
+
+  }
+  .site-footer {
     a {
-      @apply text-white
+      @apply text-white;
     }
     .nav-item {
-      @apply text-black
+      @apply text-black;
     }
 
   }
+}
+
+/* STYLING --------------------------------- */
+
+.circle-img {
+  border-radius: 50%;
+  object-fit: cover;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+.list-card {
+  @apply border-1 border-gray-300 p-2 rounded-md;
+}
+
+.dark-label [data-slot="label"] {
+  color: white !important;
 }

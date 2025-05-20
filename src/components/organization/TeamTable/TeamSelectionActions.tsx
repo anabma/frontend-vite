@@ -3,6 +3,7 @@ import { addToast } from "@heroui/react";
 import { SelectionAction } from "@/components/common/DataTable";
 import { ITeam } from "@/types/models/team";
 import { useApi } from "@/services/useApi";
+import { exportToCSV } from "@/utils/exportUtils";
 
 /**
  * Creates a set of selection actions for team tables
@@ -18,26 +19,6 @@ export function useTeamSelectionActions(options?: {
 
   return [
     {
-      label: "Lägg till tränare",
-      icon: "mingcute:user-add-line",
-      color: "primary",
-      onClick: (selectedTeams) => {
-        console.log("Add coaches to teams:", selectedTeams);
-        // In a real implementation, you would open a modal to add coaches
-        // For example:
-        // openCoachAssignmentModal(selectedTeams);
-
-        // Show success message when done
-        addToast({
-          title: "Tränare tillagda",
-          description: `Tränare har lagts till för ${selectedTeams.length} lag`,
-          timeout: 3000,
-          icon: "mingcute:check-circle-fill",
-        });
-        if (options?.onSuccess) options.onSuccess();
-      },
-    },
-    {
       label: "Ta bort",
       icon: "mingcute:delete-line",
       color: "danger",
@@ -45,7 +26,7 @@ export function useTeamSelectionActions(options?: {
       onClick: async (selectedTeams) => {
         if (
           confirm(
-            `Är du säker på att du vill ta bort ${selectedTeams.length} lag?`
+            `Är du säker på att du vill ta bort ${selectedTeams.length} lag?`,
           )
         ) {
           try {
@@ -82,8 +63,8 @@ export function useTeamSelectionActions(options?: {
             // Wait for deletion to complete
             await Promise.all(
               selectedTeams.map((team) =>
-                api.teams.useDelete().mutateAsync(team.id)
-              )
+                api.teams.useDelete().mutateAsync(team.id),
+              ),
             );
 
             if (options?.onSuccess) options.onSuccess();
@@ -98,40 +79,33 @@ export function useTeamSelectionActions(options?: {
       icon: "mingcute:download-line",
       color: "primary",
       onClick: (selectedTeams) => {
-        // Create CSV headers
-        const headers = "Kön,Årskull,Antal tränare,Spelform\n";
-
-        // Create CSV rows from team data
-        const rows = selectedTeams
-          .map((team) => {
-            const formatName = team.format?.name || "Ej angiven";
-
-            return `${team.gender},${team.year},${team.coaches?.length || 0},${formatName}`;
-          })
-          .join("\n");
-
-        // Combine headers and rows
-        const csv = headers + rows;
-
-        // Create and download the file
-        const blob = new Blob([csv], { type: "text/csv" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-
-        a.href = url;
-        a.download = "teams-export.csv";
-        a.click();
-
-        // Clean up
-        URL.revokeObjectURL(url);
-
-        // Show success message
-        addToast({
-          title: "Export slutförd",
-          description: `${selectedTeams.length} lag har exporterats`,
-          timeout: 3000,
-          shouldShowTimeoutProgress: true,
-          icon: "mingcute:check-circle-fill",
+        // Use the new utility function
+        exportToCSV({
+          data: selectedTeams,
+          fileName: "teams-export",
+          columns: [
+            {
+              header: "Lag",
+              accessor: (team) =>
+                `${team.gender === "Pojkar" ? "P" : "F"}${team.year}`,
+            },
+            {
+              header: "Kön",
+              accessor: (team) => team.gender,
+            },
+            {
+              header: "Årskull",
+              accessor: (team) => team.year,
+            },
+            {
+              header: "Antal tränare",
+              accessor: (team) => team.coaches?.length || 0,
+            },
+            {
+              header: "Spelform",
+              accessor: (team) => team.format?.name || "Ej angiven",
+            },
+          ],
         });
       },
     },

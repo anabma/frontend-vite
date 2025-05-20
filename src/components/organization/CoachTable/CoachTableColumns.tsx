@@ -1,17 +1,38 @@
-import { Button, Chip } from "@heroui/react";
+import { Button, Tooltip, Chip } from "@heroui/react";
+import clsx from "clsx";
+import { Icon } from "@iconify/react/dist/iconify.js";
 
 import { Column } from "@/components/common/DataTable";
 import { IUser } from "@/types/models/user";
+import DefaultLogo from "@/assets/logo_02.svg";
 
 export function createCoachTableColumns(
   onEdit: (user: IUser) => void,
+  onAssignSeat: (user: IUser) => void,
+  onRemoveSeat: (user: IUser) => void,
 ): Column<IUser>[] {
   return [
     {
+      name: "",
+      uid: "profileImage",
+      renderCell: (user) => (
+        <img
+          src={user.profileImage || DefaultLogo}
+          alt="profilbild"
+          width="35"
+        />
+      ),
+    },
+    {
       name: "Namn",
-      uid: "name",
+      uid: "fullName",
       sortable: true,
-      renderCell: (user) => <div className="font-medium">{user.fullName}</div>,
+      renderCell: (user) => (
+        <>
+          <div className="font-medium">{user.fullName}</div>
+          <div className="font-normal">{user.email}</div>
+        </>
+      ),
     },
     {
       name: "Lag",
@@ -21,9 +42,9 @@ export function createCoachTableColumns(
         <div className="flex flex-col gap-1">
           {coach.teams && coach.teams.length > 0 ? (
             coach.teams.map((team, index) => (
-              <div key={index} className="text-sm">
+              <Chip key={index} size="sm" variant="flat" color={team.gender === "Pojkar" ? "primary" : "danger"} className="text-xs">
                 {team.gender} {team.year}
-              </div>
+              </Chip>
             ))
           ) : (
             <span className="text-gray-500">Inga lag</span>
@@ -32,18 +53,50 @@ export function createCoachTableColumns(
       ),
     },
     {
-      name: "Åtgärder",
-      uid: "actions",
-      renderCell: (team) => (
-        <div className="flex justify-end">
-          <Button
-            size="sm"
-            color="primary"
-            variant="light"
-            onPress={() => onEdit(team)}
+      name: "Kursplats",
+      uid: "seat",
+      renderCell: (user) => (
+        <div className="flex justify-center">
+          <Tooltip
+            content={user.seat ? "Ta bort kursplats" : "Lägg till kursplats"}
           >
-            Hantera
-          </Button>
+            <Button
+              isIconOnly
+              size="sm"
+              variant="light"
+              radius="full"
+              onPress={
+                user.seat ? () => onRemoveSeat(user) : () => onAssignSeat(user)
+              }
+            >
+              <Icon
+                className={clsx(
+                  "text-xl",
+                  user.seat ? "text-blue-600" : "text-emerald-600",
+                )}
+                icon={user.seat ? "game-icons:read" : "zondicons:add-solid"}
+              />
+            </Button>
+          </Tooltip>
+        </div>
+      ),
+    },
+    {
+      name: "",
+      uid: "actions",
+      renderCell: (coach) => (
+        <div className="flex justify-end">
+          <Tooltip content="Hantera tränare">
+            <Button
+              isIconOnly
+              size="sm"
+              color="warning"
+              variant="light"
+              onPress={() => onEdit(coach)}
+            >
+              <Icon icon="uil:edit" className="text-2xl text-rose-700" />
+            </Button>
+          </Tooltip>
         </div>
       ),
     },

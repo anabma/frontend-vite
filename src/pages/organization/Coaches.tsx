@@ -1,20 +1,11 @@
-import { useEffect, useState } from "react";
+import { useCallback } from "react";
 
+import useUserStore from "@/store/useUserStore";
+import { useApi } from "@/services/useApi";
 import Section from "@/components/layout/Section";
 import CoachTable from "@/components/organization/CoachTable";
-
-import CoursesCard from "@/components/CoachesInterface/CoursesCard";
-import TrainersCard from "@/components/CoachesInterface/TrainersCard";
-import { title } from "@/components/primitives";
-import useUserStore from "@/store/useUserStore";
-import { IOrganization, ITrainer } from "@/types";
-import { IInvitationCode } from "@/types/models/invitecode";
-import { ReadOneOrganizationResponse } from "@/types/responses";
-import SearchFilter from "@/components/CoachesInterface/SearchFilter";
-import CourseFilter from "@/components/CoachesInterface/CourseFilter";
-import SeatFilter from "@/components/CoachesInterface/SeatFilter";
-import TrainerCard from "@/components/CoachesInterface/TrainerCard";
-import { useApi } from "@/services/useApi";
+import CoachesCard from "@/components/organization/cards/CoachesCard";
+import SeatsCard from "@/components/organization/cards/SeatsCard";
 
 export default function Page() {
   const api = useApi();
@@ -22,62 +13,30 @@ export default function Page() {
   const orgId = user?.organizationId;
 
   // Get coaches
-  const { data: usersResponse } = api.users.useFilterUsers({
+  const {
+    data: usersResponse,
+    isLoading: isLoadingCoaches,
+    refetch: refetchCoaches,
+    isRefetching: isRefetchingCoaches,
+  } = api.users.useFilterUsers({
     organizationId: user?.organizationId,
     role: "USER",
   });
-
-  // Get seats
-  const { data: seatsResponse } = api.seats.useOrganizationSeats(orgId);
-
-  // Get invite codes
-  const { data: invitesResponse } =
-    api.organizations.useOrganizationInvites(orgId);
-
   const coaches = usersResponse?.data || [];
-  const invites = invitesResponse?.data || [];
-  const coachesAmount = usersResponse?.meta?.total || 0;
-  const invitesAmount = invitesResponse?.meta?.total || 0;
 
-  const [trainers, setTrainers] = useState<ITrainer[]>();
-  const [organizationData, setOrganizationData] = useState<IOrganization>();
-  const [inviteCodes, setInviteCodes] = useState<IInvitationCode[]>();
+  // // Old useState
+  // const [trainers, setTrainers] = useState<ITrainer[]>();
+  // const [organizationData, setOrganizationData] = useState<IOrganization>();
+  // const [inviteCodes, setInviteCodes] = useState<IInvitationCode[]>();
   // const [seatUserIds, setSeatUserIds] = useState<string[]>([]);
-  const [searchTerm, setSearchTerm] = useState<string>();
-  const [courseFilter, setCourseFilter] = useState<string>();
-  const [seatFilter, setSeatFilter] = useState<boolean | null>(null);
+  // const [searchTerm, setSearchTerm] = useState<string>();
+  // const [courseFilter, setCourseFilter] = useState<string>();
+  // const [seatFilter, setSeatFilter] = useState<boolean | null>(null);
 
-  // useEffect(() => {
-  //   const fetchInviteCodes = async () => {
-  //     try {
-  //       const response = await fetch(
-  //         `http://localhost:3000/organizations/${user?.organizationId}/invite`,
-  //         {
-  //           method: "GET",
-  //           headers: {
-  //             "Content-Type": "application/json",
-  //           },
-  //         }
-  //       );
-
-  //       if (response.ok) {
-  //         const { message } = await response.json();
-
-  //         setInviteCodes(message);
-  //       }
-  //     } catch (error) {
-  //       console.error("Error: ", error);
-  //     }
-  //   };
-
-  //   fetchInviteCodes();
-  // }, [user?.organizationId]);
-
-  // useEffect(() => {
-  //   if (organizationData) {
-  //     setSeatUserIds(organizationData.seats.map((seat) => seat.userId));
-  //   }
-  // }, [organizationData]);
+  const handleCoachChange = useCallback(() => {
+    console.log("Refreshing coaches list...");
+    refetchCoaches();
+  }, [refetchCoaches]);
 
   // const isFiltered = (trainer: ITrainer) => {
   //   if (searchTerm) {
@@ -101,22 +60,25 @@ export default function Page() {
   // };
 
   return (
-    <Section>
-      <div>
-        <h1>Våra tränare</h1>
-        <div className="flex gap-2 justify-center p-5">
-          <TrainersCard
-            invitedAmount={invitesAmount}
-            registeredAmount={coachesAmount}
-          />
-          {/* <CoursesCard
-            avaliableAmount={organization?.subscription?.seatLimit}
-            usedAmount={organization?.seats.length}
-          /> */}
-        </div>
-      </div>
+    <>
+      <Section>
+        <div>
+          <h1 className="mb-0">Våra tränare</h1>
+          <p className="mb-4 font-bold">{user?.organization?.name}</p>
 
-      <CoachTable coaches={coaches} />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 justify-center pb-6">
+            <CoachesCard />
+            <SeatsCard />
+          </div>
+        </div>
+      </Section>
+      <Section className="bg-branding3">
+        <CoachTable
+          coaches={coaches}
+          isLoading={isLoadingCoaches || isRefetchingCoaches}
+          onCoachChange={handleCoachChange}
+        />
+      </Section>
 
       {/* <div className="bg-green-300 p-5 flex justify-center overflow-scroll">
         <div className="grid grid-cols-7 gap-2 w-3/4">
@@ -144,6 +106,6 @@ export default function Page() {
             ))}
         </div>
       </div> */}
-    </Section>
+    </>
   );
 }

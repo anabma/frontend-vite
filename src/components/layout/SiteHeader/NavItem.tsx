@@ -9,14 +9,15 @@ import useUserStore from "@/store/useUserStore";
 
 interface NavItemProps {
   item: SiteHeaderNavItem;
+  bordered: boolean;
 }
 
-export default function NavItem({ item }: NavItemProps) {
+export default function NavItem({ item, bordered }: NavItemProps) {
   const { user } = useUserStore();
 
   // Handle dropdown variant
   if (item.variant === "dropdown" && item.children?.length) {
-    return <DropdownNavItem item={item} />;
+    return <DropdownNavItem item={item} bordered={bordered} />;
   }
 
   // Handle other variants
@@ -26,9 +27,9 @@ export default function NavItem({ item }: NavItemProps) {
         <Button
           as={Link}
           href={item.href}
-          radius="full"
-          variant="solid"
-          className="nav-item bg-white text-black"
+          radius="sm"
+          variant="bordered"
+          className="nav-item bg-white text-black border-1 border-branding1"
         >
           {item.label}
         </Button>
@@ -62,7 +63,7 @@ export default function NavItem({ item }: NavItemProps) {
         <Link
           className={clsx(
             linkStyles({ color: "foreground" }),
-            "data-[active=true]:text-primary data-[active=true]:font-medium"
+            "data-[active=true]:text-branding1 data-[active=true]:font-medium",
           )}
           color="foreground"
           href={item.href}

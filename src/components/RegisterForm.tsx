@@ -1,65 +1,149 @@
-import { Input, Form, Button } from "@heroui/react";
+import { useState, useEffect } from "react";
 import { useForm, SubmitHandler } from "react-hook-form";
-import { z } from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useLocation } from "react-router-dom";
+import { Input, Form, Button, Select, SelectItem } from "@heroui/react";
 
-type Inputs = z.infer<typeof formSchema>;
+import { IRegisterFormInput } from "@/types";
 
-const formSchema = z.object({
-  email: z.string(),
-  password: z.string(),
-  name: z.string(),
-});
+export default function RegisterForm() {
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [selectedSeats, setSelectedSeats] = useState<string>("175");
+  const { register, handleSubmit, reset, setValue } =
+    useForm<IRegisterFormInput>();
 
-export default function Login() {
-  const location = useLocation();
-  const email = location.state?.email;
+  useEffect(() => {
+    setValue("seats", Number(selectedSeats));
+  }, [selectedSeats, setValue]);
 
-  const {
-    register,
-    handleSubmit,
-    formState: {},
-  } = useForm<Inputs>({ resolver: zodResolver(formSchema) });
+  const onSubmit: SubmitHandler<IRegisterFormInput> = async (data) => {
+    try {
+      const response = await fetch("http://localhost:3000/register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          ...data,
+          seats: Number(data.seats),
+          phone: Number(data.phone),
+        }),
+      });
 
-  const onSubmit: SubmitHandler<Inputs> = (data) => {
-    console.log(data);
+      if (response.ok) {
+        const data = await response.json();
+
+        console.log(data);
+        reset();
+        setSubmitted(true);
+        setError(null);
+      } else {
+        setError("Registreringen misslyckades. Försök igen.");
+      }
+    } catch (error) {
+      setError(
+        "Något gick fel. Kontrollera din internetanslutning och försök igen."
+      );
+    }
   };
 
   return (
-    <div>
-      <Form
-        className="w-full justify-center items-center space-y-4"
-        onSubmit={handleSubmit(onSubmit)}
-      >
-        <Input
-          isRequired
-          className="w-72"
-          defaultValue=""
-          label="Name"
-          type="name"
-          {...register("name")}
-        />
-        <Input
-          isRequired
-          className="w-72"
-          defaultValue={email ? email : ""}
-          label="Email"
-          type="email"
-          {...register("email")}
-        />
-        <Input
-          isRequired
-          className="w-72"
-          defaultValue=""
-          label="Password"
-          type="password"
-          {...register("password")}
-        />
-        <Button className="w-72" color="danger" type="submit">
-          Register
-        </Button>
-      </Form>
+    <div className="p-6 border-small border-branding3 bg-white shadow-md shadow-stone-400">
+      {submitted ? (
+        <div className="flex flex-col items-center">
+          <h3 className="text-xl font-semibold text-green-700 mb-2">
+            Tack för din registrering!
+          </h3>
+          <p className="text-md text-gray-700">
+            Vi kontaktar dig inom kort för att bekräfta nästa steg.
+          </p>
+        </div>
+      ) : (
+        <Form onSubmit={handleSubmit(onSubmit)}>
+          <div className="flex flex-col gap-4 justify-center mb-10 w-full">
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Input
+                isRequired
+                labelPlacement="outside"
+                label="Förnamn"
+                placeholder="Enter your first name"
+                type="text"
+                {...register("firstName")}
+              />
+              <Input
+                isRequired
+                label="Efternamn"
+                labelPlacement="outside"
+                placeholder="Enter your last name"
+                type="text"
+                {...register("lastName")}
+              />
+            </div>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Input
+                isRequired
+                label="Email"
+                labelPlacement="outside"
+                placeholder="Enter your email"
+                type="email"
+                {...register("email")}
+              />
+              <Input
+                isRequired
+                label="Telefonnummer"
+                labelPlacement="outside"
+                placeholder="Enter your phone number"
+                type="tel"
+                {...register("phone")}
+              />
+            </div>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Input
+                isRequired
+                label="Förening"
+                labelPlacement="outside"
+                placeholder="Enter your association"
+                type="text"
+                {...register("association")}
+              />
+              <Select
+                isRequired
+                label="Välj antal kursplatser"
+                labelPlacement="outside"
+                selectedKeys={[selectedSeats]}
+                onSelectionChange={(keys) => {
+                  const value = Array.from(keys)[0].toString();
+
+                  setSelectedSeats(value);
+                  setValue("seats", Number(value));
+                }}
+              >
+                {["25", "50", "75", "100", "125", "150", "175"].map((num) => (
+                  <SelectItem key={num}>{num}</SelectItem>
+                ))}
+              </Select>
+            </div>
+          </div>
+          <div className="flex flex-col gap-2  items-center w-full ">
+            {error && (
+              <p className="text-red-600 font-medium text-center">{error}</p>
+            )}
+
+            <Button
+              type="button"
+              color="primary"
+              className="w-72 font-medium text-md"
+            >
+              Konto kopplat till Google
+            </Button>
+            <Button
+              type="submit"
+              className="w-72 bg-branding2 font-medium text-md"
+            >
+              Registrera
+            </Button>
+          </div>
+        </Form>
+      )}
     </div>
   );
 }

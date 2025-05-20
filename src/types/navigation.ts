@@ -6,15 +6,19 @@ export type NavItemVariant =
   | "welcome-user"
   | "dropdown";
 
-export type NavItemAlignment = "left" | "right";
-
 export interface SiteHeaderNavItem {
   label: string;
   href: string;
   variant?: NavItemVariant;
+  alignment?: "left" | "right";
   children?: SiteHeaderNavItem[];
-  alignment?: NavItemAlignment;
+  useUserName?: boolean;
+  showWhenLoggedIn?: boolean;
+  showWhenLoggedOut?: boolean;
   showOnMobile?: boolean;
+  roles?: string[];
+  includeDashboardLinks?: boolean;
+  bordered?: boolean;
 }
 
 export interface SiteSection {

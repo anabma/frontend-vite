@@ -4,8 +4,9 @@ export interface ITeam {
   id: string;
   year: number;
   gender: string;
-  organizationID: string;
+  organizationId: string;
   coaches: IUser[];
+  gameFormatId?: string | undefined;
   format?: GameFormat;
 }
 

@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 
 import Hero from "@/components/layout/Hero";
-import heroImage from "@/assets/images/emilio-garcia-AWdCgDDedH0-unsplash.jpg";
+// import heroImage from "@/assets/images/emilio-garcia-AWdCgDDedH0-unsplash.jpg";
 import Section from "@/components/layout/Section";
 import FreeMaterialCard from "@/components/FreeMaterialCard";
 import { IDocument } from "@/types";
+
 
 export default function Page() {
   const [document, setDocument] = useState<IDocument[]>([]);
@@ -22,7 +23,7 @@ export default function Page() {
         if (response.ok) {
           const data = await response.json();
 
-          setDocument(data);
+          setDocument(data.data);
         }
       } catch (error) {
         console.error("Error: ", error);
@@ -34,7 +35,7 @@ export default function Page() {
 
   return (
     <div>
-      <Hero
+      {/* <Hero
         dark
         top
         minHeight="md"
@@ -42,9 +43,9 @@ export default function Page() {
         className="bg-green-800 text-shadow-lg/50"
         overlay="bg-green-700/70"
         imageFilter="contrast(1.5) saturate(1.1)"
-      >
-        <Section className="flex flex-col items-start gap-4" maxWidth="2xl">
-          <h1>Gratis material</h1>
+      > */}
+        <Section className="flex flex-col items-start gap-4" maxWidth="3xl">
+          <h1 className="text-branding1">Gratis material</h1>
           <p>
             Lorem ipsum dolor, sit amet consectetur adipisicing elit. Molestiae
             voluptas nihil necessitatibus voluptate quidem porro ad tenetur
@@ -52,14 +53,15 @@ export default function Page() {
             molestias provident. Totam, explicabo.
           </p>
         </Section>
-      </Hero>
-      <Section className=" flex flex-col gap-4">
+      {/* </Hero> */}
+      <Section className="bg-branding3 flex flex-col gap-4">
         <ul className="flex flex-col gap-5">
           {document.map((doc) => (
             <li key={doc.id}>
               <FreeMaterialCard
                 title={doc.title}
                 description={doc.description}
+                imgURL={doc.imgURL}
                 fileURL={doc.fileURL}
                 id={doc.id}
               />

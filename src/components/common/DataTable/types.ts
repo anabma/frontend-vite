@@ -59,6 +59,7 @@ export interface DataTableProps<T extends Record<string, any>> {
   initialSortDescriptor?: SortDescriptor;
   initialRowsPerPage?: number;
   selectionMode?: "none" | "single" | "multiple";
+  dark?: boolean;
 
   // Optional UI elements
   title?: string;
@@ -76,6 +77,7 @@ export interface DataTableProps<T extends Record<string, any>> {
   onSelectionChange?: (keys: Selection) => void;
   isLoading?: boolean;
   selectionActions?: SelectionAction<T>[];
+  onRowClick?: (item: T) => void;
 }
 
 /**
@@ -100,6 +102,8 @@ export interface TableHeaderProps<T> {
   selectedItems: T[];
   totalItems: number;
   onClearSelection: () => void;
+  selectionMode?: "none" | "single" | "multiple";
+  dark?: boolean;
 }
 
 /**
@@ -114,6 +118,7 @@ export interface TablePaginationProps {
   itemCount: number;
   selectedKeys: Selection;
   selectionMode: "none" | "single" | "multiple";
+  dark?: boolean;
 }
 
 /**
@@ -152,6 +157,7 @@ export interface TableActions<T> {
   handleAdd: () => void;
   handleSelectionChange: (keys: Set<string>) => void;
   selectedItems: T[];
+  [key: string]: any;
 }
 
 /**

@@ -6,6 +6,7 @@ interface FeatureCardProps {
   children?: ReactNode;
   className?: string;
   title?: string;
+  subtitle?: string;
   textContent?: string;
   icon?: string;
   bg?: string;
@@ -19,10 +20,11 @@ export default function FeatureCard({
   children,
   className,
   title,
+  subtitle,
   textContent,
   icon,
   button,
-  bg = "bg-yellow-500",
+  bg,
 }: FeatureCardProps) {
   return (
     <div className={clsx("feature-card", bg, className)}>
@@ -32,6 +34,7 @@ export default function FeatureCard({
         <>
           {icon && <Icon icon={icon} />}
           {title && <div className="title">{title}</div>}
+          {subtitle && <div className="subtitle">{subtitle}</div>}
           {textContent && <div className="text-content">{textContent}</div>}
           {button && <div>{button.label}</div>}
         </>

@@ -66,10 +66,15 @@ export function createParameterizedQuery<
     // Transform parameters if needed
     const transformedParams = paramTransformer(params);
 
-    // Create query key
-    const queryKey = [queryKeyPrefix, transformedParams] as const;
+    // Extract special _path parameter if it exists
+    const pathParam = transformedParams._path;
 
-    // Build URL with parameters
+    delete transformedParams._path;
+
+    // Create query key
+    const queryKey = [queryKeyPrefix, params] as const;
+
+    // Build URL query parameters
     const searchParams = new URLSearchParams();
 
     Object.entries(transformedParams).forEach(([key, value]) => {
@@ -78,8 +83,13 @@ export function createParameterizedQuery<
       }
     });
 
+    // Build the endpoint URL
+    const baseResource = pathParam
+      ? `${resource}/${encodeURIComponent(String(pathParam))}`
+      : resource;
+
     const queryString = searchParams.toString();
-    const endpoint = queryString ? `${resource}?${queryString}` : resource;
+    const endpoint = queryString ? `${baseResource}?${queryString}` : baseResource;
 
     // Create query
     return useQuery<
@@ -206,6 +216,49 @@ export function createSingleParamQuery<
       enabled: isQueryEnabled,
       // Only use custom selector if provided
       select: select || undefined,
+      ...options,
+    });
+  };
+}
+
+/**
+ * Creates a hook for fetching data with multiple parameters and custom query key
+ */
+export function createQueryWithParams<
+  T,
+  TParams extends Record<string, any> = Record<string, any>,
+>({
+  queryKey,
+  queryFn,
+  enabled = () => true,
+}: {
+  queryKey: (params: TParams) => readonly unknown[];
+  queryFn: ({
+    queryKey,
+    signal,
+  }: {
+    queryKey: readonly unknown[];
+    signal?: AbortSignal;
+  }) => Promise<any>;
+  enabled?: (params: TParams) => boolean;
+}) {
+  return (
+    params: TParams,
+    options?: Omit<
+      UseQueryOptions<any, Error, any, readonly unknown[]>,
+      "queryKey" | "queryFn"
+    >,
+  ) => {
+    // Create the query key based on provided function
+    const finalQueryKey = queryKey(params);
+
+    // Determine if the query should run
+    const isQueryEnabled = enabled(params) && options?.enabled !== false;
+
+    return useQuery({
+      queryKey: finalQueryKey,
+      queryFn: ({ signal }) => queryFn({ queryKey: finalQueryKey, signal }),
+      enabled: isQueryEnabled,
       ...options,
     });
   };

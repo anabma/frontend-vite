@@ -16,37 +16,25 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: {
-          DEFAULT: "#7E2817",
-          // 50: "#EFF6FF",
-          // 100: "#DBEAFE",
-          // 200: "#BFDBFE",
-          // 300: "#93C5FD",
-          // 400: "#60A5FA",
-          500: "#7E2817", // Same as DEFAULT
-          // 600: "#2563EB",
-          // 700: "#1D4ED8",
-          // 800: "#1E40AF",
-          // 900: "#1E3A8A",
-          // 950: "#172554",
+        branding1: {
+          DEFAULT: "#4B1115",
+          500: "#4B1115", // Same as DEFAULT
         },
-      },
-    },
-    extend: {
-      colors: {
-        primary: {
-          DEFAULT: "#7E2817",
-          // 50: "#EFF6FF",
-          // 100: "#DBEAFE",
-          // 200: "#BFDBFE",
-          // 300: "#93C5FD",
-          // 400: "#60A5FA",
-          500: "#7E2817", // Same as DEFAULT
-          // 600: "#2563EB",
-          // 700: "#1D4ED8",
-          // 800: "#1E40AF",
-          // 900: "#1E3A8A",
-          // 950: "#172554",
+        branding2: {
+          DEFAULT: "#FBAE35",
+          500: "#FBAE35", // Same as DEFAULT
+        },
+        branding3: {
+          DEFAULT: "#711E23",
+          500: "#711E23", // Same as DEFAULT
+        },
+        branding4: {
+          DEFAULT: "#FFE4AA",
+          500: "#FFE4AA", // Same as DEFAULT
+        },
+        branding5: {
+          DEFAULT: "#FFF8EA",
+          500: "#FFF8EA", // Same as DEFAULT
         },
       },
     },

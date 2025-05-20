@@ -1,64 +1,42 @@
 import { Button } from "@heroui/react";
 import { useNavigate } from "react-router-dom";
 
+import { useApi } from "@/services/useApi";
 import useUserStore from "@/store/useUserStore";
 
 export default function SwitchUser() {
   const { setUser, clearUser } = useUserStore();
   const navigate = useNavigate();
-
-  const fetchUser = async (userType: string) => {
-    try {
-      const response = await fetch(`http://localhost:3000/test/${userType}`, {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-        },
-      });
-
-      if (response.ok) {
-        const { data } = await response.json();
-
-        return data;
-      }
-    } catch (error) {
-      console.error("Error: ", error);
-    }
-  };
+  const api = useApi();
 
   const handleSetUser = async (userType: string) => {
-    switch (userType) {
-      case "user":
-        const userData = await fetchUser("user");
+    try {
+      switch (userType) {
+        case "user":
+        case "admin":
+        case "superadmin": {
+          const response = await api.test.getTestUser(userType as any);
 
-        setUser(userData);
-        navigate("/dashboard");
+          if (response && response.data) {
+            setUser(response.data);
+            navigate(userType === "superadmin" ? "/superadmin" : "/dashboard");
+          }
 
-        break;
-      case "admin":
-        const adminData = await fetchUser("admin");
-
-        setUser(adminData);
-        navigate("/dashboard");
-
-        break;
-      case "superadmin":
-        const superAdminData = await fetchUser("superadmin");
-
-        setUser(superAdminData);
-        navigate("/superadmin");
-        break;
-      case "guest":
-      default:
-        clearUser();
-        navigate("/");
-        break;
+          console.log(response.data)
+          break;
+        }
+        default:
+          clearUser();
+          navigate("/");
+          break;
+      }
+    } catch (error) {
+      console.error(`Error fetching ${userType}:`, error);
     }
   };
 
   return (
     <div className="flex mb-4 gap-2 justify-center">
-      <Button onPress={() => handleSetUser("guest")}>guest</Button>
       <Button onPress={() => handleSetUser("user")}>user</Button>
       <Button onPress={() => handleSetUser("admin")}>admin</Button>
       <Button onPress={() => handleSetUser("superadmin")}>superadmin</Button>
