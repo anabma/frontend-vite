@@ -1,7 +1,7 @@
 services:
   frontend:
     image: registry.chasacademy.dev/chas-challenge-2025/group-7/frontend/vite:${DOCKER_TAG}
-    restart: no
+    restart: always
     networks:
       - traefik-public
     deploy:
