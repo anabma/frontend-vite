@@ -27,7 +27,7 @@ export default function Page() {
       <Section>
         <h1 className="mb-4">Föreningar</h1>
       </Section>
-      <Section className="bg-branding1">
+      <Section className="bg-branding3">
         <OrgTable orgs={orgs} />
         <CreateOrgModal
           isOpen={isCreateModalOpen}
