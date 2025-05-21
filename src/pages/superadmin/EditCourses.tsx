@@ -12,7 +12,7 @@ export default function Page() {
       <Section>
         <h1>Hantera kurser</h1>
       </Section>
-      <Section className="bg-branding1">
+      <Section className="bg-branding3">
         <CourseTable courses={courses} />
       </Section>
     </>
