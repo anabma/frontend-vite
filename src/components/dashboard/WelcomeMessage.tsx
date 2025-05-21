@@ -165,6 +165,13 @@ export default function WelcomeMessage() {
                 />
                 <div className="flex justify-end gap-2">
                   <Button
+                    className="border-medium border-branding3 bg-white"
+                    isDisabled={isSaving}
+                    onPress={() => setIsEditing(false)}
+                  >
+                    Avbryt
+                  </Button>
+                  <Button
                     color="success"
                     isLoading={isSaving}
                     isDisabled={isSaving}
@@ -172,17 +179,10 @@ export default function WelcomeMessage() {
                   >
                     Spara
                   </Button>
-                  <Button
-                    className="border-medium border-primary bg-white"
-                    isDisabled={isSaving}
-                    onPress={() => setIsEditing(false)}
-                  >
-                    Avbryt
-                  </Button>
                 </div>
               </div>
             ) : (
-              <div className="flex gap-2">
+              <div className="flex justify-between w-full">
                 <div className="welcome-message flex flex-col gap-3">
                   <Markdown remarkPlugins={[remarkGfm, breaks]}>
                     {introText}
@@ -197,7 +197,7 @@ export default function WelcomeMessage() {
                       setIsEditing(true);
                     }}
                   >
-                    <FaPen className="text-primary" />
+                    <FaPen className="text-branding3" />
                   </Button>
                 )}
               </div>
