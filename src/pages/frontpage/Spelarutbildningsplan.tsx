@@ -13,6 +13,7 @@ import { Icon } from "@iconify/react/dist/iconify.js";
 import FeatureCardGroup from "@/components/common/FeatureCardGroup";
 import FeatureCard from "@/components/common/FeatureCard";
 import { Button } from "@heroui/react";
+import { Link } from "react-router-dom";
 const lorem = new LoremIpsum();
 
 export default function Page() {
@@ -55,12 +56,12 @@ export default function Page() {
         className="bg-branding5"
         maxWidth="5xl">
         <div className="flex flex-col">
-          <h2 className="text-3xl text-branding3">En utbildningsstege från 3 mot 3 till 11 mot 11 </h2>
+          <h2 className="text-3xl text-branding3 text-center">En utbildningsstege från 3 mot 3 till 11 mot 11 </h2>
             <div className="flex flex-col gap-10 sm:flex-row">
               <div className="flex flex-col gap-6">
-                <h3 className="mt-6 text-4xl">
+                <div className="text-4xl mt-6">
                   <Icon className="place-self-center" icon="game-icons:stairs-goal"/>
-                </h3>
+                </div>
                 <p>
                   Vår utbildning följer spelarnas naturliga utveckling genom de olika spelformerna – från 5 mot 5 i unga år till 11 mot 11 innan seniorspel. 
                 </p>
@@ -71,11 +72,13 @@ export default function Page() {
                   Vi arbetar alltid med en långsiktig plan för spelarens utveckling som atlet, där vi säkerställer att både fotbollsmässiga och fysiska färdigheter byggs upp steg för steg. 
                 </p>
               </div>
-              <div className="flex flex-col gap-2 sm:mt-20">
-                <h3 className="text-2xl">
-                  <span className="text-branding3 text-3xl">Målet?<br></br></span> Spelare som är redo för seniorspel eller en elitsatsning 
-                </h3>
-                <p className="mb-3">
+              <div className="flex flex-col gap-5">
+                <div className="mt-6">
+                <h3 className="text-3xl text-branding3">Målet?</h3>
+                </div>
+                <p className="text-xl font-bold">Spelare som är redo för seniorspel eller en elitsatsning 
+                </p>
+                <p>
                   Genom vår metodik får föreningens spelare en stabil grund att stå på – oavsett om de vill ta klivet upp i seniorlaget eller satsa på en elitkarriär. 
                 </p>
                 <p>
@@ -93,7 +96,7 @@ export default function Page() {
           </h3>
           <p className="mb-6 font-medium">Spelaren står i centrum för 
             samtliga utbildningssteg och alla spelformer.</p>
-          <div className="flex flex-col md:flex-row md:gap-12 border border-amber-400 rounded-lg p-8 shadow-lg shadow-amber-400/70">
+          <div className="flex flex-col md:flex-row md:gap-12 rounded-lg p-8 border-small border-branding2 shadow-md shadow-stone-400 ">
             <div className="flex flex-col gap-5">
               <p>Första åren är helt fokuserade på att bygga 
                 en stark <span className="text-branding1 font-semibold">teknisk plattform</span> som ligger till grund för all fotboll.</p>
@@ -110,18 +113,14 @@ export default function Page() {
       <Section
         maxWidth="4xl">
         <div className="flex flex-col gap-3">
-          <h3 className="text-branding1 mb-2">Från markeringsspel till lagdelar – stegvis utveckling av spelförståelse </h3>
+          <h3 className="text-branding1 mb-2 text-center">Från markeringsspel till lagdelar – stegvis utveckling av spelförståelse </h3>
           <div className="flex flex-col sm:flex-row sm:gap-10">
-          {/* <div className="flex items-center text-center"> */}
             <p className="flex flex-col items-center text-center gap-3 font-medium mb-4 sm:mb-0">
             <Icon className="text-4xl text-branding3" icon="uis:process"/>
               För att unga spelare ska gå från markeringsspel i små spelformer till att arbeta med lagdelar i större spelformationer krävs en metodisk progression.</p>
-          {/* </div> */}
-          {/* <div className="flex items-center text-center"> */}
             <p className="flex flex-col items-center text-center gap-3 font-medium">
             <Icon className="text-4xl text-branding3" icon="fluent:people-team-16-regular"/>
               Genom denna stegvisa utveckling lär sig spelarna att först hantera sin individuella roll, sedan samarbeta i mindre enheter och slutligen förstå helheten i ett organiserat lagspel.</p>
-          {/* </div> */}
         </div>
         </div>
         </Section>
@@ -205,8 +204,11 @@ export default function Page() {
               <p>Vi har verktygen och erfarenheten för att hjälpa er.  Vi ser fram emot att diskutera hur vi kan anpassa detta efter just er förening.  
               Låt oss ta nästa steg tillsammans! </p>
               <div>
-              <Button 
-                className="bg-branding2">Kom igång</Button>
+              <Link to="/onboarding">
+                <Button 
+                  className="bg-branding2">Kom igång
+                </Button>
+              </Link>
               </div>
           </div>
         </Section>

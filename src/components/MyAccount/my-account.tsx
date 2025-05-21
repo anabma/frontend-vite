@@ -95,7 +95,7 @@ export default function MyAccount() {
                   <img
                     src={avatar}
                     alt={`Avatar ${index}`}
-                    className="w-20 h-20 rounded-full cursor-pointer hover:ring-2 hover:ring-red-800"
+                    className="w-28 h-28 rounded-full cursor-pointer hover:ring-2 hover:ring-red-800"
                   />
                 </button>
                 {avatar === user?.organization?.profile.logo && (
