@@ -1,5 +1,3 @@
-import { useEffect, useState } from "react";
-
 import CourseCard from "../CourseCard";
 
 import useUserStore from "@/store/useUserStore";
@@ -11,7 +9,7 @@ export default function MyCourses() {
   const myCoursesPClassNames = "text-white mb-3";
   const api = useApi();
   const { data, isLoading } = api.users.useById(user!.id);
-  const userCourses = data!.data.courses;
+  const userCourses = data ? data!.data.courses : [];
   const userIsTrueAndHasCourses = user && userCourses!.length > 0;
 
   return (

@@ -36,15 +36,9 @@ export default function MyAccount() {
     });
   };
 
-  const profileImageSrc =
-    user?.profileImage || user?.organization?.profile?.logo || DefaultLogo;
+  const profileImageSrc = user?.profileImage || DefaultLogo;
 
   let avatarOptions = [...avatars];
-
-  // Only add organization logo if it exists and user has an organization
-  if (user?.organization?.profile?.logo) {
-    avatarOptions = [user.organization.profile.logo, ...avatarOptions];
-  }
 
   return (
     <div className="flex flex-col gap-4 md:flex-row">
@@ -80,33 +74,37 @@ export default function MyAccount() {
           type="email"
         />
         <p className="font-semibold">Inloggning</p>
-        <Button className="bg-blue-500 text-white">
+        <Button>
           <img src="/g_logo.svg" alt="Google logo" className="w-6" />
           Konto kopplat till Google
         </Button>
-        <Button className="bg-green-600 text-white">Gå till Learnifier</Button>
+        <Button>Gå till Learnifier</Button>
       </div>
       <GeneralModal ref={modalRef} title="Välj en profilbild">
-        {() => (
-          <div className="flex flex-wrap gap-4 justify-center p-4">
-            {avatarOptions.map((avatar, index) => (
-              <div key={index} className="flex flex-col items-center">
-                <button onClick={() => handleAvatarSelect(avatar)}>
-                  <img
-                    src={avatar}
-                    alt={`Avatar ${index}`}
-                    className="w-20 h-20 rounded-full cursor-pointer hover:ring-2 hover:ring-red-800"
-                  />
-                </button>
-                {avatar === user?.organization?.profile.logo && (
-                  <span className="text-xs text-gray-500">
-                    Föreningens logga
-                  </span>
-                )}
-              </div>
-            ))}
+        {() => 
+          <div className="flex flex-col items-center">
+            <div className="flex flex-wrap gap-4 justify-center p-4">
+              {avatarOptions.map((avatar, index) => (
+                <div key={index} className="flex flex-col items-center">
+                  <button onClick={() => handleAvatarSelect(avatar)}>
+                    <img
+                      src={avatar}
+                      alt={`Avatar ${index}`}
+                      className="w-20 h-20 rounded-full cursor-pointer hover:ring-2 hover:ring-red-800"
+                    />
+                  </button>
+                </div>
+              ))}
+            </div>
+            <Button
+              onPress={() => handleAvatarSelect(DefaultLogo)}
+              className="w-8"
+              color="danger"
+            >
+              Ta bort bild
+            </Button>
           </div>
-        )}
+        }
       </GeneralModal>
     </div>
   );
