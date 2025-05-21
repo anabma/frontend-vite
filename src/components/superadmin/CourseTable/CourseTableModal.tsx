@@ -117,7 +117,7 @@ export default function CourseTableModal({
               </div>
 
               <div className="flex gap-2 justify-end">
-                <Button size="sm" color="primary" onPress={handleSave}>
+                <Button size="sm" color="success" onPress={handleSave}>
                   {isEditMode ? "Spara" : "Skapa"}
                 </Button>
               </div>

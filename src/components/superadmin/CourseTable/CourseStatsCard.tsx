@@ -49,12 +49,12 @@ export default function CourseStatsCard({
 
   if (isLoadingUsers || isLoadingOrgs) {
     return (
-      <Card className="bg-yellow-400">
+      <Card>
         <CardBody>
           <div className="relative">
             <h3 className="text-lg font-semibold mb-4">Statistik</h3>
             <div className="grid grid-cols-2 gap-4">
-              <div className="bg-branding3 p-4 rounded-lg">
+              <div className="border border-branding1 p-4 rounded-lg">
                 <p className="text-sm text-white">Laddar...</p>
               </div>
             </div>
@@ -66,12 +66,12 @@ export default function CourseStatsCard({
 
   if (usersError || orgsError) {
     return (
-      <Card className="bg-yellow-400">
+      <Card>
         <CardBody>
           <div className="relative">
             <h3 className="text-lg font-semibold mb-4">Statistik</h3>
             <div className="grid grid-cols-2 gap-4">
-              <div className="bg-branding3 p-4 rounded-lg">
+              <div className="border border-branding1 p-4 rounded-lg">
                 <p className="text-sm text-white">Kunde inte ladda statistik</p>
               </div>
             </div>
@@ -82,27 +82,31 @@ export default function CourseStatsCard({
   }
 
   return (
-    <Card className="bg-yellow-400">
+    <Card className="bg-white border border-branding1">
       <CardBody>
         <div className="relative">
-          <h3 className="text-lg font-semibold mb-4">Statistik</h3>
+          <h3 className="text-lg font-semibold mb-4 text-branding1">
+            Statistik
+          </h3>
           <div className="grid grid-cols-2 gap-4">
-            <div className="bg-branding3 p-4 rounded-lg">
-              <p className="text-sm text-white">Tilldelade användare</p>
-              <p className="text-2xl font-semibold text-white">
+            <div className="bg-branding3/10 p-4 rounded-lg">
+              <p className="text-sm text-branding3">Tilldelade användare</p>
+              <p className="text-2xl font-semibold text-branding1">
                 {assignedUsers}
               </p>
             </div>
-            <div className="bg-branding3 p-4 rounded-lg">
-              <p className="text-sm text-white">Används av föreningar</p>
-              <p className="text-2xl font-semibold text-white">{orgCount}</p>
+            <div className="bg-branding3/10 p-4 rounded-lg">
+              <p className="text-sm text-branding3">Används av föreningar</p>
+              <p className="text-2xl font-semibold text-branding1">
+                {orgCount}
+              </p>
             </div>
           </div>
           <Button
             isIconOnly
             aria-label="Stäng"
             variant="light"
-            className="absolute top-0 right-0"
+            className="absolute top-0 right-0 text-branding3"
             onPress={onClose}
           >
             ✕

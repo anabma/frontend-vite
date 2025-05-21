@@ -23,14 +23,18 @@ export default function Page() {
   const orgs = orgsResponse?.data || [];
 
   return (
-    <Section>
-      <h1 className="mb-4">Föreningar</h1>
-      <OrgTable orgs={orgs} />
-      <CreateOrgModal
-        isOpen={isCreateModalOpen}
-        onClose={() => setIsCreateModalOpen(false)}
-        onSuccess={() => refetch()}
-      />
-    </Section>
+    <>
+      <Section>
+        <h1 className="mb-4">Föreningar</h1>
+      </Section>
+      <Section className="bg-branding1">
+        <OrgTable orgs={orgs} />
+        <CreateOrgModal
+          isOpen={isCreateModalOpen}
+          onClose={() => setIsCreateModalOpen(false)}
+          onSuccess={() => refetch()}
+        />
+      </Section>
+    </>
   );
 }

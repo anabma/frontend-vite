@@ -8,9 +8,13 @@ export default function Page() {
   const courses = courseResponse?.data || [];
 
   return (
-    <Section>
-      <h1>Hantera kurser</h1>
-      <CourseTable courses={courses} />
-    </Section>
+    <>
+      <Section>
+        <h1>Hantera kurser</h1>
+      </Section>
+      <Section className="bg-branding1">
+        <CourseTable courses={courses} />
+      </Section>
+    </>
   );
 }
