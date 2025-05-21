@@ -4,8 +4,10 @@ import {
   ModalContent,
   ModalHeader,
   ModalBody,
+  Tooltip,
 } from "@heroui/react";
 import { MdLogin } from "react-icons/md";
+import { Icon } from "@iconify/react";
 import { useState } from "react";
 
 import { Column } from "@/components/common/DataTable";
@@ -18,8 +20,8 @@ function UserCountCell({ orgId }: { orgId: string }) {
   const { data: usersData } = api.organizations.useOrganizationUsers(orgId);
   return (
     <div className="flex items-center gap-2">
-      <span>{usersData?.data?.length || 0}</span>
       <img src={logo} alt="Users" className="w-4 h-4" />
+      <span>{usersData?.data?.length || 0}</span>
     </div>
   );
 }
@@ -79,18 +81,23 @@ export function createOrgTableColumns(
       ),
     },
     {
-      name: "Visa Förening",
+      name: "",
       uid: "view",
       renderCell: (org) => (
         <div className="flex justify-end">
-          <Button
-            size="sm"
-            color="primary"
-            variant="light"
-            onPress={() => onEdit(org)}
-          >
-            Info
-          </Button>
+          <Tooltip content="Visa föreningsinfo">
+            <Button
+              isIconOnly
+              size="sm"
+              variant="light"
+              onPress={() => onEdit(org)}
+            >
+              <Icon
+                icon="heroicons:information-circle"
+                className="text-2xl text-branding1"
+              />
+            </Button>
+          </Tooltip>
         </div>
       ),
     },
