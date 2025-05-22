@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { useRoutes } from "react-router-dom";
-import { useEffect } from "react";
 
 import useUserStore from "./store/useUserStore";
 
@@ -8,8 +7,6 @@ import { routes } from "@/routes";
 
 function App() {
   const { setUser } = useUserStore();
-
-
 
   useEffect(() => {
     const getUserDetails = async () => {
