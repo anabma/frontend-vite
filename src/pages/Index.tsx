@@ -103,7 +103,7 @@ export default function IndexPage() {
             // }
           />
           <FeatureCard
-            className="shadow-md shadow-stone-400 text-branding3 border-small border-branding2 bg-branding5 w-72 sm:w-80 md:w-full  justify-self-center"
+            className="shadow-md shadow-stone-300 text-branding3 border-small border-branding3 bg-branding5 w-72 sm:w-80 md:w-full  justify-self-center"
             title="TYDLIGA STEG"
             icon="fluent:text-word-count-20-regular"
             // textContent={
@@ -114,7 +114,7 @@ export default function IndexPage() {
             // }
           />
           <FeatureCard
-            className="shadow-md shadow-stone-400 text-branding3 border-small border-branding2 bg-branding5 w-72 sm:w-80 md:w-full justify-self-center"
+            className="shadow-md shadow-stone-300 text-branding3 border-small border-branding3 bg-branding5 w-72 sm:w-80 md:w-full justify-self-center"
             title="INDIVIDUELLA UTVECKLINGSMÅL"
             icon="game-icons:goal-keeper"
             // textContent={
