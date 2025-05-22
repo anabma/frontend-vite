@@ -21,13 +21,19 @@ export default function Page() {
   
   return (
     <>
-      <Section classes={{innerContainer: "flex flex-col md:flex-row gap-10" }}
+      <Section classes={{innerContainer: "" }}
         maxWidth="5xl">
-        <div className="flex flex-col">
           <h1 className="text-branding1">
-            Vår filosofi
+            Vår Spelarutbildningsplan
+            {/* Vår filosofi */}
             {/* {config ? backendHelper(config.spelarutbildningsplan.sections, "main")?.title : "Vår Spelarutbildningsplan"} */}
           </h1>
+          <div className="flex flex-col md:flex-row gap-10">
+        
+          
+        <div className="flex flex-col">
+          
+          <h3 className="text-branding3 mt-10">Vår filosofi</h3>
           <div className="flex flex-col gap-10">
             <p>
               Vi hjälper föreningar att ge barn och ungdomar den fotbollsutbildning de efterfrågar – mer fotboll, fler utmaningar och en tydlig utvecklingsväg.
@@ -50,6 +56,7 @@ export default function Page() {
         <img 
           className="rounded-lg"
           src={firstSectionImage} alt="team" />
+        </div>
         </div>
       </Section>
       <Section classes={{innerContainer: "flex flex-col"}}

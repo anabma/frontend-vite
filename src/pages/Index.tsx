@@ -92,7 +92,7 @@ export default function IndexPage() {
         </p>
         <FeatureCardGroup className="flex flex-col ">
           <FeatureCard
-            className="shadow-md shadow-stone-400 text-branding3 border-small border-branding2 bg-branding5 w-72 sm:w-80 md:w-full justify-self-center"
+            className="shadow-md shadow-stone-300 text-branding3 border-small border-branding3 bg-branding5 w-72 sm:w-80 md:w-full justify-self-center"
             title="STRUKTURERADE TRÄNINGSPROGRAM"
             icon="carbon:soccer"
             // textContent={
