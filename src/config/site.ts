@@ -14,7 +14,7 @@ export const siteConfig = {
       { label: "Kom igång", href: "/onboarding" },
       {
         label: "Logga in",
-        href: "/login",
+        href: "http://localhost:3000/auth/google",
         variant: "button",
         showWhenLoggedOut: true,
       },
