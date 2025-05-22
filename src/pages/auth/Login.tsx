@@ -29,9 +29,7 @@ export default function Page() {
     );
   }
 
-  // const openOauth = () => {
-  //   window.open("http://localhost:3000/auth/google");
-  // }
+
 
   return (
     <Section>
