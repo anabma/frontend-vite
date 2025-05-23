@@ -53,7 +53,7 @@ export default function Page() {
             <p>
               Registrera din förening{" "}
               <a
-                href="/register"
+                href={`${import.meta.env.VITE_API_URL}/auth/google`}
                 className="text-branding3 font-semibold underline"
               >
                 HÄR
@@ -70,7 +70,7 @@ export default function Page() {
             <p className=" font-medium italic">Vill du komma igång direkt?</p>
             <Button
               className="mt-2 bg-branding3 text-white font-semibold text-xs w-fit"
-              href="/register"
+              href={`${import.meta.env.VITE_API_URL}/auth/google`}
               as="a"
             >
               Registrera din förening här
@@ -106,7 +106,7 @@ export default function Page() {
           </p>
           <Button
             className="bg-branding3 text-white font-semibold px-6 py-3 text-sm sm:text-base rounded-lg shadow-md hover:brightness-110 transition"
-            href="/register"
+            href={`${import.meta.env.VITE_API_URL}/auth/google`}
             as="a"
           >
             Registrera din förening nu

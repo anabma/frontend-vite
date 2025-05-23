@@ -41,7 +41,7 @@ export default function Page() {
       <Section className="bg-branding3 p-6">
         <div className="flex flex-row items-center gap-3 mb-3">
           <FaPencilAlt className="text-white w-5 h-5" />
-          <h3 className="text-2xl text-white ">Registrera din förening här</h3>
+          <h3 className="text-2xl text-white">Registrera din förening här</h3>
         </div>
         <RegisterForm />
       </Section>

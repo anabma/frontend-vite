@@ -17,11 +17,10 @@ export default function AddCoachToCourseModal({
   const { user: currentUser } = useUserStore();
   const organizationId = currentUser?.organizationId;
 
-  // Get all coaches (users) from the same organization
+  // Get all users from the same organization
   const { data: usersResponse, isLoading: isLoadingUsers } =
     api.users.useFilterUsers({
       organizationId,
-      role: "USER",
     });
 
   // Get mutation for assigning a user to a course
@@ -49,7 +48,7 @@ export default function AddCoachToCourseModal({
             console.error("Error assigning coach to course:", err);
             reject(err);
           },
-        },
+        }
       );
     });
   };
@@ -60,7 +59,7 @@ export default function AddCoachToCourseModal({
       // Must have a seat to access courses
       user.seat &&
       // Must not already be assigned to this course
-      !user.courses?.some((userCourse) => userCourse.id === course.id),
+      !user.courses?.some((userCourse) => userCourse.id === course.id)
   );
 
   return (
