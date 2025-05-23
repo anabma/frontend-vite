@@ -64,7 +64,7 @@ export const siteConfig = {
       { label: "Frågor & Svar", href: "/faq" },
       { label: "Kom igång", href: "/onboarding" },
       { label: "Dashboard", href: "/dashboard", roles: ["USER", "ADMIN"], showWhenLoggedIn: true },
-      { label: "Logga in", href: "/login", showWhenLoggedOut: true },
+      { label: "Logga in", href: `${import.meta.env.VITE_API_URL}/auth/google`, showWhenLoggedOut: true },
       {
         label: "Logga ut",
         href: "/logout",

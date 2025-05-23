@@ -8,6 +8,7 @@ import DefaultLayout from "@/layouts/DefaultLayout";
 import DashboardLayout from "@/layouts/DashboardLayout";
 import Dashboard from "@/pages/dashboard";
 import Logout from "@/pages/auth/Logout";
+import Register from "@/pages/auth/Register";
 import PageNotFound from "@/pages/PageNotFound";
 
 export const routes = [
@@ -27,5 +28,6 @@ export const routes = [
     ],
   },
   { path: "/logout", element: <Logout /> },
+  { path: "/register", element: <Register /> },
   { path: "*", element: <PageNotFound /> },
 ];
