@@ -77,54 +77,67 @@ export default function PaymentsList() {
   }, [page, payments]);
 
   return (
-    <Table
-      aria-label="Example table with client side pagination"
-      bottomContent={
-        <div className="flex w-full justify-center">
-          <Pagination
-            isCompact
-            showControls
-            showShadow
-            color="success"
-            page={page}
-            total={pages}
-            onChange={(page) => setPage(page)}
-          />
-        </div>
-      }
-      className="hidden md:flex"
-    >
-      <TableHeader>
-        <TableColumn className="bg-white border-b-2">Datum</TableColumn>
-        <TableColumn className="bg-white border-b-2">Beskrivning</TableColumn>
-        <TableColumn className="bg-white border-b-2">Summa</TableColumn>
-        <TableColumn className="bg-white border-b-2">Status</TableColumn>
-        <TableColumn className="bg-white border-b-2">Fakturor</TableColumn>
-      </TableHeader>
-      <TableBody items={items}>
-        {(item) => (
-          <TableRow key={item.key}>
-            <TableCell>{item.date}</TableCell>
-            <TableCell>{item.description}</TableCell>
-            <TableCell>{item.sum}</TableCell>
-            <TableCell>
-              <Chip
-                className="capitalize border-none p-0"
-                color={item.status === "Betalad" ? "success" : "danger"}
-                size="md"
-                variant="dot"
-              >
-                {item.status}
-              </Chip>
-            </TableCell>
-            <TableCell>
-              <Button className="bg-yellow-400 font-semibold rounded-small h-9">
-                {item.invoice}
-              </Button>
-            </TableCell>
-          </TableRow>
-        )}
-      </TableBody>
-    </Table>
+    <div className="flex flex-col gap-4 hidden md:flex">
+      <Table
+        aria-label="Example table with client side pagination"
+        // bottomContent={
+        //   <div className="flex w-full justify-center">
+        //     <Pagination
+        //       isCompact
+        //       showControls
+        //       showShadow
+        //       color="success"
+        //       page={page}
+        //       total={pages}
+        //       onChange={(page) => setPage(page)}
+        //     />
+        //   </div>
+        // }
+        className=""
+      >
+        <TableHeader>
+          <TableColumn className="bg-white border-b-2">Datum</TableColumn>
+          <TableColumn className="bg-white border-b-2">Beskrivning</TableColumn>
+          <TableColumn className="bg-white border-b-2">Summa</TableColumn>
+          <TableColumn className="bg-white border-b-2">Status</TableColumn>
+          <TableColumn className="bg-white border-b-2">Fakturor</TableColumn>
+        </TableHeader>
+        <TableBody items={items}>
+          {(item) => (
+            <TableRow key={item.key}>
+              <TableCell>{item.date}</TableCell>
+              <TableCell>{item.description}</TableCell>
+              <TableCell>{item.sum}</TableCell>
+              <TableCell>
+                <Chip
+                  className="capitalize border-none p-0"
+                  color={item.status === "Betalad" ? "success" : "danger"}
+                  size="md"
+                  variant="dot"
+                >
+                  {item.status}
+                </Chip>
+              </TableCell>
+              <TableCell>
+                <Button className="bg-yellow-400 font-semibold rounded-small h-9">
+                  {item.invoice}
+                </Button>
+              </TableCell>
+            </TableRow>
+          )}
+        </TableBody>
+      </Table>
+      <div className="flex w-full p-2">
+        <Pagination
+          // isCompact
+          showControls
+          showShadow
+          color="warning"
+          page={page}
+          total={pages}
+          onChange={(page) => setPage(page)}
+        />
+      </div>
+    </div>
   );
 }

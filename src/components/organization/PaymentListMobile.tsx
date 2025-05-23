@@ -66,8 +66,8 @@ export default function PaymentsListMobile() {
   }, [page, payments]);
 
   return (
-    <>
-      <Card className="flex md:hidden p-2">
+    <div className="flex flex-col gap-4 md:hidden">
+      <Card className="flex p-2">
         {items.map((payment) => (
           <CardBody
             key={payment.key}
@@ -98,7 +98,7 @@ export default function PaymentsListMobile() {
             </div>
           </CardBody>
         ))}
-        <div className="flex w-full justify-center mt-4">
+        {/* <div className="flex w-full justify-center mt-4">
           <Pagination
             isCompact
             showControls
@@ -108,8 +108,19 @@ export default function PaymentsListMobile() {
             total={pages}
             onChange={(page) => setPage(page)}
           />
-        </div>
+        </div> */}
       </Card>
-    </>
+      <div className="flex w-full p-2">
+        <Pagination
+          // isCompact
+          showControls
+          showShadow
+          color="warning"
+          page={page}
+          total={pages}
+          onChange={(page) => setPage(page)}
+        />
+      </div>
+    </div>
   );
 }

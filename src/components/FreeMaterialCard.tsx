@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { Button, Card } from "@heroui/react";
+import { Button, Card, Link } from "@heroui/react";
 
 import { GeneralModalRef } from "./common/Modal";
 import FreeMaterialModal from "./FreeMaterialModal";
@@ -42,7 +42,7 @@ export default function FreeMaterialCard({
         </div>
 
         <div className="flex flex-row justify-between">
-          <a href={`${import.meta.env.VITE_API_URL}/${fileURL}`}>
+          <Link href={`${import.meta.env.VITE_API_URL}/${fileURL}`}>
             <Button
               isIconOnly
               color="success"
@@ -55,7 +55,7 @@ export default function FreeMaterialCard({
                 className="w-6"
               />
             </Button>
-          </a>
+          </Link>
 
           <div className="flex gap-2 w-44 md:w-64">
             <Button className="bg-yellow-500 w-full" onPress={openModal}>

@@ -1,4 +1,4 @@
-import { Button } from "@heroui/react";
+import { Button, Link } from "@heroui/react";
 
 import GeneralModal, { GeneralModalRef } from "./common/Modal";
 
@@ -27,7 +27,9 @@ export default function FreeMaterialModal({ modalRef, document }: Props) {
                 alt={document.title}
                 className="rounded-lg object-cover w-full max-h-64"
               />
-              <a href={`${import.meta.env.VITE_API_URL}/${document.fileURL}`}>
+              <Link
+                href={`${import.meta.env.VITE_API_URL}/${document.fileURL}`}
+              >
                 <Button
                   isIconOnly
                   color="success"
@@ -40,7 +42,7 @@ export default function FreeMaterialModal({ modalRef, document }: Props) {
                     className="w-6"
                   />
                 </Button>
-              </a>
+              </Link>
             </div>
           </div>
         );
