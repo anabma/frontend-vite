@@ -14,7 +14,7 @@ export const siteConfig = {
       { label: "Kom igång", href: "/onboarding" },
       {
         label: "Logga in",
-        href: "http://localhost:3000/auth/google",
+        href: `${import.meta.env.VITE_API_URL}/auth/google`,
         variant: "button",
         showWhenLoggedOut: true,
       },

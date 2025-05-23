@@ -24,7 +24,7 @@ export default function IndexPage() {
 
   const fetchBackEndConfig = async () => {
     try {
-      const response = await fetch(`http://localhost:3000/pages/config`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/pages/config`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",

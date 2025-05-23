@@ -39,7 +39,7 @@ export default function Page() {
 
       try {
         const res = await fetch(
-          `http://localhost:3000/prices/monthly/${totalSeats}`
+          `${import.meta.env.VITE_API_URL}/prices/monthly/${totalSeats}`
         );
         const { data } = await res.json();
         setTotalMonthlyRevenue(Number(data));

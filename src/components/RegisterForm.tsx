@@ -17,10 +17,11 @@ export default function RegisterForm() {
   useEffect(() => {
     setValue("seats", Number(selectedSeats));
   }, [selectedSeats, setValue]);
+  const apiUrl = import.meta.env.VITE_API_URL;
 
   const onSubmit: SubmitHandler<IRegisterFormInput> = async (data) => {
     try {
-      const response = await fetch("http://localhost:3000/register", {
+      const response = await fetch(`${apiUrl}/register`, {
         method: "POST",
         credentials: "include",
         headers: {

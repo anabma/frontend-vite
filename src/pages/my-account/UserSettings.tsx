@@ -13,7 +13,7 @@ export default function Page() {
 
   const getUserDetails = async () => {
     try {
-      const response = await fetch(`http://localhost:3000/auth/current/log`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/auth/current/log`, {
         method: "GET",
         credentials: "include",
         headers: {
@@ -34,7 +34,7 @@ export default function Page() {
     const target = e.target as HTMLButtonElement;
     const role = target.value;
 
-    const request = await fetch(`http://localhost:3000/users/`, {
+    const request = await fetch(`${import.meta.env.VITE_API_URL}/users/`, {
       method: "PUT",
       credentials: "include",
       headers: {
