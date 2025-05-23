@@ -76,7 +76,11 @@ export default function DocumentCard({
           </div>
           <div className="md:w-64 h-44 md:h-auto min-h-28 mt-6 md:mt-0">
             <img
-              src={`${import.meta.env.VITE_API_URL}/${imgURL}` || defaultImage}
+              src={
+                imgURL
+                  ? `${import.meta.env.VITE_API_URL}/${imgURL}`
+                  : defaultImage
+              }
               alt={title}
               className="rounded-lg object-cover w-full h-40"
             />

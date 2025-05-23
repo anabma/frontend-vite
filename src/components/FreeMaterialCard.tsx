@@ -1,7 +1,10 @@
-import { useState } from "react";
-import { Button, Accordion, AccordionItem } from "@heroui/react";
+import { useRef } from "react";
+import { Button, Card } from "@heroui/react";
 
-import defaultImage from "@/assets/images/fotball.jpg";
+import { GeneralModalRef } from "./common/Modal";
+import FreeMaterialModal from "./FreeMaterialModal";
+
+import defaultImage from "@/assets/images/tobias-flyckt-5yNJx9NO3Yc-unsplash.jpg";
 import { IDocument } from "@/types";
 
 export default function FreeMaterialCard({
@@ -11,58 +14,60 @@ export default function FreeMaterialCard({
   fileURL,
   imgURL,
 }: IDocument) {
-  const [isOpen, setIsOpen] = useState(false);
+  const modalRef = useRef<GeneralModalRef>(null);
 
-  const handleToggle = () => {
-    setIsOpen((prev) => !prev);
+  const openModal = () => {
+    modalRef.current?.open();
   };
 
   return (
-    <Accordion variant="splitted" className="flex flex-col gap-3">
-      <AccordionItem
-        key={id}
-        aria-label={`Visa material för ${title}`}
-        classNames={{
-          indicator: "text-branding3 text-2xl sm:text-4xl",
-        }}
-        className="bg-white flex-row items-center justify-between hover:brightness-95 transition-colors duration-1000"
-        title={
-          <div className="flex flex-row justify-between items-center text-branding1">
-            <div className="flex flex-row items sm:h-40">
-              <img
-                // src={imgURL || defaultImage} //När ladda upp bild fungerar på hantera gratismaterial
-                src={defaultImage}
-                alt="Dokumentbild"
-                className="hidden sm:flex mr-4 w-auto h-auto flex-shrink-0 rounded-lg"
-              />
-              <div className="flex flex-col gap-3">
-                <h4 className="text-xl sm:text-3xl ">{title}</h4>
-                <p
-                  className={`text-sm sm:text-base text-branding1 font-light transition-all duration-300 ${
-                    isOpen ? "line-clamp-none" : "line-clamp-2"
-                  }`}
-                >
-                  {description}
-                </p>
-              </div>
-            </div>
+    <>
+      <Card key={id} className="p-6 gap-2">
+        <div className="flex flex-col md:flex-row justify-between">
+          <div className="flex-1">
+            <h5>{title}</h5>
+            <p className="line-clamp-5">{description}</p>
           </div>
-        }
-        onPress={handleToggle}
-      >
-        <div className="flex flex-col items-end sm:gap-4">
-          <a href={fileURL}>
-            <Button className="h-8 bg-branding2 mb-2 sm:w-32 sm:h-10">
-              <p className="hidden sm:flex font-semibold">Ladda ner</p>
+          <div className="md:w-64 h-44 md:h-auto min-h-28 mt-6 md:mt-0">
+            <img
+              src={
+                imgURL
+                  ? `${import.meta.env.VITE_API_URL}/${imgURL}`
+                  : defaultImage
+              }
+              alt={title}
+              className="rounded-lg object-cover w-full h-40"
+            />
+          </div>
+        </div>
+
+        <div className="flex flex-row justify-between">
+          <a href={`${import.meta.env.VITE_API_URL}/${fileURL}`}>
+            <Button
+              isIconOnly
+              color="success"
+              className=" rounded-full"
+              aria-label="Ladda ner dokument"
+            >
               <img
                 src="/Download_icon.svg"
-                alt="download-icon"
+                alt="download icon"
                 className="w-6"
               />
             </Button>
           </a>
+
+          <div className="flex gap-2 w-44 md:w-64">
+            <Button className="bg-yellow-500 w-full" onPress={openModal}>
+              Läs mer...
+            </Button>
+          </div>
         </div>
-      </AccordionItem>
-    </Accordion>
+      </Card>
+      <FreeMaterialModal
+        modalRef={modalRef}
+        document={{ id, title, description, fileURL, imgURL }}
+      />
+    </>
   );
 }
