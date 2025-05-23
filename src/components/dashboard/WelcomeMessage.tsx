@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { Button, Textarea, addToast } from "@heroui/react";
 import Markdown from "react-markdown";
@@ -126,7 +127,13 @@ export default function WelcomeMessage() {
     return (
       <Section>
         <h1>Välkommen</h1>
-        <p>Du är inte kopplad till någon organisation.</p>
+        <p>
+          Du är inte kopplad till någon organisation.{" "}
+          <Link to="/register" className="link">
+            Klicka här
+          </Link>{" "}
+          för att registrera en förening.
+        </p>
       </Section>
     );
   }

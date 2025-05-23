@@ -139,6 +139,14 @@ h6 { font-size: 1rem; font-style: italic; }
 
 /* STYLING --------------------------------- */
 
+.link {
+  @apply text-branding3 font-semibold;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
 .circle-img {
   border-radius: 50%;
   object-fit: cover;
