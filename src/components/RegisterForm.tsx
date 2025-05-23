@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { Input, Form, Button, Select, SelectItem } from "@heroui/react";
 
+import useUserStore from "@/store/useUserStore";
+
 import { IRegisterFormInput } from "@/types";
 
 export default function RegisterForm() {
@@ -10,6 +12,7 @@ export default function RegisterForm() {
   const [selectedSeats, setSelectedSeats] = useState<string>("175");
   const { register, handleSubmit, reset, setValue } =
     useForm<IRegisterFormInput>();
+  const { user } = useUserStore();
 
   useEffect(() => {
     setValue("seats", Number(selectedSeats));
@@ -19,13 +22,14 @@ export default function RegisterForm() {
     try {
       const response = await fetch("http://localhost:3000/register", {
         method: "POST",
+        credentials: "include",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
           ...data,
           seats: Number(data.seats),
-          phone: Number(data.phone),
+          // phone: Number(data.phone),
         }),
       });
 
@@ -61,40 +65,64 @@ export default function RegisterForm() {
         <Form onSubmit={handleSubmit(onSubmit)}>
           <div className="flex flex-col gap-4 justify-center mb-10 w-full">
             <div className="flex flex-col sm:flex-row gap-4">
-              <Input
+              {/* <Input
                 isRequired
                 labelPlacement="outside"
                 label="Förnamn"
                 placeholder="Enter your first name"
                 type="text"
                 {...register("firstName")}
+              /> */}
+              <Input
+                value={user ? user.firstName : ''}
+                label="Förnamn"
+                labelPlacement="outside"
+                placeholder="Enter your first name"
+                type="text"
+                isDisabled={true}
               />
               <Input
+                value={user ? user.lastName : ''}
+                label="Efternamn"
+                labelPlacement="outside"
+                placeholder="Enter your last name"
+                type="text"
+                isDisabled={true}
+              />
+              {/* <Input
                 isRequired
                 label="Efternamn"
                 labelPlacement="outside"
                 placeholder="Enter your last name"
                 type="text"
                 {...register("lastName")}
-              />
+              /> */}
             </div>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Input
+              {/* <Input
                 isRequired
                 label="Email"
                 labelPlacement="outside"
                 placeholder="Enter your email"
                 type="email"
                 {...register("email")}
-              />
+              /> */}
               <Input
+                value={user ? user.email : ''}
+                label="Email"
+                labelPlacement="outside"
+                placeholder="Enter your email"
+                type="text"
+                isDisabled={true}
+              />
+              {/* <Input
                 isRequired
                 label="Telefonnummer"
                 labelPlacement="outside"
                 placeholder="Enter your phone number"
                 type="tel"
                 {...register("phone")}
-              />
+              /> */}
             </div>
             <div className="flex flex-col sm:flex-row gap-4">
               <Input
@@ -128,13 +156,13 @@ export default function RegisterForm() {
               <p className="text-red-600 font-medium text-center">{error}</p>
             )}
 
-            <Button
+            {/* <Button
               type="button"
               color="primary"
               className="w-52 sm:w-72 font-medium text-md"
             >
               Konto kopplat till Google
-            </Button>
+            </Button> */}
             <Button
               type="submit"
               className="w-52 sm:w-72 bg-branding2 font-medium text-md"
