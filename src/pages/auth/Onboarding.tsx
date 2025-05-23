@@ -1,4 +1,4 @@
-import { Button } from "@heroui/react";
+import { Button, Link } from "@heroui/react";
 
 import Section from "@/components/layout/Section";
 import OnboardingStepCard from "@/components/Onboarding/OnboardingStepCard";
@@ -24,22 +24,22 @@ export default function Page() {
             </h5>
             <p>
               Registrera din förening{" "}
-              <a
+              <Link
                 href="/register"
                 className="text-branding3 font-semibold underline"
               >
                 HÄR
-              </a>{" "}
-              eller skicka en intresseanmälan nedan
+              </Link>
+              {" "}eller skicka en intresseanmälan nedan
             </p>
           </div>
 
           <div className="flex flex-col items-left sm:items-center">
             <p className=" font-medium italic">Vill du komma igång direkt?</p>
             <Button
+              as={Link}
               className="mt-2 bg-branding3 text-white font-semibold text-xs w-fit "
               href="/register"
-              as="a"
             >
               Registrera din förening här
             </Button>
@@ -47,7 +47,7 @@ export default function Page() {
         </div>
         <article className="flex flex-col  gap-4 sm:gap-0">
           <h5 className="text-lg font-semibold text-branding3 mt-6 mb-2">
-            Framgång börjar med rätt utbildning <br className="sm:hidden" /> –
+            Framgång börjar med rätt utbildning <br className="sm:hidden" /> -
             för både ledare och lag.
           </h5>
 
@@ -79,18 +79,18 @@ export default function Page() {
         </article>
         <div className="bg-branding5 rounded-medium p-6 my-16 shadow-md shadow-stone-300 text-center border-small border-branding3">
           <h3 className="text-2xl font-bold text-branding3 mb-2">
-            Gör som andra föreningar <br className="sm:hidden" /> – kom igång
+            Gör som andra föreningar <br className="sm:hidden" /> - kom igång
             idag!
           </h3>
           <p className="mb-4 text-base sm:text-lg">
             Registrera din förening och få tillgång till färdiga
             tränarutbildningar anpassade för svensk fotboll. Enkelt att komma
-            igång – direkt stöd och uppföljning ingår.
+            igång - direkt stöd och uppföljning ingår.
           </p>
           <Button
             className="bg-branding3 text-white font-semibold px-6 py-3 text-sm sm:text-base rounded-lg shadow-md hover:brightness-110 transition"
             href="/register"
-            as="a"
+            as={Link}
           >
             Registrera din förening nu
           </Button>
@@ -99,12 +99,12 @@ export default function Page() {
           <p className="text-lg"> Frågor eller funderingar?</p>
           <p>
             Kolla in våra{" "}
-            <a
+            <Link
               href="/faq"
               className="text-branding3 font-semibold italic hover:text-opacity-70"
             >
               Frågor och svar
-            </a>{" "}
+            </Link>{" "}
             eller skicka ett meddelande nedan så hör vi av oss med mer
             information!
           </p>
