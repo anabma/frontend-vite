@@ -6,7 +6,7 @@ import useUserStore from "./store/useUserStore";
 import { routes } from "@/routes";
 
 function App() {
-  const { setUser } = useUserStore();
+  const { user, setUser, refreshUser } = useUserStore();
 
   useEffect(() => {
     const getUserDetails = async () => {
@@ -21,6 +21,7 @@ function App() {
         const { data } = await response.json();
 
         setUser(data);
+        refreshUser();
 
         return data;
       } catch (error) {
