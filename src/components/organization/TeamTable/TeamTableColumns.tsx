@@ -1,10 +1,11 @@
-import { Button, Chip } from "@heroui/react";
+import { Button, Chip, Tooltip } from "@heroui/react";
+import { Icon } from "@iconify/react";
 
 import { Column } from "@/components/common/DataTable";
 import { ITeam } from "@/types/models/team";
 
 export function createTeamTableColumns(
-  onEdit: (team: ITeam) => void,
+  onEdit: (team: ITeam) => void
 ): Column<ITeam>[] {
   return [
     {
@@ -51,14 +52,17 @@ export function createTeamTableColumns(
       uid: "actions",
       renderCell: (team) => (
         <div className="flex justify-end">
-          <Button
-            size="sm"
-            color="primary"
-            variant="light"
-            onPress={() => onEdit(team)}
-          >
-            Hantera
-          </Button>
+          <Tooltip content="Hantera lag">
+            <Button
+              isIconOnly
+              size="sm"
+              color="warning"
+              variant="light"
+              onPress={() => onEdit(team)}
+            >
+              <Icon icon="uil:edit" className="text-2xl text-rose-700" />
+            </Button>
+          </Tooltip>
         </div>
       ),
     },

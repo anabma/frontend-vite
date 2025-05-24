@@ -27,11 +27,15 @@ export default function AddTeamModal({
   const [isSuccess, setIsSuccess] = useState(false);
 
   // Fetch data for reference
-  const { data: teamsData } = api.teams.useByOrganization({ organizationId: orgId });
+  const { data: teamsData } = api.teams.useByOrganization({
+    organizationId: orgId,
+  });
 
   // Generate year options based on current year
   const currentYear = new Date().getFullYear();
-  const yearOptions = Array.from({ length: 20 }, (_, i) => currentYear - i);
+  const yearOptions = Array.from({ length: 20 }, (_, i) =>
+    (currentYear - i).toString()
+  );
 
   // Gender options
   const genderOptions = [
@@ -134,7 +138,6 @@ export default function AddTeamModal({
           aria-label="Välj årskull"
           id="year"
           value={formData.year}
-          defaultSelectedKey={formData.year}
           onSelectionChange={(key) => {
             setFormData({
               ...formData,
@@ -143,7 +146,7 @@ export default function AddTeamModal({
           }}
         >
           {yearOptions.map((year) => (
-            <AutocompleteItem key={year.toString()}>{year}</AutocompleteItem>
+            <AutocompleteItem key={year}>{year}</AutocompleteItem>
           ))}
         </Autocomplete>
       </div>
