@@ -6,10 +6,11 @@ import useUserStore from "@/store/useUserStore";
 export default function LogoutPage() {
   const clearUser = useUserStore((state) => state.clearUser);
   const navigate = useNavigate();
+  const apiUrl = import.meta.env.VITE_API_URL;
 
   const clearCookies = async () => {
     try {
-      const response = await fetch(`http://localhost:3000/auth/logout`, {
+      const response = await fetch(`${apiUrl}/auth/logout`, {
         method: "GET",
         credentials: "include",
         headers: {
