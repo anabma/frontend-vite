@@ -95,7 +95,7 @@ export default function DocumentForm({
   function handleError(error: any) {
     console.error(
       `Failed to ${mode === "create" ? "create" : "update"} document:`,
-      error,
+      error
     );
     addToast({
       title: "Misslyckades",
@@ -127,7 +127,7 @@ export default function DocumentForm({
     } else {
       setSelectedDocument(null);
       setDocumentError(
-        "Ogiltig filtyp. Tillåtna format: PDF, Word, Excel, PowerPoint",
+        "Ogiltig filtyp. Tillåtna format: PDF, Word, Excel, PowerPoint"
       );
     }
   };
@@ -270,17 +270,24 @@ export default function DocumentForm({
               />
             </div>
             <div className="flex flex-col items-end h-full gap-3 pt-5">
-              <div className="w-48 h-36 bg-gray-100 rounded-2xl">
+              <div
+                className={`w-48 h-36 ${
+                  selectedImage ||
+                  (mode === "edit" && documentData?.imgURL && !removeImage)
+                    ? "bg-transparent"
+                    : "bg-gray-100"
+                } rounded-2xl flex flex-col justify-center items-center`}
+              >
                 {selectedImage && (
-                  <div className="mt-2 mb-4">
+                  <div className="mb-1 mt-2">
                     <img
                       src={URL.createObjectURL(selectedImage)}
                       alt="Preview"
-                      className="max-h-32 object-contain"
+                      className="max-h-32 object-contain rounded-2xl"
                       onLoad={() => {
                         return () =>
                           URL.revokeObjectURL(
-                            URL.createObjectURL(selectedImage),
+                            URL.createObjectURL(selectedImage)
                           );
                       }}
                     />
