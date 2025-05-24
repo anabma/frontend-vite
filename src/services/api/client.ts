@@ -1,6 +1,6 @@
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+import { retryFetch } from "./retryFetch";
 
-import { RequestOptions } from "./types";
+import { API_BASE_URL } from "@/config/api";
 
 /**
  * Custom error class for API request failures
@@ -61,7 +61,8 @@ export class ApiError extends Error {
  */
 const apiClient = async <T>(
   endpoint: string,
-  { body, headers = {}, ...customConfig }: RequestInit & { body?: unknown } = {}
+  options: RequestInit & { body?: unknown } = {},
+  { body, headers = {}, ...customConfig }: RequestInit & { body?: unknown } = {},
 ): Promise<T> => {
   const config: RequestInit = {
     method: customConfig.method || (body ? "POST" : "GET"),
@@ -100,7 +101,11 @@ const apiClient = async <T>(
   }
 
   try {
-    const response = await fetch(`${API_URL}/${endpoint}`, config);
+    const response = await retryFetch(
+      `${API_BASE_URL}/${endpoint.replace(/^\/*/, "")}`,
+      config,
+      { retries: 3, retryDelay: 1000 }
+    );
 
     // Log response for debugging
     console.log(`API Response: ${response.status} ${response.statusText}`);

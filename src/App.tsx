@@ -3,6 +3,7 @@ import { useRoutes } from "react-router-dom";
 
 import useUserStore from "./store/useUserStore";
 
+import { API_BASE_URL } from "@/config/api";
 import { routes } from "@/routes";
 
 function App() {

@@ -13,8 +13,11 @@ import "@/styles/globals.css";
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      staleTime: 5 * 60 * 1000, // 5 minutes
-      refetchOnWindowFocus: false,
+      retry: 3, // Retry failed requests 3 times
+      retryDelay: (attempt) => Math.min(1000 * 2 ** attempt, 30000), // Exponential backoff
+      staleTime: 2 * 60 * 1000, // Consider data stale after x minute
+      refetchOnWindowFocus: true, // Refetch when window regains focus
+      refetchOnReconnect: true, // Refetch when reconnecting
     },
   },
 });
@@ -29,5 +32,5 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
       </BrowserRouter>
       <ReactQueryDevtools initialIsOpen={false} />
     </QueryClientProvider>
-  </React.StrictMode>,
+  </React.StrictMode>
 );
