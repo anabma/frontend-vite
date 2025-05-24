@@ -111,6 +111,10 @@ export function useSeatManager(options?: UseSeatManagerOptions) {
 
         await refreshUser();
 
+        queryClient.invalidateQueries({ queryKey: ["users", user] });
+        queryClient.invalidateQueries({ queryKey: ["filtered-users"] });
+        queryClient.invalidateQueries({ queryKey: ["users"] });
+
         addToast({
           title: "Kursplats tilldelad",
           description: `${user.firstName} ${user.lastName} har tilldelats en kursplats`,

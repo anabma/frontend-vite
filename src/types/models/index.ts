@@ -9,3 +9,4 @@ export * from "./invitecode";
 export * from "./seat";
 export * from "./feedback";
 export * from "./gameFormat";
+export * from "./page";

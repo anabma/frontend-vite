@@ -11,6 +11,7 @@ import { createGameFormatApiHooks } from "./api/entities/gameformats";
 import { createDocumentApiHooks } from "./api/entities/documents";
 import { createFeedbackApiHooks } from "./api/entities/feedback";
 import { createSubscriptionApiHooks } from "./api/entities/subscriptions";
+import { createPagesApiHooks } from "./api/entities/pages";
 import { createTestApiHooks } from "./api/entities/test";
 
 /**
@@ -66,6 +67,7 @@ export function useApi() {
     feedback: createFeedbackApiHooks(queryClient),
     gameformats: createGameFormatApiHooks(queryClient),
     subscriptions: createSubscriptionApiHooks(queryClient),
+    pages: createPagesApiHooks(queryClient),
     test: createTestApiHooks(queryClient),
   };
 }

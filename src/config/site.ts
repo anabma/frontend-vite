@@ -19,7 +19,7 @@ export const siteConfig = {
         showWhenLoggedOut: true,
       },
       {
-        label: "Min profil",
+        label: "Inställningar",
         href: "#",
         variant: "dropdown",
         useUserName: true,
@@ -42,6 +42,11 @@ export const siteConfig = {
           {
             label: "Föreningar",
             href: "/superadmin/organizations",
+            roles: ["SUPERADMIN"],
+          },
+          {
+            label: "Hantera priser",
+            href: "/superadmin/edit-prices",
             roles: ["SUPERADMIN"],
           },
           {
@@ -159,6 +164,7 @@ export const siteConfig = {
         href: "#",
         variant: "dropdown",
         children: [
+          { label: "Hantera priser", href: "/superadmin/edit-prices" },
           { label: "Hantera sidor", href: "/superadmin/edit-pages" },
           { label: "Hantera kurser", href: "/superadmin/edit-courses" },
           { label: "Gratis material", href: "/superadmin/edit-free-resources" },
