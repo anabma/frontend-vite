@@ -62,7 +62,13 @@ deploy_review:
       set -e
       export PORTAINER_TOKEN=$(curl -X POST "https://portainer.cc25.chasacademy.dev/api/auth" --json '{"username": "'$PORTAINER_USER'", "password": "'$PORTAINER_PASSWORD'"}' | jq -r '.jwt')      
       export STACK_NAME=$CI_PROJECT_NAMESPACE-$CI_PROJECT_NAME-$CI_COMMIT_REF_NAME
-      echo "Stack: $STACK_NAME"
+      export NORMALIZED_STACK_NAME=$(echo "$STACK_NAME"| tr '[:upper:]' '[:lower:]' | tr -cd '[:alnum:]-')
+        if [ ${#NORMALIZED_STACK_NAME} -gt 63 ]; then
+          echo "Error: Stack name '$NORMALIZED_STACK_NAME' exceeds 63 characters."
+          exit 1
+        fi
+      echo "Stack: $NORMALIZED_STACK_NAME"
+
       if [[ $CI_COMMIT_REF_NAME = $CI_DEFAULT_BRANCH ]]; then DOCKER_TAG=latest; else DOCKER_TAG=$CI_COMMIT_REF_NAME; fi
       export DOCKER_TAG
       echo "Filling in the template file with envvars..."
@@ -110,7 +116,14 @@ deploy_production:
       set -e
         export PORTAINER_TOKEN=$(curl -X POST "https://portainer.cc25.chasacademy.dev/api/auth" --json '{"username": "'$PORTAINER_USER'", "password": "'$PORTAINER_PASSWORD'"}' | jq -r '.jwt')
         export STACK_NAME=$CI_PROJECT_NAMESPACE-$CI_PROJECT_NAME-$CI_COMMIT_REF_NAME
-        echo "Stack: $STACK_NAME"
+
+        export NORMALIZED_STACK_NAME=$(echo "$STACK_NAME"| tr '[:upper:]' '[:lower:]' | tr -cd '[:alnum:]-')
+        if [ ${#NORMALIZED_STACK_NAME} -gt 63 ]; then
+          echo "Error: Stack name '$NORMALIZED_STACK_NAME' exceeds 63 characters."
+          exit 1
+        fi
+        echo "Stack: $SNORMALIZED_STACK_NAME"
+
         if [[ $CI_COMMIT_REF_NAME = $CI_DEFAULT_BRANCH ]]; then DOCKER_TAG=latest; else DOCKER_TAG=$CI_COMMIT_REF_NAME; fi
         export DOCKER_TAG
         echo "Filling in the template file with envvars..."
@@ -135,12 +148,6 @@ deploy_production:
           curl -X PUT https://portainer.cc25.chasacademy.dev/api/stacks/$STACK_ID?endpointId=$ENDPOINT_ID -H "Authorization: Bearer $PORTAINER_TOKEN" --json "$JSON_PAYLOAD" | jq
         fi
 
-        export NORMALIZED_STACK_NAME=$(echo "$STACK_NAME"| tr '[:upper:]' '[:lower:]' | tr -cd '[:alnum:]-')
-
-        if [ ${#NORMALIZED_STACK_NAME} -gt 63 ]; then
-          echo "Error: Stack name '$NORMALIZED_STACK_NAME' exceeds 63 characters."
-          exit 1
-        fi
 
 
 # Teardown Stage (Remove Stack)
