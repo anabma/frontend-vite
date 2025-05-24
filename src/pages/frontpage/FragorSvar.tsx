@@ -2,10 +2,25 @@ import Accordion from "@/components/common/Accordion";
 import Section from "@/components/layout/Section";
 import useConfigStore from "@/store/useConfigStore";
 import { Link } from "@heroui/react";
+import { useEffect } from "react";
 
 export default function Page() {
-  const { config } = useConfigStore();
+  const { config, setConfig } = useConfigStore();
+  
+  useEffect(() => {
+    fetchBackEndConfig();
+  }, []);
 
+  const fetchBackEndConfig = async () => {
+    try {
+      const response = await fetch(`http://localhost:3000/pages/config`);
+      const { data } = await response.json();
+      setConfig(data);
+      return;
+    } catch (error) {
+      console.error("Error: ", error);
+    }
+  };
   return (
     <>
       <Section>
@@ -16,7 +31,7 @@ export default function Page() {
         </p>
       </Section>
       <Section className="bg-branding3">
-        <Accordion items={config?.faq.sections} />
+        {config ? <Accordion items={config?.faq.sections} /> : <h2 className="text-white text-center">Kunde inte ladda frågor att visa</h2>}
         <div className="mt-10 text-white text-center">
           <p className="text-lg mb-2">Hittar du inte det du söker?</p>
           <p>
