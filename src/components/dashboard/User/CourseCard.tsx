@@ -38,7 +38,7 @@ export default function CourseCard({
           size="sm"
           color="warning"
           className="absolute bottom-4 right-4"
-          href={"https://www.learnifier.com/api/" + CourseLink}
+          href={CourseLink}
           target="_blank"
         >
           Öppna kursen
