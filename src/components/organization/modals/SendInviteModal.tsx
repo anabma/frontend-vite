@@ -11,7 +11,7 @@ interface ResultResponse {
 export default function InvitesModal() {
   const api = useApi();
   const { user } = useUserStore();
-  const orgId = user?.organization?.id;
+  const orgId = user?.organizationId;
   const formRef = useRef<HTMLFormElement>(null);
 
   const { mutate: createInvite } =

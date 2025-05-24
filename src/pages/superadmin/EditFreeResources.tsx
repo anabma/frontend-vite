@@ -23,12 +23,7 @@ export default function Page() {
   if (isLoading) return <>Laddar dokument...</>;
   if (isError) return <>Fel: {error.message}</>;
 
-  const document = (docResponse?.data || [])
-    .slice()
-    .sort(
-      (a, b) =>
-        new Date(b.createdAt!).getTime() - new Date(a.createdAt!).getTime()
-    );
+  const document = docResponse?.data || [];
 
   //-------------------------------------------
 
@@ -38,45 +33,28 @@ export default function Page() {
   };
   //---------------------------
 
-  const isEmpty = document.length === 0;
-
   return (
-    <>
-      <Section>
-        <h1>Hantera dokument</h1>
-        <p className="">
-          Här kan du ladda upp, redigera och ta bort gratismaterial som ska vara
-          tillgängligt för alla besökare på hemsidan. Se till att innehållet är
-          aktuellt och relevant.
-        </p>
-        <div className="flex justify-end mt-8">
-          <Button className="bg-green-600" onPress={openModalForAdding}>
-            + Lägg till dokument
-          </Button>
-        </div>
-      </Section>
+    <Section>
+      <h1>Hantera dokument</h1>
 
-      {isEmpty ? (
-        <p className="text-center italic text-gray-700">
-          Du har inte laddat upp något material än
-        </p>
-      ) : (
-        <Section className="bg-branding3">
-          <article className="flex flex-col gap-5">
-            {document.map((doc) => (
-              <DocumentCard
-                key={doc.id}
-                title={doc.title}
-                description={doc.description}
-                fileURL={doc.fileURL}
-                id={doc.id}
-                imgURL={doc.imgURL}
-              />
-            ))}
-          </article>
-        </Section>
-      )}
+      <div className="flex justify-end mb-3">
+        <Button className="bg-green-600" onPress={openModalForAdding}>
+          + Lägg till dokument
+        </Button>
+      </div>
+      <article className="flex flex-col gap-3">
+        {document.map((doc) => (
+          <DocumentCard
+            key={doc.id}
+            title={doc.title}
+            description={doc.description}
+            fileURL={doc.fileURL}
+            id={doc.id}
+            imgURL={doc.imgURL}
+          />
+        ))}
+      </article>
       <AddingDocumentForm modalRef={modalRef} />
-    </>
+    </Section>
   );
 }

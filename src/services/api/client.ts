@@ -67,9 +67,6 @@ const apiClient = async <T>(
     method: customConfig.method || (body ? "POST" : "GET"),
     ...customConfig,
     headers: {
-      ...(!(body instanceof FormData) && {
-        "Content-Type": "application/json",
-      }),
       ...headers,
     },
     credentials: "include", // Include credentials for auth cookies
@@ -113,7 +110,7 @@ const apiClient = async <T>(
       throw new ApiError(
         errorData.message || "An error occurred",
         response.status,
-        errorData
+        errorData,
       );
     }
 

@@ -1,5 +1,4 @@
-import { useState, useEffect } from "react";
-import { useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
 import { Button, Textarea, addToast } from "@heroui/react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -13,23 +12,13 @@ import { IOrganization } from "@/types";
 import Logo from "@/assets/logo_01.svg";
 
 export default function WelcomeMessage() {
-  const { user, setUser, refreshUser } = useUserStore();
+  const { user, setUser } = useUserStore();
   const api = useApi();
-  const queryClient = useQueryClient();
   const orgId = user?.organization?.id;
   const [logoError, setLogoError] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [newIntroText, setNewIntroText] = useState("");
   const [isSaving, setIsSaving] = useState(false);
-
-  useEffect(() => {
-    if (orgId) {
-      queryClient.invalidateQueries({
-        queryKey: ["organizations", orgId],
-      });
-      refreshUser();
-    }
-  }, [orgId, queryClient, refreshUser]);
 
   const {
     data: orgResponse,
@@ -165,13 +154,6 @@ export default function WelcomeMessage() {
                 />
                 <div className="flex justify-end gap-2">
                   <Button
-                    className="border-medium border-branding3 bg-white"
-                    isDisabled={isSaving}
-                    onPress={() => setIsEditing(false)}
-                  >
-                    Avbryt
-                  </Button>
-                  <Button
                     color="success"
                     isLoading={isSaving}
                     isDisabled={isSaving}
@@ -179,10 +161,17 @@ export default function WelcomeMessage() {
                   >
                     Spara
                   </Button>
+                  <Button
+                    className="border-medium border-primary bg-white"
+                    isDisabled={isSaving}
+                    onPress={() => setIsEditing(false)}
+                  >
+                    Avbryt
+                  </Button>
                 </div>
               </div>
             ) : (
-              <div className="flex justify-between w-full">
+              <div className="flex gap-2">
                 <div className="welcome-message flex flex-col gap-3">
                   <Markdown remarkPlugins={[remarkGfm, breaks]}>
                     {introText}
@@ -197,7 +186,7 @@ export default function WelcomeMessage() {
                       setIsEditing(true);
                     }}
                   >
-                    <FaPen className="text-branding3" />
+                    <FaPen className="text-primary" />
                   </Button>
                 )}
               </div>

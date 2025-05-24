@@ -50,7 +50,7 @@ export default function DataTable<T extends Record<string, any>>({
   const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set([]));
   const [rowsPerPage, setRowsPerPage] = useState(initialRowsPerPage);
   const [sortDescriptor, setSortDescriptor] = useState<SortDescriptor>(
-    initialSortDescriptor
+    initialSortDescriptor,
   );
   const [page, setPage] = useState(1);
 
@@ -63,7 +63,7 @@ export default function DataTable<T extends Record<string, any>>({
         }, 0);
       }
     },
-    [onRowClick]
+    [onRowClick],
   );
 
   /**
@@ -89,7 +89,7 @@ export default function DataTable<T extends Record<string, any>>({
     return items.filter((item) =>
       filterFunction
         ? filterFunction(item, normalizedFilter)
-        : defaultFilterFunction(item, normalizedFilter)
+        : defaultFilterFunction(item, normalizedFilter),
     );
   }, [items, filterValue, filterFunction]);
 
@@ -124,7 +124,7 @@ export default function DataTable<T extends Record<string, any>>({
       setRowsPerPage(Number(e.target.value));
       setPage(1);
     },
-    []
+    [],
   );
 
   /**
@@ -135,7 +135,7 @@ export default function DataTable<T extends Record<string, any>>({
       setFilterValue(value);
       setPage(1);
     }, 300),
-    []
+    [],
   );
 
   /**
@@ -164,7 +164,7 @@ export default function DataTable<T extends Record<string, any>>({
 
       return String(value);
     },
-    [columns]
+    [columns],
   );
 
   /**
@@ -174,7 +174,7 @@ export default function DataTable<T extends Record<string, any>>({
     if (selectedKeys === "all") return items;
 
     return items.filter((item) =>
-      (selectedKeys as Set<React.Key>).has(getRowKey(item))
+      (selectedKeys as Set<React.Key>).has(getRowKey(item)),
     );
   }, [items, selectedKeys, getRowKey]);
 

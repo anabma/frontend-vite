@@ -131,17 +131,15 @@ export default function IndexPage() {
           <div className="max-w-md p-4 mx-6 bg-white rounded-md border border-gray-800 shadow-md md:p-8">
             <h2 className="text-3xl font-medium md:text-3xl">
               Bygg
-              <span className="text-branding3">
-                {" "}
-                framtidens fotbollsspelare{" "}
-              </span>
-              med en tydlig{" "}
-              <span className="font-semibold">utvecklingplan</span>
+              <span className="text-branding3"> framtidens fotbollsspelare </span>
+              med en tydlig <span className="font-semibold">utvecklingplan</span>
             </h2>
           </div>
         </div>
       </Hero>
-      <Section classes={{ innerContainer: "mt-14 mb-14" }} maxWidth="5xl">
+      <Section 
+        classes={{innerContainer: "mt-14 mb-14"}}
+        maxWidth="5xl">
         <div className="flex gap-8 flex-col md:flex-row md:gap-20">
           <div className="flex flex-col">
             <div>
@@ -157,7 +155,9 @@ export default function IndexPage() {
           <div>
             <div className="flex flex-col">
               <h4 className="flex gap-2 items-center mb-2">
-                <Icon className="text-branding3" icon="octicon:goal-24" />
+                <Icon 
+                  className="text-branding3"
+                  icon="octicon:goal-24" />
                 Spelaren i centrum
               </h4>
               <p>
@@ -168,8 +168,7 @@ export default function IndexPage() {
               <h4 className="flex gap-2 items-center mt-5 mb-2">
                 <Icon
                   className="text-branding3"
-                  icon="ion:binoculars-outline"
-                />
+                  icon="ion:binoculars-outline" />
                 En helhetssyn på spelarutbildning
               </h4>
               <p>
@@ -182,59 +181,55 @@ export default function IndexPage() {
         </div>
       </Section>
 
-      <Section
-        classes={{ innerContainer: "px-0 py-0" }}
-        className="bg-branding5"
-        maxWidth="5xl"
-      >
-        <FeatureCardGroup>
-          <FeatureCard
-            className="text-branding3"
-            title="Enkel utvecklingsväg"
-            icon="hugeicons:chart-up"
-            textContent="En tydlig väg för spelare att utvecklas genom strukturerade träningsprogram och individuella mål."
-            // textContent={
-            //   config
-            //     ? backendHelper(config.landingpage.sections, "featureCard1")
-            //         ?.text
-            //     : lorem.generateSentences(1)
-            // }
-          />
-          <FeatureCard
-            className="text-branding3"
-            title="Inspirerande utmaningar"
-            icon="game-icons:stairs-goal"
-            textContent="Vi erbjuder spelarna utmanande och roliga träningsmoment som främjar kontinuerlig utveckling."
-            // textContent={
-            //   config
-            //     ? backendHelper(config.landingpage.sections, "featureCard1")
-            //         ?.text
-            //     : lorem.generateSentences(1)
-            // }
-          />
-          <FeatureCard
-            className="text-branding3"
-            title="Vetenskaplig grund"
-            icon="la:chalkboard-teacher"
-            textContent="Genom SvFF:s och UEFA:s metoder säkerställer vi långsiktig och rätt utveckling för både spelare och tränare."
-            // textContent={
-            //   config
-            //     ? backendHelper(config.landingpage.sections, "featureCard1")
-            //         ?.text
-            //     : lorem.generateSentences(1)
-            // }
-          />
-        </FeatureCardGroup>
-      </Section>
+        <Section classes={{innerContainer: "px-0 py-0"}}
+          className="bg-branding5"
+          maxWidth="5xl">
+          <FeatureCardGroup>
+            <FeatureCard
+              className="text-branding3"
+              title="Enkel utvecklingsväg"
+              icon="hugeicons:chart-up"
+              textContent="En tydlig väg för spelare att utvecklas genom strukturerade träningsprogram och individuella mål."
+              // textContent={
+              //   config
+              //     ? backendHelper(config.landingpage.sections, "featureCard1")
+              //         ?.text
+              //     : lorem.generateSentences(1)
+              // }
+            />
+            <FeatureCard
+              className="text-branding3"
+              title="Inspirerande utmaningar"
+              icon="game-icons:stairs-goal"
+              textContent="Vi erbjuder spelarna utmanande och roliga träningsmoment som främjar kontinuerlig utveckling."
+              // textContent={
+              //   config
+              //     ? backendHelper(config.landingpage.sections, "featureCard1")
+              //         ?.text
+              //     : lorem.generateSentences(1)
+              // }
+            />
+            <FeatureCard
+              className="text-branding3"
+              title="Vetenskaplig grund"
+              icon="la:chalkboard-teacher"
+              textContent="Genom SvFF:s och UEFA:s metoder säkerställer vi långsiktig och rätt utveckling för både spelare och tränare."
+              // textContent={
+              //   config
+              //     ? backendHelper(config.landingpage.sections, "featureCard1")
+              //         ?.text
+              //     : lorem.generateSentences(1)
+              // }
+            />
+          </FeatureCardGroup>
+        </Section>
       <Hero dark overlay="bg-branding3/60" minHeight="sm" bgImg={heroImage2}>
-        <Section
-          classes={{ innerContainer: "flex flex-col items-center text-center" }}
-        >
+        <Section classes={{ innerContainer: "flex flex-col items-center text-center" }}>
           <div>
             <h3>Från bollkul till seniorfotboll</h3>
             <p>Läs mer om hur vi skapar en röd tråd i spelarutveckling</p>
             <Link to="/spelarutbildningsplan">
-              <Button className="bg-branding2 mt-4">Läs mer här</Button>
+            <Button className="bg-branding2 mt-4">Läs mer här</Button>
             </Link>
           </div>
         </Section>

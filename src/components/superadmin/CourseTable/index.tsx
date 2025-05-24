@@ -18,9 +18,7 @@ export default function CourseTable({ courses }: { courses: ICourse[] }) {
   const navigate = useNavigate();
   const modalRef = useRef<GeneralModalRef>(null);
   const getColumns = useCoursesColumns(modalRef);
-  const [selectedCourse, setSelectedCourse] = useState<ICourse | null>(
-    courses.length > 0 ? courses[0] : null
-  );
+  const [selectedCourse, setSelectedCourse] = useState<ICourse | null>(courses.length > 0 ? courses[0] : null);
 
   const handleSelectionChange = (selection: Selection) => {
     if (selection === "all" || selection.size === 0) {
@@ -37,8 +35,8 @@ export default function CourseTable({ courses }: { courses: ICourse[] }) {
       {selectedCourse && (
         <div className="grid grid-cols-2 gap-4 mb-4">
           <CourseDetailsCard course={selectedCourse} />
-          <CourseStatsCard
-            course={selectedCourse}
+          <CourseStatsCard 
+            course={selectedCourse} 
             onClose={() => setSelectedCourse(null)}
           />
         </div>
@@ -55,7 +53,7 @@ export default function CourseTable({ courses }: { courses: ICourse[] }) {
         loadingContent="Laddar kurser..."
         actionButtons={
           <Button
-            color="success"
+            color="primary"
             variant="solid"
             onPress={() => modalRef.current?.open()}
           >

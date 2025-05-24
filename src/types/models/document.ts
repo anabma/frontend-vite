@@ -4,5 +4,4 @@ export interface IDocument {
   description: string;
   fileURL: string;
   imgURL?: string;
-  createdAt?: string;
 }

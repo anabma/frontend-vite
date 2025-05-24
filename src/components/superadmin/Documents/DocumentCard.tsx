@@ -1,12 +1,11 @@
 import { useRef, useState } from "react";
-import { Button, Card, addToast } from "@heroui/react";
-import { useQueryClient } from "@tanstack/react-query";
+import { Button, Card } from "@heroui/react";
 
 import EditDocumentForm from "./EditDocumentForm";
 
-import { useApi } from "@/services/useApi";
 import { GeneralModalRef } from "@/components/common/Modal";
 import { IDocument, FormData } from "@/types";
+
 import defaultImage from "@/assets/images/tobias-flyckt-5yNJx9NO3Yc-unsplash.jpg";
 
 export default function DocumentCard({
@@ -15,7 +14,7 @@ export default function DocumentCard({
   description,
   fileURL,
   imgURL,
-}: IDocument) {
+}: FormData) {
   const modalRef = useRef<GeneralModalRef>(null);
   const [documentData, setDocumentData] = useState<IDocument>({
     id,
@@ -25,34 +24,24 @@ export default function DocumentCard({
     imgURL,
   });
 
-  const api = useApi();
-  const queryClient = useQueryClient();
-
   //DELETE
-  const { mutate: deleteDocument, isPending: isDeleting } =
-    api.documents.useDelete({
-      onSuccess: () => {
-        addToast({
-          title: "Dokumentet raderat",
-          description: "Dokumentet har raderats",
-          timeout: 5000,
-        });
+  const handleDeleteDocument = async () => {
+    try {
+      const response = await fetch(`http://localhost:3000/documents/${id}`, {
+        method: "DELETE",
+      });
 
-        queryClient.invalidateQueries({ queryKey: ["documents"] });
-      },
-      onError: (error) => {
-        console.error("Error deleting document:", error);
+      if (!response.ok) {
+        const errorData = await response.json();
 
-        addToast({
-          title: "Kunde inte radera",
-          description: "Ett fel uppstod när dokumentet skulle raderas",
-          color: "danger",
-          timeout: 5000,
-        });
-      },
-    });
-
-  const handleDeleteDocument = () => deleteDocument(id);
+        throw new Error(
+          errorData.error || "Something went wrong while deleting"
+        );
+      }
+    } catch (error) {
+      console.error("Error: ", error);
+    }
+  };
 
   //ÖPPNA MODAL FÖR REDIGERING
   const openModalForEditing = () => {
@@ -76,19 +65,20 @@ export default function DocumentCard({
           </div>
           <div className="md:w-64 h-44 md:h-auto min-h-28 mt-6 md:mt-0">
             <img
-              src={`${import.meta.env.VITE_API_URL}/${imgURL}` || defaultImage}
-              alt={title}
+              // src={imgURL || defaultImage}
+              src={defaultImage}
+              alt=""
               className="rounded-lg object-cover w-full h-40"
             />
           </div>
         </div>
 
         <div className="flex flex-row justify-between">
-          <a href={`${import.meta.env.VITE_API_URL}/${fileURL}`}>
+          <a href={fileURL}>
             <Button isIconOnly color="success" className=" rounded-full">
               <img
                 src="/Download_icon.svg"
-                alt="download icon"
+                alt="download-icon"
                 className="w-6"
               />
             </Button>
@@ -96,17 +86,16 @@ export default function DocumentCard({
 
           <div className="flex gap-2 md:w-64">
             <Button
-              className="bg-yellow-500 w-full"
               onPress={openModalForEditing}
+              className="bg-yellow-500 w-full"
             >
               Redigera
             </Button>
             <Button
-              className="border-medium border-red-800 bg-white w-full"
-              isDisabled={isDeleting}
               onPress={handleDeleteDocument}
+              className="border-medium border-red-800 bg-white w-full"
             >
-              {isDeleting ? "Tar bort..." : "Ta bort"}
+              Ta bort
             </Button>
           </div>
         </div>

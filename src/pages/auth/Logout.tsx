@@ -7,33 +7,13 @@ export default function LogoutPage() {
   const clearUser = useUserStore((state) => state.clearUser);
   const navigate = useNavigate();
 
-  const clearCookies = async () => {
-    try {
-      const response = await fetch(`http://localhost:3000/auth/logout`, {
-        method: "GET",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-        },
-      });
-      
-      if (response.ok) {
-        const data = await response.json();
-
-      }
-    } catch (error) {
-      console.error("Error: ", error);
-    }
-  }
-
   useEffect(() => {
     clearUser();
-    clearCookies();
+
     const timeout = setTimeout(() => {
       navigate("/");
     }, 500);
 
-    
     return () => clearTimeout(timeout);
   }, [clearUser, navigate]);
 

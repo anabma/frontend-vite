@@ -14,7 +14,7 @@ export const siteConfig = {
       { label: "Kom igång", href: "/onboarding" },
       {
         label: "Logga in",
-        href: "http://localhost:3000/auth/google",
+        href: "/login",
         variant: "button",
         showWhenLoggedOut: true,
       },
@@ -63,7 +63,7 @@ export const siteConfig = {
       { label: "Vår spelarutbildningsplan", href: "/spelarutbildningsplan" },
       { label: "Frågor & Svar", href: "/faq" },
       { label: "Kom igång", href: "/onboarding" },
-      { label: "Dashboard", href: "/dashboard", roles: ["USER", "ADMIN"], showWhenLoggedIn: true },
+      { label: "Dashboard", href: "/dashboard", roles: ["USER", "ADMIN"] },
       { label: "Logga in", href: "/login", showWhenLoggedOut: true },
       {
         label: "Logga ut",
@@ -163,6 +163,10 @@ export const siteConfig = {
           { label: "Hantera kurser", href: "/superadmin/edit-courses" },
           { label: "Gratis material", href: "/superadmin/edit-free-resources" },
         ],
+      },
+      {
+        label: "Hantera gratismaterial",
+        href: "/superadmin/edit-free-resources",
       },
 
       {

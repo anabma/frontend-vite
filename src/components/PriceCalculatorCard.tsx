@@ -13,7 +13,7 @@ export default function PriceCalculatorCard() {
 
   return (
     <Card
-      className="bg-branding2 p-4 border-small border-branding3 shadow-md shadow-stone-300 rounded-medium"
+      className="bg-branding2 p-4 border-small border-branding3 shadow-md shadow-stone-400 rounded-none"
       aria-label="Kalkulera priser"
     >
       <CardBody className="flex flex-col sm:flex-row 0 gap-4">

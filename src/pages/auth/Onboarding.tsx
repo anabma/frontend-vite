@@ -37,7 +37,7 @@ export default function Page() {
           <div className="flex flex-col items-left sm:items-center">
             <p className=" font-medium italic">Vill du komma igång direkt?</p>
             <Button
-              className="mt-2 bg-branding3 text-white font-semibold text-xs w-fit "
+              className="mt-2 bg-branding3 text-white font-semibold text-xs w-fit shadow-md shadow-stone-400"
               href="/register"
               as="a"
             >
@@ -77,7 +77,7 @@ export default function Page() {
             stepImg={step5Img}
           />
         </article>
-        <div className="bg-branding5 rounded-medium p-6 my-16 shadow-md shadow-stone-300 text-center border-small border-branding3">
+        <div className="bg-branding5 rounded-xl p-6 my-16 shadow-md shadow-stone-400 text-center">
           <h3 className="text-2xl font-bold text-branding3 mb-2">
             Gör som andra föreningar <br className="sm:hidden" /> – kom igång
             idag!
@@ -112,9 +112,9 @@ export default function Page() {
       </Section>
 
       <article className="flex flex-col gap-10">
-        <div className="bg-branding3">
+        <div className="bg-branding5">
           <Section>
-            <h3 className="text-2xl text-white mb-3">Skicka intresseanmälan</h3>
+            <h3 className="text-2xl text-branding3">Skicka intresseanmälan</h3>
             <ContactRequestForm />
           </Section>
         </div>

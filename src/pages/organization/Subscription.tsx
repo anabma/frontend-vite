@@ -5,7 +5,7 @@ import AvailableSeats from "@/components/organization/cards/AvailableSeats";
 import PaymentMethod from "@/components/organization/PaymentMethod";
 import PaymentsList from "@/components/organization/PaymentsList";
 import PaymentsListMobile from "@/components/organization/PaymentListMobile";
-import SubscriptionCost from "@/components/organization/cards/SubscriptionCost";
+import SubscriptionCost from "@/components/organization/SubscriptionCost";
 import useUserStore from "@/store/useUserStore";
 import { IOrganization } from "@/types";
 

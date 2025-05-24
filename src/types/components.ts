@@ -1,5 +1,4 @@
 import GeneralModal, { GeneralModalRef } from "@/components/common/Modal";
-import { MutableRefObject } from "react";
 import { IDocument } from "./models";
 import { IFeedback } from "./models";
 
@@ -66,7 +65,7 @@ export interface EditDocumentWithFormProps {
 }
 
 export interface AddDocumentWithFormProps {
-  modalRef: MutableRefObject<GeneralModalRef | null>;
+  modalRef: React.RefObject<GeneralModalRef>;
   documentData?: FormData;
 }
 

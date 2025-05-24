@@ -22,19 +22,21 @@ export default function Page() {
           vid frågor och funderingar
         </p>
 
-        <div className="flex flex-row items-center gap-3 mb-3">
+        <div className="flex flex-row mb-3 items-center gap-2">
           <FaCalculator className="text-branding3 w-5 h-5" />
-          <h3 className="text-2xl text-branding3">
+          <h3 className="text-2xl font-semibold text-branding3">
             Beräkna kostnaden för din förening
           </h3>
         </div>
 
         <PriceCalculatorCard />
       </Section>
-      <Section className="bg-branding3">
-        <div className="flex flex-row items-center gap-3 mb-3">
-          <FaPencilAlt className="text-white w-5 h-5" />
-          <h3 className="text-2xl text-white ">Registrera din förening här</h3>
+      <Section className="bg-branding5">
+        <div className="flex flex-row mb-3 items-center gap-2">
+          <FaPencilAlt className="text-branding3 w-5 h-5" />
+          <h3 className="text-2xl font-semibold text-branding3">
+            Registrera din förening här
+          </h3>
         </div>
         <RegisterForm />
       </Section>

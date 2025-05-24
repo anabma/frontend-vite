@@ -10,7 +10,7 @@ export default function RevenueStats({
   const formattedTotalCost = new Intl.NumberFormat("sv-SE").format(number);
 
   return (
-    <Card className="border-branding3 border-medium shadow-md shadow-stone-300">
+    <Card className="border-branding3 border-medium shadow-md shadow-stone-400">
       <CardBody className="flex flex-row justify-between items-center">
         <p className="text-sm sm:text-lg">{title}:</p>
         <p className="text-m sm:text-2xl">
