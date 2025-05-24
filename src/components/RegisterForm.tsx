@@ -19,6 +19,7 @@ export default function RegisterForm() {
   useEffect(() => {
     setValue("seats", Number(selectedSeats));
   }, [selectedSeats, setValue]);
+  const apiUrl = import.meta.env.VITE_API_URL;
 
   const onSubmit: SubmitHandler<IRegisterFormInput> = async (data) => {
     try {

@@ -24,10 +24,10 @@ const useUserStore = create<UserStore>((set, get) => ({
 
     try {
       set({ isRefreshing: true });
-
+      
       // Request organization, subscription, and profile to be included
       const response = await apiClient<{ data: IUser }>(
-        `users/${user.id}?include=organization,subscription,orgprofile,seatstats`,
+        `me?include=organization,subscription,orgprofile,seatstats`,
       );
 
       if (response && response.data) {
@@ -35,8 +35,9 @@ const useUserStore = create<UserStore>((set, get) => ({
       }
 
       return Promise.resolve();
-    } catch (error) {
+    } catch (error) {      
       console.log("Failed to refresh user data:", error);
+
 
       return Promise.reject(error);
     } finally {

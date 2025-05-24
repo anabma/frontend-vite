@@ -5,10 +5,11 @@ import { useParams } from "react-router-dom";
 import { Spinner, addToast } from "@heroui/react";
 
 import useUserStore from "../../store/useUserStore";
+const apiUrl = import.meta.env.VITE_API_URL;
 
 const findOrg = async (code: string | undefined) => {
   const request = await fetch(
-    `http://localhost:3000/organizations/invites/org/${code}`,
+    `${apiUrl}/organizations/invites/org/${code}`,
     {
       method: "GET",
       credentials: "include",
@@ -26,6 +27,7 @@ const findOrg = async (code: string | undefined) => {
 };
 
 export default function InvitationCodeInput() {
+  const apiUrl = import.meta.env.VITE_API_URL;
   const [active, setActive] = useState<boolean>(false);
   const { user } = useUserStore();
   const { inviteCode } = useParams<string>();
@@ -50,7 +52,7 @@ export default function InvitationCodeInput() {
   const attachUser = async () => {
     setActive(true);
     const request = await fetch(
-      `http://localhost:3000/users/invite/${inviteCode}`,
+      `${apiUrl}/users/invite/${inviteCode}`,
       {
         method: "PUT",
         credentials: "include",

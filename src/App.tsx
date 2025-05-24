@@ -7,11 +7,12 @@ import { routes } from "@/routes";
 
 function App() {
   const { user, setUser, refreshUser } = useUserStore();
+  const apiUrl = import.meta.env.VITE_API_URL;
 
   useEffect(() => {
     const getUserDetails = async () => {
       try {
-        const response = await fetch(`http://localhost:3000/auth/current/log`, {
+        const response = await fetch(`${apiUrl}/auth/current/log`, {
           method: "GET",
           credentials: "include",
           headers: {
@@ -35,7 +36,6 @@ function App() {
   const element = useRoutes(routes);
 
   useEffect(() => {
-    const apiUrl = import.meta.env.VITE_API_URL;
     fetch(`${apiUrl}/api/data`)
       .then((response) => response.json())
       .then((data) => {

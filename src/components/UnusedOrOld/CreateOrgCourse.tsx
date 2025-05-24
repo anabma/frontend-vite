@@ -17,7 +17,7 @@ export default function CreateOrgCourse() {
     const fetchCourses = async () => {
         try {
             const response = await fetch(
-                `http://localhost:3000/orgcourses/courses/${user?.organization?.id}`,
+                `${import.meta.env.VITE_API_URL}/orgcourses/courses/${user?.organization?.id}`,
                 {
                     method: "GET",
                     headers: {
@@ -39,7 +39,7 @@ export default function CreateOrgCourse() {
     const assignUserToCourses = async (CourseId: string) => {
         setCourses(courses.filter(course => course !== CourseId))
         try {
-            const response = await fetch(`http://localhost:3000/orgcourses/course/${CourseId}`, {
+            const response = await fetch(`${import.meta.env.VITE_API_URL}/orgcourses/course/${CourseId}`, {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json",

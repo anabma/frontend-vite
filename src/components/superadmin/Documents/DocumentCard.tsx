@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Button, Card, addToast } from "@heroui/react";
+import { Button, Card, addToast, Link } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
 
 import EditDocumentForm from "./EditDocumentForm";
@@ -76,7 +76,11 @@ export default function DocumentCard({
           </div>
           <div className="md:w-64 h-44 md:h-auto min-h-28 mt-6 md:mt-0">
             <img
-              src={`${import.meta.env.VITE_API_URL}/${imgURL}` || defaultImage}
+              src={
+                imgURL
+                  ? `${import.meta.env.VITE_API_URL}/${imgURL}`
+                  : defaultImage
+              }
               alt={title}
               className="rounded-lg object-cover w-full h-40"
             />
@@ -84,7 +88,7 @@ export default function DocumentCard({
         </div>
 
         <div className="flex flex-row justify-between">
-          <a href={`${import.meta.env.VITE_API_URL}/${fileURL}`}>
+          <Link href={`${import.meta.env.VITE_API_URL}/${fileURL}`}>
             <Button isIconOnly color="success" className=" rounded-full">
               <img
                 src="/Download_icon.svg"
@@ -92,7 +96,7 @@ export default function DocumentCard({
                 className="w-6"
               />
             </Button>
-          </a>
+          </Link>
 
           <div className="flex gap-2 md:w-64">
             <Button

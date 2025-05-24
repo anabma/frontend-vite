@@ -1,13 +1,13 @@
+import { useState, useRef, useMemo, useEffect } from "react";
+import { Pagination } from "@heroui/react";
+
 import MessageList from "@/components/superadmin/Inbox/messageList";
 import Section from "@/components/layout/Section";
-import { useState, useRef, useMemo, useEffect } from "react";
 import OpenMessageModal from "@/components/superadmin/Inbox/openMessageModal";
 import OpenMessage from "@/components/superadmin/Inbox/openMessage";
-
 import GeneralModal, { GeneralModalRef } from "@/components/common/Modal";
 import { IFeedback } from "@/types/models/feedback";
 import { useApi } from "@/services/useApi";
-import { Pagination } from "@heroui/react";
 
 export default function Page() {
   const [selected, setSelected] = useState<IFeedback | null>(null);
@@ -49,6 +49,7 @@ export default function Page() {
 
   const handleOpen = (msg: IFeedback) => {
     const index = feedback.findIndex((f) => f.id === msg.id);
+
     if (index !== -1) {
       setSelectedIndex(index);
     }
@@ -60,12 +61,14 @@ export default function Page() {
 
   const updatePageFromIndex = (index: number) => {
     const newPage = Math.floor(index / rowsPerPage) + 1;
+
     setPage(newPage);
   };
 
   const handleNext = () => {
     if (selectedIndex !== null && selectedIndex + 1 < feedback.length) {
       const nextIndex = selectedIndex + 1;
+
       setSelectedIndex(nextIndex);
       updatePageFromIndex(nextIndex);
       modalRef.current?.open(nextIndex);
@@ -74,6 +77,7 @@ export default function Page() {
   const handlePrev = () => {
     if (selectedIndex !== null && selectedIndex - 1 >= 0) {
       const prevIndex = selectedIndex - 1;
+
       setSelectedIndex(prevIndex);
       updatePageFromIndex(prevIndex);
       modalRef.current?.open(prevIndex);
@@ -83,18 +87,24 @@ export default function Page() {
   const isEmpty = feedback.length === 0;
 
   return (
-    <Section>
-      <h1>Inkorg</h1>
-      {isLoading && <p>Laddar inkorg...</p>}
-      {isError && <p>Fel: {error.message}</p>}
+    <>
+      <Section>
+        <h1>Inkorg</h1>
+        <p className="">
+          Här hittar du all feedback från användare. Klicka på ett meddelande
+          för att läsa mer.
+        </p>
+        {isLoading && <p>Laddar inkorg...</p>}
+        {isError && <p>Fel: {error.message}</p>}
+      </Section>
 
       {!isLoading && !isError && (
-        <>
-          <div className="flex flex-col md:flex-row">
+        <Section className="bg-branding3">
+          <div className="flex flex-col md:flex-row ">
             <MessageList
               feedback={paginatedFeedback}
-              onOpen={handleOpen}
               selected={selected}
+              onOpen={handleOpen}
             />
 
             <div className="hidden md:block flex-1 ml-5">
@@ -104,6 +114,7 @@ export default function Page() {
             <GeneralModal ref={modalRef} title="Meddelande">
               {(data) => {
                 const index = data as number | null;
+
                 if (index === null || index < 0 || index >= feedback.length)
                   return null;
                 const currentFeedback = feedback[index];
@@ -113,16 +124,16 @@ export default function Page() {
                     <OpenMessageModal feedback={currentFeedback} />
                     <div className="flex justify-between items-center mb-4">
                       <button
-                        onClick={handlePrev}
                         disabled={index === 0}
                         className="text-sm text-gray-500 disabled:opacity-30"
+                        onClick={handlePrev}
                       >
                         ← Föregående
                       </button>
                       <button
-                        onClick={handleNext}
                         disabled={index === feedback.length - 1}
                         className="text-sm text-gray-500 disabled:opacity-30"
+                        onClick={handleNext}
                       >
                         Nästa →
                       </button>
@@ -133,9 +144,8 @@ export default function Page() {
             </GeneralModal>
           </div>
           {!isEmpty && (
-            <div className="flex w-full justify-center mt-4">
+            <div className="flex w-full p-2 mt-4">
               <Pagination
-                isCompact
                 showControls
                 showShadow
                 color="warning"
@@ -150,8 +160,8 @@ export default function Page() {
               Inga meddelanden i inkorgen ännu.
             </p>
           )}
-        </>
+        </Section>
       )}
-    </Section>
+    </>
   );
 }

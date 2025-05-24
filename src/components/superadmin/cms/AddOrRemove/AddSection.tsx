@@ -11,10 +11,11 @@ export default function AddSection({ page, onCancel, onSave }: PopUpInputPros) {
     const [sectionId, setSectionId] = useState("")
     const [title, setTitle] = useState("")
     const [text, setText] = useState("")
+    const apiUrl = import.meta.env.VITE_API_URL;
 
     const createSection = async () => {
         try {
-            const response = await fetch(`http://localhost:3000/pages/${page}`, {
+            const response = await fetch(`${apiUrl}/pages/${page}`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

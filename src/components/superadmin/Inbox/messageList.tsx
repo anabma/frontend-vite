@@ -14,7 +14,7 @@ export default function MessageList({
         className={`cursor-pointer p-3 w-full ${
           selected && selected.id === msg.id
             ? "bg-white text-black border-small border-red-800"
-            : "bg-zinc-100 text-gray-600"
+            : "bg-gray-200 text-gray-600"
         }`}
       >
         <CardHeader className="pb-0 flex items-center justify-between">

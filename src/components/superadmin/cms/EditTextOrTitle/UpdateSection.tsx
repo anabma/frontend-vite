@@ -17,7 +17,7 @@ export default function UpdateSection({ content, label, page, titleOrText, secti
     const [text, setText] = useState(content);
     const updatePageSection = async () => {
         try {
-            const response = await fetch(`http://localhost:3000/pages/${page}/${sectionId}`, {
+            const response = await fetch(`${import.meta.env.VITE_API_URL}/pages/${page}/${sectionId}`, {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json",
