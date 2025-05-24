@@ -85,6 +85,12 @@ deploy_review:
         export JSON_PAYLOAD=$(jq --null-input --arg compose "$COMPOSE_CONTENTS" '{"prune": true, "pullImage": true, "stackFileContent": $compose}')
         echo "$JSON_PAYLOAD"
         curl -X PUT https://portainer.cc25.chasacademy.dev/api/stacks/$STACK_ID?endpointId=$ENDPOINT_ID -H "Authorization: Bearer $PORTAINER_TOKEN" --json "$JSON_PAYLOAD" | jq
+      export NORMALIZED_STACK_NAME=$(echo "$STACK_NAME"| tr '[:upper:]' '[:lower:]' | tr -cd '[:alnum:]-')
+
+      if [ ${#NORMALIZED_STACK_NAME} -gt 63 ]; then
+        echo "Error: Stack name '$NORMALIZED_STACK_NAME' exceeds 63 characters."
+        exit 1
+      fi
       fi
 
 # Deploy Production stage
@@ -126,7 +132,13 @@ deploy_production:
         export JSON_PAYLOAD=$(jq --null-input --arg compose "$COMPOSE_CONTENTS" '{"prune": true, "pullImage": true, "stackFileContent": $compose}')
         echo "$JSON_PAYLOAD"
         curl -X PUT https://portainer.cc25.chasacademy.dev/api/stacks/$STACK_ID?endpointId=$ENDPOINT_ID -H "Authorization: Bearer $PORTAINER_TOKEN" --json "$JSON_PAYLOAD" | jq
+      export NORMALIZED_STACK_NAME=$(echo "$STACK_NAME"| tr '[:upper:]' '[:lower:]' | tr -cd '[:alnum:]-')
+
+      if [ ${#NORMALIZED_STACK_NAME} -gt 63 ]; then
+        echo "Error: Stack name '$NORMALIZED_STACK_NAME' exceeds 63 characters."
+        exit 1
       fi
+
 
 # Teardown Stage (Remove Stack)
 stop_review:
