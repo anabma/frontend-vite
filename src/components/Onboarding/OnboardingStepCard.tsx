@@ -12,10 +12,10 @@ export default function OnboardingStepCard({
   stepImg,
 }: OnboardingProps) {
   return (
-    <div className="flex flex-row items-center ">
+    <div className="flex flex-row items-center  ">
       <img className=" w-16 sm:w-20" src={stepImg} alt="" />
-      <div className="w-6 h-px bg-black mr-3" />
-      <Card className="bg-branding5 shadow-md shadow-stone-400 w-full">
+      <div className="w-6 h-px bg-branding3 mr-3" />
+      <Card className="bg-branding5 shadow-md shadow-stone-300 w-full border-small border-branding3">
         <CardBody className="flex flex-col sm:flex-row gap-2">
           <p className="flex min-w-12 text-branding3 font-semibold ">
             Steg {step}

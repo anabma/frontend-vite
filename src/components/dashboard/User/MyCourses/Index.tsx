@@ -1,5 +1,3 @@
-import { useEffect, useState } from "react";
-
 import CourseCard from "../CourseCard";
 
 import useUserStore from "@/store/useUserStore";
@@ -8,16 +6,11 @@ import { useApi } from "@/services/useApi";
 
 export default function MyCourses() {
   const { user } = useUserStore();
-  const [userCourses, setUserCourses] = useState<ICourse[] | []>([]);
   const myCoursesPClassNames = "text-white mb-3";
-  const userIsTrueAndHasCourses = user && userCourses.length > 0;
   const api = useApi();
-  const { data } = api.users.useById(user!.id);
-  useEffect(() => {
-    if (data?.data.courses) {
-      setUserCourses(data?.data.courses);
-    }
-  });
+  const { data, isLoading } = api.users.useById(user!.id);
+  const userCourses = data ? data!.data.courses : [];
+  const userIsTrueAndHasCourses = user && userCourses!.length > 0;
 
   return (
     <div className="w-full flex flex-col items-center">
@@ -32,8 +25,8 @@ export default function MyCourses() {
           Mina kurser
         </h2>
         <div className="flex flex-col gap-4  max-w-[805px] m-auto">
-          {userIsTrueAndHasCourses ? (
-            userCourses.map((course: ICourse) => (
+          {isLoading ? isLoading : userCourses!.length > 0 ? (
+            userCourses!.map((course: ICourse) => (
               <CourseCard
                 key={course.name}
                 Progress="Påbörjad"
@@ -50,7 +43,6 @@ export default function MyCourses() {
           )}
         </div>
       </div>
-      {/* <CreateOrgCourse /> */}
     </div>
   );
 }

@@ -47,7 +47,7 @@ export default function RegisterForm() {
   };
 
   return (
-    <div className="p-6 border-small border-branding3 bg-white shadow-md shadow-stone-400">
+    <div className="p-6 border-small border-branding3 bg-white rounded-medium">
       {submitted ? (
         <div className="flex flex-col items-center">
           <h3 className="text-xl font-semibold text-green-700 mb-2">
@@ -131,13 +131,13 @@ export default function RegisterForm() {
             <Button
               type="button"
               color="primary"
-              className="w-72 font-medium text-md"
+              className="w-52 sm:w-72 font-medium text-md"
             >
               Konto kopplat till Google
             </Button>
             <Button
               type="submit"
-              className="w-72 bg-branding2 font-medium text-md"
+              className="w-52 sm:w-72 bg-branding2 font-medium text-md"
             >
               Registrera
             </Button>

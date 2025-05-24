@@ -23,11 +23,11 @@ export default function FeedBackButton() {
       />
       <Button
         isIconOnly
-        className="fixed bottom-6 right-6 bg-branding3 w-16 h-16 z-10"
+        className="fixed bottom-6 right-6 bg-red-900 w-12 h-12 sm:w-16 sm:h-16 z-10 "
         radius="full"
         onPress={openModal}
       >
-        <MdFeedback size={32} color="white" />
+        <MdFeedback className="w-7 h-7 sm:w-9 sm:h-9" color="white" />
       </Button>
     </>
   );
