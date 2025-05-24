@@ -142,13 +142,14 @@ export default function SelectItemModal<T extends SelectableItem>({
       <Autocomplete
         label={title}
         aria-label={title}
-        placeholder={`Sök efter ${title.toLowerCase()}...`}
-        items={itemOptions}
+        placeholder={`Sök efter ditt lag...`}
+        defaultItems={itemOptions}
         isDisabled={isLoading || isSubmitting}
         defaultSelectedKey={
           selectedItem ? getItemValue(selectedItem) : undefined
         }
         onSelectionChange={handleSelectionChange}
+
       >
         {(item) => (
           <AutocompleteItem key={item.value}>{item.label}</AutocompleteItem>

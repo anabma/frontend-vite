@@ -10,15 +10,16 @@ import useUserStore from "@/store/useUserStore";
 export default function Dashboard() {
   const { user, refreshUser } = useUserStore();
   // Redirect to login if no user is logged in
-  console.log(user);
+
   if (!user) {
     refreshUser();
+
     return;
   }
   if (user.role === "SUPERADMIN") {
     return <Navigate replace to="/login" />;
   }
-  if (!user.organizationId) {
+  if (!user.organization) {
     return <Navigate replace to="/register" />;
   }
 
