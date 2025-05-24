@@ -7,4 +7,5 @@ export interface ICourse {
   playerCount: number;
   trainerCount: number;
   image: string;
+  loginLink: string;
 }
