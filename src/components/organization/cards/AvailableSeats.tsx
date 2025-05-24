@@ -13,7 +13,7 @@ export default function AvailableSeats({ className }: { className?: string }) {
 
   const { user } = useUserStore();
   const seatStats = user?.organization?.seatStats;
-  const seatLimit = user?.organization?.subscription?.seatLimit || 0;
+  const seatLimit = seatStats?.total || 0;
   const usedSeats = seatStats?.used || 0;
   const availableSeats = seatStats?.available || 0;
 
