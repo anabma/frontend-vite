@@ -91,7 +91,6 @@ deploy_review:
         echo "Error: Stack name '$NORMALIZED_STACK_NAME' exceeds 63 characters."
         exit 1
       fi
-      fi
 
 # Deploy Production stage
 deploy_production:
