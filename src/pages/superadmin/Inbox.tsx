@@ -9,75 +9,78 @@ import { IFeedback } from "@/types/models/feedback";
 import { useApi } from "@/services/useApi";
 import { Pagination } from "@heroui/react";
 
-
 export default function Page() {
-     const [selected, setSelected] = useState<IFeedback | null>(null);
-     const [page, setPage] = useState(1);
-     const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
-      const modalRef = useRef<GeneralModalRef>(null);
-      const api = useApi();
-    
-      const {
-        data: feedbackResponse,
-        isLoading,
-        isError,
-        error,
-      } = api.feedback.useList();
-    
-      const feedback = (feedbackResponse?.data || []).slice().reverse();
+  const [selected, setSelected] = useState<IFeedback | null>(null);
+  const [page, setPage] = useState(1);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const modalRef = useRef<GeneralModalRef>(null);
+  const api = useApi();
 
-      const rowsPerPage = 4;
-    
-      const pages = Math.ceil(feedback.length / rowsPerPage);
-    
-      const paginatedFeedback = useMemo(() => {
-        const start = (page - 1) * rowsPerPage;
-        const end = start + rowsPerPage;
-    
-        return feedback.slice(start, end);
-      }, [page, feedback]);
+  const {
+    data: feedbackResponse,
+    isLoading,
+    isError,
+    error,
+  } = api.feedback.useList();
 
-      useEffect(() => {
-        if (typeof window !== "undefined" && window.innerWidth >= 768 && feedback.length > 0 && !selected) {
-          setSelected(feedback[0]);
-        }
-      }, [feedback, selected]);
+  const feedback = (feedbackResponse?.data || []).slice().reverse();
 
-      const handleOpen = (msg: IFeedback) => {
-        const index = feedback.findIndex((f) => f.id === msg.id);
-        if(index !== -1) {
-            setSelectedIndex(index)
-        }
-        if (window.innerWidth < 768) {
-          modalRef.current?.open(index); 
-        }
-        setSelected(msg); 
-      };
+  const rowsPerPage = 4;
 
-      const updatePageFromIndex = (index: number) => {
-        const newPage = Math.floor(index /rowsPerPage) +1;
-        setPage(newPage);
-      }
+  const pages = Math.ceil(feedback.length / rowsPerPage);
 
-      const handleNext = () => {
-        if (
-            selectedIndex !== null &&
-            selectedIndex + 1 < feedback.length
-        ) {
-            const nextIndex = selectedIndex +1;
-            setSelectedIndex(nextIndex);
-            updatePageFromIndex(nextIndex);
-            modalRef.current?.open(nextIndex);
-        }
-      }
-      const handlePrev = () => {
-        if (selectedIndex !== null && selectedIndex - 1 >= 0) {
-          const prevIndex = selectedIndex - 1;
-          setSelectedIndex(prevIndex);
-          updatePageFromIndex(prevIndex);
-          modalRef.current?.open(prevIndex);
-        }
-      };
+  const paginatedFeedback = useMemo(() => {
+    const start = (page - 1) * rowsPerPage;
+    const end = start + rowsPerPage;
+
+    return feedback.slice(start, end);
+  }, [page, feedback]);
+
+  useEffect(() => {
+    if (
+      typeof window !== "undefined" &&
+      window.innerWidth >= 768 &&
+      feedback.length > 0 &&
+      !selected
+    ) {
+      setSelected(feedback[0]);
+    }
+  }, [feedback, selected]);
+
+  const handleOpen = (msg: IFeedback) => {
+    const index = feedback.findIndex((f) => f.id === msg.id);
+    if (index !== -1) {
+      setSelectedIndex(index);
+    }
+    if (window.innerWidth < 768) {
+      modalRef.current?.open(index);
+    }
+    setSelected(msg);
+  };
+
+  const updatePageFromIndex = (index: number) => {
+    const newPage = Math.floor(index / rowsPerPage) + 1;
+    setPage(newPage);
+  };
+
+  const handleNext = () => {
+    if (selectedIndex !== null && selectedIndex + 1 < feedback.length) {
+      const nextIndex = selectedIndex + 1;
+      setSelectedIndex(nextIndex);
+      updatePageFromIndex(nextIndex);
+      modalRef.current?.open(nextIndex);
+    }
+  };
+  const handlePrev = () => {
+    if (selectedIndex !== null && selectedIndex - 1 >= 0) {
+      const prevIndex = selectedIndex - 1;
+      setSelectedIndex(prevIndex);
+      updatePageFromIndex(prevIndex);
+      modalRef.current?.open(prevIndex);
+    }
+  };
+
+  const isEmpty = feedback.length === 0;
 
   return (
     <Section>
@@ -87,19 +90,23 @@ export default function Page() {
 
       {!isLoading && !isError && (
         <>
-      <div className="flex flex-col md:flex-row">
-      <MessageList feedback={paginatedFeedback} onOpen={handleOpen} selected={selected}/>
+          <div className="flex flex-col md:flex-row">
+            <MessageList
+              feedback={paginatedFeedback}
+              onOpen={handleOpen}
+              selected={selected}
+            />
 
-      <div className="hidden md:block flex-1 ml-5">
-        {selected && <OpenMessage feedback={selected} />}
-      </div>
+            <div className="hidden md:block flex-1 ml-5">
+              {selected && <OpenMessage feedback={selected} />}
+            </div>
 
-      <GeneralModal ref={modalRef} title="Meddelande">
-        {(data) => {
-          const index = data as number | null;
-          if (index === null || index < 0 || index >= feedback.length) return null;
-          const currentFeedback = feedback[index];
-            
+            <GeneralModal ref={modalRef} title="Meddelande">
+              {(data) => {
+                const index = data as number | null;
+                if (index === null || index < 0 || index >= feedback.length)
+                  return null;
+                const currentFeedback = feedback[index];
 
                 return (
                   <div className="flex flex-col">
@@ -120,23 +127,29 @@ export default function Page() {
                         Nästa →
                       </button>
                     </div>
-                    
                   </div>
                 );
-        }}
-      </GeneralModal>
-    </div>
-    <div className="flex w-full justify-center mt-4">
-          <Pagination
-            isCompact
-            showControls
-            showShadow
-            color="warning"
-            page={page}
-            total={pages}
-            onChange={(page) => setPage(page)}
-          />
-        </div>
+              }}
+            </GeneralModal>
+          </div>
+          {!isEmpty && (
+            <div className="flex w-full justify-center mt-4">
+              <Pagination
+                isCompact
+                showControls
+                showShadow
+                color="warning"
+                page={page}
+                total={pages}
+                onChange={(page) => setPage(page)}
+              />
+            </div>
+          )}
+          {isEmpty && (
+            <p className=" text-gray-500 italic">
+              Inga meddelanden i inkorgen ännu.
+            </p>
+          )}
         </>
       )}
     </Section>
