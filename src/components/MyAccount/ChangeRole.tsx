@@ -9,7 +9,7 @@ export default function ChangeRole() {
   const navigate = useNavigate();
 
   const [active, setActive] = useState<boolean>(false);
-  const { user, setUser } = useUserStore();
+  const { user, setUser, refreshUser } = useUserStore();
 
   const getUserDetails = async () => {
     try {
@@ -26,6 +26,7 @@ export default function ChangeRole() {
       const { data } = await response.json();
 
       setUser(data);
+      refreshUser();
 
       return data;
     } catch (error) {
@@ -64,13 +65,12 @@ export default function ChangeRole() {
       timeout: 5000,
       icon: "mingcute:check-circle-fill",
     });
-    getUserDetails();
+    await getUserDetails();
     setActive(false);
-
     if (role === "SUPERADMIN") navigate("/superadmin");
     else navigate("/dashboard");
 
-    return request.json();
+    // return request.json();
   };
 
   const roles = ["USER", "ADMIN", "SUPERADMIN"];
