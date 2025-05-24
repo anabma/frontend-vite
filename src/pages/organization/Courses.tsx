@@ -108,7 +108,6 @@ export default function Courses() {
     <>
       <Section>
         <h1>Kurser</h1>
-        Lägg in statistik här.
       </Section>
 
       <Section className="bg-branding3">

@@ -6,7 +6,6 @@ import { FaPencilAlt } from "react-icons/fa";
 import Section from "@/components/layout/Section";
 import PriceCalculatorCard from "@/components/PriceCalculatorCard";
 import RegisterForm from "@/components/RegisterForm";
-import { Link } from "@heroui/react";
 
 export default function Page() {
   return (
@@ -22,7 +21,7 @@ export default function Page() {
           Starta registreringen genom att fylla i formuläret nedan eller skicka
           en intresseanmälan{" "}
           <Link
-            href="/onboarding"
+            to="/onboarding"
             className="text-branding3 font-semibold underline"
           >
             HÄR
