@@ -13,7 +13,7 @@ export default function PriceCalculatorCard() {
   }, [period, seats])
   const monthlyPriceFetch = async () => {
     try {
-      const response = await fetch("http://localhost:3000/prices/monthly")
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/prices/monthly`)
       const {data} = await response.json();
       setMonthlyPrice(Number(data));
     } catch (err) {
@@ -22,7 +22,7 @@ export default function PriceCalculatorCard() {
   }
   const yearlyPriceFetch = async () => {
     try {
-      const response = await fetch("http://localhost:3000/prices/yearly")
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/prices/yearly`)
       const {data} = await response.json();
       setYearlyPrice(Number(data));
     } catch (err) {
