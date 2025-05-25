@@ -138,7 +138,7 @@ deploy_production:
           echo "Updating stack $STACK_ID $NORMALIZED_STACK_NAME"
           export COMPOSE_CONTENTS=$(cat deployable-compose.yml)
           export JSON_PAYLOAD=$(jq --null-input --arg compose "$COMPOSE_CONTENTS" '{"prune": true, "pullImage": true, "stackFileContent": $compose}')
-          echo "$JSON_PAYLOAD"
+          
           curl -X PUT https://portainer.cc25.chasacademy.dev/api/stacks/$STACK_ID?endpointId=$ENDPOINT_ID -H "Authorization: Bearer $PORTAINER_TOKEN" --json "$JSON_PAYLOAD" | jq
         fi
 
