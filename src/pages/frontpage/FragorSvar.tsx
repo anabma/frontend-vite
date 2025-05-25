@@ -5,6 +5,7 @@ import { useApi } from "@/services/useApi";
 import Accordion from "@/components/common/Accordion";
 import Section from "@/components/layout/Section";
 import useConfigStore from "@/store/useConfigStore";
+import { Link } from "@heroui/react";
 
 export default function Page() {
   const { config, setConfig } = useConfigStore();

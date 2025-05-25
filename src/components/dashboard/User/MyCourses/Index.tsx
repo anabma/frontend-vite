@@ -1,5 +1,3 @@
-import { useEffect, useState } from "react";
-
 import CourseCard from "../CourseCard";
 
 import useUserStore from "@/store/useUserStore";

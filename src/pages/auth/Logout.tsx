@@ -27,6 +27,25 @@ export default function LogoutPage() {
     }
   }
 
+  const clearCookies = async () => {
+    try {
+      const response = await fetch(`http://localhost:3000/auth/logout`, {
+        method: "GET",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+      
+      if (response.ok) {
+        const data = await response.json();
+
+      }
+    } catch (error) {
+      console.error("Error: ", error);
+    }
+  }
+
   useEffect(() => {
     clearUser();
     clearCookies();
