@@ -10,7 +10,7 @@ ____
 **Steps:**
 - **Clone the repository:**
 
-`git clone https://git.chasacademy.dev/chas-challenge-2025/group-7/backend/express_api`
+`git clone https://git.chasacademy.dev/chas-challenge-2025/group-7/frontend/vite.git`
 
 - **Create a new feature branch:**
 
