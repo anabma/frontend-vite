@@ -9,19 +9,19 @@ function useOrganizationData(orgId: string | null) {
   const api = useApi();
 
   const { data: usersData } = api.organizations.useOrganizationUsers(
-    orgId || undefined
+    orgId || undefined,
   );
-  const { data: seatsData } = api.seats.useOrganizationSeats(
-    orgId || undefined
-  );
+  const { data: seatsData } = api.seats.useOrganizationSeats({
+    orgId: orgId || undefined,
+  });
   const { data: teamsData } = api.teams.useByOrganization({
     organizationId: orgId || undefined,
   });
   const { data: coursesData } = api.orgcourses.useByOrganization(
-    orgId || undefined
+    orgId || undefined,
   );
   const { data: subscriptionData } = api.subscriptions.useByOrganizationId(
-    orgId || undefined
+    orgId || undefined,
   );
 
   return {
