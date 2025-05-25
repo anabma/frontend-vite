@@ -1,4 +1,4 @@
-[Frontend deployment ](https://chas-challenge-2025group-7frontend-vite-main.cc25.chasacademy.dev)
+**[Frontend deployment ](https://chas-challenge-2025group-7frontend-vite-main.cc25.chasacademy.dev)**
 
 **WORKFLOW FOR THE PLAYERS ACADEMY**
 ____
