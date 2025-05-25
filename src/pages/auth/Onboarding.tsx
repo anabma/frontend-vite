@@ -54,7 +54,7 @@ export default function Page() {
             <p>
               Registrera din förening{" "}
               <a
-                href={API_BASE_URL}
+                href={`${API_BASE_URL}/auth/google`}
                 className="text-branding3 font-semibold underline"
               >
                 HÄR

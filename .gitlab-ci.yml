@@ -12,8 +12,8 @@ build:
   script:
     - if [[ $CI_COMMIT_REF_NAME = $CI_DEFAULT_BRANCH ]]; then DOCKER_TAG=latest; else DOCKER_TAG=$CI_COMMIT_REF_NAME; fi
     - echo "Building $CI_REGISTRY_IMAGE:$DOCKER_TAG"
+    - echo "VITE_API_URL=$VITE_API_URL" > .env
     - docker buildx build --cache-from=$CI_REGISTRY_IMAGE:latest -t $CI_REGISTRY_IMAGE:$DOCKER_TAG --push .
-    - echo "VITE_API_URL=$VITE_API_URL" .env
   rules:
     - if: $CI_MERGE_REQUEST_ID
       changes:
