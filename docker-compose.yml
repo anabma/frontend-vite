@@ -4,6 +4,8 @@ services:
     restart: always
     networks:
       - traefik-public
+    environment:
+      - VITE_API_URL=${VITE_API_URL}
     deploy:
       mode: replicated
       replicas: 1
