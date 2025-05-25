@@ -44,6 +44,8 @@ export default function SeatsModal() {
       organizationId: orgId,
     });
 
+  const updateSeatMutation = api.seats.useUpdateSeat();
+
   // Process the seats data
   const seats = useMemo(() => {
     return seatsResponse?.data || [];
@@ -116,7 +118,7 @@ export default function SeatsModal() {
         const seatToAssign = availableSeatsResponse.data[0];
 
         // Use the updateSeat API from useSeatManager
-        await api.seats.useUpdateSeat().mutateAsync({
+        await updateSeatMutation.mutateAsync({
           orgId,
           seatId: seatToAssign.id,
           data: { userId },
@@ -144,7 +146,7 @@ export default function SeatsModal() {
         return false;
       }
     },
-    [orgId, api.seats, refetchSeats]
+    [orgId, updateSeatMutation, refetchSeats],
   );
 
   const handleRemoveSeat = useCallback(
@@ -157,7 +159,8 @@ export default function SeatsModal() {
 
         console.log("Removing seat for user:", seat.user);
         console.log("Original seat:", seat);
-console.log("Enhanced user:", enhancedUser);
+        console.log("Enhanced user:", enhancedUser);
+
         confirmRemoveSeat(enhancedUser);
       } else {
         addToast({
@@ -168,7 +171,7 @@ console.log("Enhanced user:", enhancedUser);
         });
       }
     },
-    [confirmRemoveSeat]
+    [confirmRemoveSeat],
   );
 
   const actionButtons = (
@@ -255,7 +258,7 @@ console.log("Enhanced user:", enhancedUser);
                 loadingMessage="Laddar användare..."
                 buttonText="Tilldela kursplats"
                 successTitle="Kursplats tilldelad"
-                successMessageTemplate="{item} har tilldelats en kursplats"
+                // successMessageTemplate="{item} har tilldelats en kursplats"
                 items={availableUsers}
                 isLoading={isLoadingUsers}
                 getItemLabel={(user) => `${user.fullName}`}

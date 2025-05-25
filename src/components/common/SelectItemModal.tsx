@@ -25,7 +25,7 @@ interface SelectItemModalProps<T extends SelectableItem> {
   loadingMessage: string;
   buttonText: string;
   successTitle: string;
-  successMessageTemplate: string;
+  successMessageTemplate?: string;
   items: T[];
   isLoading: boolean;
   getItemLabel: (item: T) => string;
@@ -94,15 +94,17 @@ export default function SelectItemModal<T extends SelectableItem>({
     try {
       await onAddItem(selectedItem.id, user.id);
 
-      addToast({
-        title: successTitle,
-        description: successMessageTemplate.replace(
-          "{item}",
-          getItemLabel(selectedItem),
-        ),
-        timeout: 5000,
-        icon: "mingcute:check-circle-fill",
-      });
+      if (successMessageTemplate) {
+        addToast({
+          title: successTitle,
+          description: successMessageTemplate.replace(
+            "{item}",
+            getItemLabel(selectedItem),
+          ),
+          timeout: 5000,
+          icon: "mingcute:check-circle-fill",
+        });
+      }
 
       setSelectedItem(null);
 
