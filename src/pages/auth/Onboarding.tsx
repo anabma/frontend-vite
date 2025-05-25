@@ -8,6 +8,7 @@ import step2Img from "@/assets/images/25e36d241dafae250dc98775f16dce0a3dba9037.p
 import step3Img from "@/assets/images/f14b8472a6fbc8404820219d9886366ebccd4462.png";
 import step4Img from "@/assets/images/d6a32ffa54da0b1f2566413c9f04e28836ee2b17.png";
 import step5Img from "@/assets/images/e522f510aa28bc374bcdc680ff527d7a361dc62a.png";
+import { API_BASE_URL } from "@/config/api";
 
 const onboardingSteps = [
   {
@@ -53,7 +54,7 @@ export default function Page() {
             <p>
               Registrera din förening{" "}
               <a
-                href={`${import.meta.env.VITE_API_URL}/auth/google`}
+                href={API_BASE_URL}
                 className="text-branding3 font-semibold underline"
               >
                 HÄR
