@@ -1,6 +1,7 @@
 import { useState, useRef, useCallback, useMemo } from "react";
 import { Button, addToast } from "@heroui/react";
 import { Icon } from "@iconify/react";
+import { useQueryClient } from "@tanstack/react-query";
 
 import { useApi } from "@/services/useApi";
 import { ISeat, IUser } from "@/types";
@@ -16,19 +17,34 @@ export default function SeatsModal() {
   const api = useApi();
   const { user: currentUser } = useUserStore();
   const orgId = currentUser?.organizationId;
+  const queryClient = useQueryClient();
 
   // Refs for modals
   const assignUserModalRef = useRef<GeneralModalRef>(null);
+
+  const invalidateRelatedQueries = useCallback(() => {
+    // Invalidate users queries to refresh coach data
+    queryClient.invalidateQueries({ queryKey: ["users"] });
+    queryClient.invalidateQueries({ queryKey: ["filtered-users"] });
+
+    // Invalidate organization data (for seat stats)
+    if (orgId) {
+      queryClient.invalidateQueries({ queryKey: ["organizations", orgId] });
+    }
+
+    // Invalidate seats data
+    queryClient.invalidateQueries({ queryKey: ["seats"] });
+
+    console.log("Invalidated related queries after seat operation");
+  }, [queryClient, orgId]);
 
   const { confirmRemoveSeat, removeSeatModalRef, renderRemoveSeatModal } =
     useSeatManager({
       onSuccess: () => {
         refetchSeats();
+        invalidateRelatedQueries();
       },
     });
-
-  // State
-  const [selectedSeat, setSelectedSeat] = useState<ISeat | null>(null);
 
   // Get all seats for the organization
   const {
@@ -59,7 +75,7 @@ export default function SeatsModal() {
     const assignedUserIds = new Set(
       seatsResponse.data
         .filter((seat: ISeat) => seat.user)
-        .map((seat: ISeat) => seat.user?.id)
+        .map((seat: ISeat) => seat.user?.id),
     );
 
     // Return only users who don't have a seat
@@ -132,6 +148,7 @@ export default function SeatsModal() {
         });
 
         refetchSeats();
+        invalidateRelatedQueries();
 
         return true;
       } catch (error) {
@@ -156,10 +173,6 @@ export default function SeatsModal() {
           ...seat.user,
           seat: seat,
         };
-
-        console.log("Removing seat for user:", seat.user);
-        console.log("Original seat:", seat);
-        console.log("Enhanced user:", enhancedUser);
 
         confirmRemoveSeat(enhancedUser);
       } else {
