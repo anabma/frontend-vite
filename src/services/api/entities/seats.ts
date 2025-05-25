@@ -127,13 +127,22 @@ export const createSeatApiHooks = (queryClient: QueryClient) => {
             throw new Error("Organization ID and Seat ID are required");
           }
 
-          return apiClient<{ data: ISeat }>(
+          console.log("🔄 Updating seat:", { orgId, seatId, data });
+
+          const response = await apiClient<{ data: ISeat }>(
             `organizations/${orgId}/seats/${seatId}`,
             {
               method: "PUT",
+              headers: {
+                "Content-Type": "application/json",
+              },
               body: JSON.stringify(data),
             },
           );
+
+          console.log("✅ Seat updated:", response);
+
+          return response;
         },
         onSuccess: (_, variables) => {
           // Invalidate relevant queries when a seat is updated
@@ -164,6 +173,9 @@ export const createSeatApiHooks = (queryClient: QueryClient) => {
               queryKey: ["users", userId],
             });
           }
+        },
+        onError: (error, variables) => {
+          console.error("❌ Seat update failed:", error, variables);
         },
       });
     },
