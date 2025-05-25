@@ -78,28 +78,22 @@ deploy_review:
       echo "Endpoint: $ENDPOINT_ID"
       export SWARM_ID=$(curl https://portainer.cc25.chasacademy.dev/api/endpoints -H "Authorization: Bearer $PORTAINER_TOKEN" | jq '.[] | select(.Name == "primary") | .Snapshots[0].DockerSnapshotRaw.Info.Swarm.Cluster.ID' -r)
       echo "Swarm: $SWARM_ID"
-      echo "Checking if $STACK_NAME is present..."
-      STACK_ID=$(curl https://portainer.cc25.chasacademy.dev/api/stacks -H "Authorization: Bearer $PORTAINER_TOKEN" | jq '.[] | select(.Name == "'$STACK_NAME'") | .Id')
+      echo "Checking if $NORMALIZED_STACK_NAME is present..."
+      STACK_ID=$(curl https://portainer.cc25.chasacademy.dev/api/stacks -H "Authorization: Bearer $PORTAINER_TOKEN" | jq '.[] | select(.Name == "'$NORMALIZED_STACK_NAME'") | .Id')
       echo "Stack id: \"$STACK_ID\""
       if [[ "$STACK_ID" = "" ]]
       then
         echo "Creating stack $STACK_NAME"
-        curl -X POST https://portainer.cc25.chasacademy.dev/api/stacks/create/swarm/file?endpointId=$ENDPOINT_ID -H "Authorization: Bearer $PORTAINER_TOKEN" -F Name="$STACK_NAME" -F SwarmID="$SWARM_ID" -F file=@deployable-compose.yml | jq
+        curl -X POST https://portainer.cc25.chasacademy.dev/api/stacks/create/swarm/file?endpointId=$ENDPOINT_ID -H "Authorization: Bearer $PORTAINER_TOKEN" -F Name="$NORMALIZED_STACK_NAME" -F SwarmID="$SWARM_ID" -F file=@deployable-compose.yml | jq
       else
-        echo "Updating stack $STACK_ID $STACK_NAME"
+        echo "Updating stack $STACK_ID $NORMALIZED_STACK_NAME"
         export COMPOSE_CONTENTS=$(cat deployable-compose.yml)
         export JSON_PAYLOAD=$(jq --null-input --arg compose "$COMPOSE_CONTENTS" '{"prune": true, "pullImage": true, "stackFileContent": $compose}')
         echo "$JSON_PAYLOAD"
         curl -X PUT https://portainer.cc25.chasacademy.dev/api/stacks/$STACK_ID?endpointId=$ENDPOINT_ID -H "Authorization: Bearer $PORTAINER_TOKEN" --json "$JSON_PAYLOAD" | jq
         fi
 
-        export NORMALIZED_STACK_NAME=$(echo "$STACK_NAME"| tr '[:upper:]' '[:lower:]' | tr -cd '[:alnum:]-')
-
-        if [ ${#NORMALIZED_STACK_NAME} -gt 63 ]; then
-          echo "Error: Stack name '$NORMALIZED_STACK_NAME' exceeds 63 characters."
-          exit 1
-        fi
-
+       
 # Deploy Production stage
 deploy_production:
   stage: deploy
@@ -122,7 +116,7 @@ deploy_production:
           echo "Error: Stack name '$NORMALIZED_STACK_NAME' exceeds 63 characters."
           exit 1
         fi
-        echo "Stack: $SNORMALIZED_STACK_NAME"
+        echo "Stack: $NORMALIZED_STACK_NAME"
 
         if [[ $CI_COMMIT_REF_NAME = $CI_DEFAULT_BRANCH ]]; then DOCKER_TAG=latest; else DOCKER_TAG=$CI_COMMIT_REF_NAME; fi
         export DOCKER_TAG
@@ -133,15 +127,15 @@ deploy_production:
         echo "Endpoint: $ENDPOINT_ID"
         export SWARM_ID=$(curl https://portainer.cc25.chasacademy.dev/api/endpoints -H "Authorization: Bearer $PORTAINER_TOKEN" | jq '.[] | select(.Name == "primary") | .Snapshots[0].DockerSnapshotRaw.Info.Swarm.Cluster.ID' -r)
         echo "Swarm: $SWARM_ID"
-        echo "Checking if $STACK_NAME is present..."
-        STACK_ID=$(curl https://portainer.cc25.chasacademy.dev/api/stacks -H "Authorization: Bearer $PORTAINER_TOKEN" | jq '.[] | select(.Name == "'$STACK_NAME'") | .Id')
+        echo "Checking if $NORMALIZED_STACK_NAME is present..."
+        STACK_ID=$(curl https://portainer.cc25.chasacademy.dev/api/stacks -H "Authorization: Bearer $PORTAINER_TOKEN" | jq '.[] | select(.Name == "'$NORMALIZED_STACK_NAME'") | .Id')
         echo "Stack id: \"$STACK_ID\""
         if [[ "$STACK_ID" = "" ]]
         then
-          echo "Creating stack $STACK_NAME"
-          curl -X POST https://portainer.cc25.chasacademy.dev/api/stacks/create/swarm/file?endpointId=$ENDPOINT_ID -H "Authorization: Bearer $PORTAINER_TOKEN" -F Name="$STACK_NAME" -F SwarmID="$SWARM_ID" -F file=@deployable-compose.yml | jq
+          echo "Creating stack $NORMALIZED_STACK_NAME"
+          curl -X POST https://portainer.cc25.chasacademy.dev/api/stacks/create/swarm/file?endpointId=$ENDPOINT_ID -H "Authorization: Bearer $PORTAINER_TOKEN" -F Name="$NORMALIZED_STACK_NAME" -F SwarmID="$SWARM_ID" -F file=@deployable-compose.yml | jq
         else
-          echo "Updating stack $STACK_ID $STACK_NAME"
+          echo "Updating stack $STACK_ID $NORMALIZED_STACK_NAME"
           export COMPOSE_CONTENTS=$(cat deployable-compose.yml)
           export JSON_PAYLOAD=$(jq --null-input --arg compose "$COMPOSE_CONTENTS" '{"prune": true, "pullImage": true, "stackFileContent": $compose}')
           echo "$JSON_PAYLOAD"
