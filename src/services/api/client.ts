@@ -1,5 +1,3 @@
-import { retryFetch } from "./retryFetch";
-
 import { API_BASE_URL } from "@/config/api";
 
 /**
@@ -37,33 +35,13 @@ export class ApiError extends Error {
  * @param {RequestCredentials} [options.credentials] - Credentials mode ('include' by default)
  * @returns {Promise<T>} A promise that resolves to the typed API response
  * @throws {ApiError} When the request fails or returns a non-2xx status code
- *
- * @example
- * // GET request
- * const users = await apiClient<User[]>('users');
- *
- * @example
- * // POST request with body
- * const newUser = await apiClient<User>('users', {
- *   method: 'POST',
- *   body: { name: 'John Doe', email: 'john@example.com' }
- * });
- *
- * @example
- * // Handle errors
- * try {
- *   const data = await apiClient('endpoint');
- * } catch (error) {
- *   if (error instanceof ApiError) {
- *     console.error(`API Error ${error.status}: ${error.message}`);
- *   }
- * }
  */
 const apiClient = async <T>(
   endpoint: string,
   options: RequestInit & { body?: unknown } = {},
-  { body, headers = {}, ...customConfig }: RequestInit & { body?: unknown } = {},
 ): Promise<T> => {
+  const { body, headers = {}, ...customConfig } = options;
+
   const config: RequestInit = {
     method: customConfig.method || (body ? "POST" : "GET"),
     ...customConfig,
@@ -75,8 +53,6 @@ const apiClient = async <T>(
     },
     credentials: "include", // Include credentials for auth cookies
   };
-
-  //*TODO const token = localStorage.getItem("authToken");
 
   // Handle different body types
   if (body) {
@@ -101,10 +77,16 @@ const apiClient = async <T>(
   }
 
   try {
-    const response = await retryFetch(
+    // Log the request for debugging
+    console.log(`API Request: ${endpoint}`, {
+      method: config.method,
+      body: config.body,
+    });
+
+    // Remove the retryFetch and use native fetch directly
+    const response = await fetch(
       `${API_BASE_URL}/${endpoint.replace(/^\/*/, "")}`,
       config,
-      { retries: 3, retryDelay: 1000 }
     );
 
     // Log response for debugging
@@ -118,11 +100,25 @@ const apiClient = async <T>(
       throw new ApiError(
         errorData.message || "An error occurred",
         response.status,
-        errorData
+        errorData,
       );
     }
 
-    return await response.json();
+    // For debugging response bodies
+    const responseText = await response.text();
+
+    try {
+      // Try to parse as JSON
+      const json = JSON.parse(responseText);
+      console.log("API Response body:", json);
+
+      return json;
+    } catch (e) {
+      // If it's not valid JSON, return the text
+      console.log("API Response body (non-JSON):", responseText);
+
+      return responseText as unknown as T;
+    }
   } catch (error) {
     console.error("API Request Failed:", error);
     throw error;

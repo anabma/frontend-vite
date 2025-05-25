@@ -103,7 +103,7 @@ export default function IndexPage() {
           <Hero light bgImg={heroImage}>
             <div className="w-full m-[6rem] mx-auto max-w-4xl h-full flex justify-end items-center">
               <div className="max-w-md p-4 mx-6 bg-white rounded-md border border-gray-800 shadow-md md:p-8">
-                <h2 className="text-3xl font-medium md:text-3xl">
+                <div className="text-3xl font-medium md:text-3xl font-heading">
                   Bygg
                   <span className="text-branding3">
                     {" "}
@@ -111,22 +111,32 @@ export default function IndexPage() {
                   </span>
                   med en tydlig{" "}
                   <span className="font-semibold">utvecklingplan</span>
-                </h2>
+                </div>
+                <Link to="/onboarding">
+                  <Button className="bg-branding3 text-white mt-4">
+                    Kom igång
+                  </Button>
+                </Link>
               </div>
             </div>
           </Hero>
           <Section classes={{ innerContainer: "mt-14 mb-14" }} maxWidth="5xl">
             <div className="flex gap-8 flex-col md:flex-row md:gap-20">
               <div className="flex flex-col">
-                <div>
-                  <h3 className="text-branding1 mb-3">
+                <div className="flex flex-col gap-4">
+                  <h2 className="text-branding1 text-4xl">
                     Vårt mål med spelarutbildningen
-                  </h3>
+                  </h2>
                   <p className="font-medium">
                     Vi vill inspirera så många barn och unga som möjligt att
                     spela fotboll länge – och ge dem chansen att nå sin fulla
                     potential.
                   </p>
+                  <Link to="/spelarutbildningsplan">
+                    <Button className="bg-branding2">
+                      Läs mer om tanken bakom allt
+                    </Button>
+                  </Link>
                 </div>
               </div>
               <div>

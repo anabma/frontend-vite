@@ -148,6 +148,9 @@ export function useSeatManager(options?: UseSeatManagerOptions) {
    */
   const removeSeat = useCallback(
     async (user: IUser): Promise<boolean> => {
+      console.log("User received in removeSeat:", user);
+console.log("User seat property:", user.seat);
+console.log("User seat ID:", user.seat?.id);
       if (!organizationId) {
         addToast({
           title: "Fel",

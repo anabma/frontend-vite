@@ -7,29 +7,58 @@ import {
 
 import apiClient from "../client";
 import { createApiHooks } from "../hooks";
-import { createSingleParamQuery } from "../queries";
+import { createQueryWithParams } from "../queries";
 
 import { ISeat } from "@/types";
+
+interface OrganizationSeatsParams {
+  orgId: string | undefined;
+  hasUser?: boolean;
+  userId?: string;
+  available?: boolean;
+}
 
 export const createSeatApiHooks = (queryClient: QueryClient) => {
   const { useById } = createApiHooks<ISeat>("seats", queryClient);
 
+  const useOrganizationSeatsWithParams = createQueryWithParams<
+    ISeat,
+    OrganizationSeatsParams
+  >({
+    queryKey: (params) => {
+      const { orgId, hasUser, userId, available } = params;
+
+      return ["organizations", "seats", orgId, { hasUser, userId, available }];
+    },
+    queryFn: async ({ queryKey }) => {
+      const orgId = queryKey[2];
+
+      if (!orgId) {
+        return { data: [], meta: { total: 0 } };
+      }
+
+      const { hasUser, userId, available } = queryKey[3] as any;
+      const params = new URLSearchParams();
+
+      if (hasUser !== undefined) params.append("hasUser", String(hasUser));
+      if (userId) params.append("userId", userId);
+      if (available) params.append("available", String(available));
+
+      const queryString = params.toString();
+      const endpoint = queryString
+        ? `organizations/${orgId}/seats?${queryString}`
+        : `organizations/${orgId}/seats`;
+
+      return apiClient<{ data: ISeat[]; meta?: { total: number } }>(endpoint);
+    },
+    enabled: (params) => !!params.orgId,
+  });
+
   return {
     useById,
 
-    // Get all seats for an organization
-    useOrganizationSeats: createSingleParamQuery<
-      ISeat,
-      "orgId",
-      string | undefined
-    >({
-      resource: "organizations",
-      paramName: "orgId",
-      queryKeyPrefix: ["organizations", "seats"],
-      endpointBuilder: (resource, paramName, value) =>
-        value ? `${resource}/${value}/seats` : "",
-      enabled: (params) => !!params.orgId,
-    }),
+    // Main API for getting seats with flexible parameters
+    useOrganizationSeats: useOrganizationSeatsWithParams,
 
     // Get available seats for an organization - using the available=true query param
     getAvailableSeats: async (orgId: string) => {
@@ -98,13 +127,22 @@ export const createSeatApiHooks = (queryClient: QueryClient) => {
             throw new Error("Organization ID and Seat ID are required");
           }
 
-          return apiClient<{ data: ISeat }>(
+          console.log("🔄 Updating seat:", { orgId, seatId, data });
+
+          const response = await apiClient<{ data: ISeat }>(
             `organizations/${orgId}/seats/${seatId}`,
             {
               method: "PUT",
+              headers: {
+                "Content-Type": "application/json",
+              },
               body: JSON.stringify(data),
             },
           );
+
+          console.log("✅ Seat updated:", response);
+
+          return response;
         },
         onSuccess: (_, variables) => {
           // Invalidate relevant queries when a seat is updated
@@ -135,6 +173,9 @@ export const createSeatApiHooks = (queryClient: QueryClient) => {
               queryKey: ["users", userId],
             });
           }
+        },
+        onError: (error, variables) => {
+          console.error("❌ Seat update failed:", error, variables);
         },
       });
     },
