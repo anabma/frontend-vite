@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { Link } from "@heroui/react";
 
 import { useApi } from "@/services/useApi";
 import Accordion from "@/components/common/Accordion";

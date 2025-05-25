@@ -1,5 +1,5 @@
 import CourseCard from "../CourseCard";
-
+import { useEffect, useState } from "react";
 import useUserStore from "@/store/useUserStore";
 import { ICourse, IUser } from "@/types";
 import { useApi } from "@/services/useApi";
