@@ -18,7 +18,6 @@ export default function AvailableSeats({ className }: { className?: string }) {
   const seatLimit = seatStats?.total || 0;
   const usedSeats = seatStats?.used || 0;
   const availableSeats = seatStats?.available || 0;
-  console.log(availableSeats)
 
   return (
     <>
