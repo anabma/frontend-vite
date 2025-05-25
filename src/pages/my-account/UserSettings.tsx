@@ -6,6 +6,7 @@ import useUserStore from "../../store/useUserStore";
 
 import MyAccount from "@/components/MyAccount/my-account";
 import Section from "@/components/layout/Section";
+import ChangeRole from "@/components/MyAccount/ChangeRole";
 
 export default function Page() {
   const [active, setActive] = useState<boolean>(false);
@@ -67,60 +68,11 @@ export default function Page() {
 
   return (
     <Section>
-      <Card className="w-full max-w-6xl shadow rounded-2xl p-8 flex">
-        <h3 className="mb-10">
-          Detta är för att enkelt testa all funktionalitet på denna hemsida, byt
-          mellan de olika rollerna genom att trycka på knapparna
-          <br />
-          <br />
-          <span className="underline text-center place-content-center place-self-center">
-            Nuvarande roll = {user && user.role}
-          </span>
-        </h3>
-        <Button
-          className="m-2"
-          type="submit"
-          variant="bordered"
-          isDisabled={active}
-          value="USER"
-          onPress={changeRole}
-        >
-          {active ? (
-            <span className="ml-2">Skickar...</span>
-          ) : (
-            "Byt roll till User"
-          )}
-        </Button>
-        <Button
-          className="m-2"
-          type="submit"
-          variant="bordered"
-          isDisabled={active}
-          value="ADMIN"
-          onPress={changeRole}
-        >
-          {active ? (
-            <span className="ml-2">Skickar...</span>
-          ) : (
-            "Byt roll till admin"
-          )}
-        </Button>
-        <Button
-          className="m-2"
-          type="submit"
-          variant="bordered"
-          isDisabled={active}
-          value="SUPERADMIN"
-          onPress={changeRole}
-        >
-          {active ? (
-            <span className="ml-2">Skickar...</span>
-          ) : (
-            "Byt roll till Super Admin"
-          )}
-        </Button>
-        {/* <MyAccount /> */}
-      </Card>
+      <h1>Mitt konto</h1>
+      <div className="mb-6">
+        <ChangeRole />
+      </div>
+      <MyAccount />
     </Section>
   );
 }

@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
+
 import Section from "@/components/layout/Section";
 import InfoCard from "@/components/superadmin/Dashboard/InfoCard";
 import RevenueStats from "@/components/superadmin/Dashboard/RevenueStats";
 import useUserStore from "@/store/useUserStore";
 import { useApi } from "@/services/useApi";
+import ChangeRole from "@/components/MyAccount/ChangeRole";
 
 export default function Page() {
   const { user } = useUserStore();
@@ -39,7 +41,7 @@ export default function Page() {
 
       try {
         const res = await fetch(
-          `http://localhost:3000/prices/monthly/${totalSeats}`
+          `${import.meta.env.VITE_API_URL}/prices/monthly/${totalSeats}`
         );
         const { data } = await res.json();
         setTotalMonthlyRevenue(Number(data));
@@ -67,6 +69,10 @@ export default function Page() {
         <p className="font-medium text-lg mb-6">
           Välkommen åter, {user?.firstName}!
         </p>
+
+        <div className="mb-6">
+          <ChangeRole />
+        </div>
 
         <article className="flex flex-col sm:flex-row gap-4 w-full mb-10 ">
           <InfoCard

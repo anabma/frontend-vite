@@ -1,15 +1,36 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Card, CardBody, Select, SelectItem, Tabs, Tab } from "@heroui/react";
 
 export default function PriceCalculatorCard() {
   const [seats, setSeats] = useState(25);
   const [period, setPeriod] = useState("monthly");
+  const [monthlyPrice, setMonthlyPrice] = useState(0);
+  const [yearlyPrice, setYearlyPrice] = useState(0);
 
-  const seatPrice = 500;
-
-  const pricePerMonth = seats * seatPrice;
-  const priceToDisplay =
-    period === "monthly" ? pricePerMonth : pricePerMonth * 12;
+  useEffect(() => {
+    monthlyPriceFetch();
+    yearlyPriceFetch();
+  }, [period, seats])
+  const monthlyPriceFetch = async () => {
+    try {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/prices/monthly`)
+      const {data} = await response.json();
+      setMonthlyPrice(Number(data));
+    } catch (err) {
+      console.log(err)
+    }
+  }
+  const yearlyPriceFetch = async () => {
+    try {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/prices/yearly`)
+      const {data} = await response.json();
+      setYearlyPrice(Number(data));
+    } catch (err) {
+      console.log(err)
+    }
+  }
+  const seatPrice = period === "monthly" ? monthlyPrice : yearlyPrice;
+  const priceToDisplay = seats * seatPrice;
 
   return (
     <Card
@@ -26,12 +47,17 @@ export default function PriceCalculatorCard() {
         </div>
         <div className="flex flex-col justify-around items-end md:w-2/5  ">
           <p className="flex flex-col items-end">
-            <span className="text-4xl font-semibold">
-              {priceToDisplay.toLocaleString("sv-SE")} kr
-            </span>
-            <span className="text-red-700 text-2xl font-medium mb-6 md:m-0">
-              /{period === "monthly" ? "månad" : "år"}
-            </span>
+            {priceToDisplay ? 
+            <>
+              <span className="text-4xl font-semibold">
+                {priceToDisplay.toLocaleString("sv-SE") + "kr"}
+              </span>
+              <span className="text-red-700 text-2xl font-medium mb-6 md:m-0">
+                /månad
+              </span>
+            </> : 
+            <span className="text-4xl text-red-700 font-semibold">Kunde inte hämta priser</span>
+            }
           </p>
           <div className="flex flex-col gap-1">
             <Select

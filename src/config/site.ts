@@ -14,12 +14,12 @@ export const siteConfig = {
       { label: "Kom igång", href: "/onboarding" },
       {
         label: "Logga in",
-        href: "http://localhost:3000/auth/google",
+        href: `${import.meta.env.VITE_API_URL}/auth/google`,
         variant: "button",
         showWhenLoggedOut: true,
       },
       {
-        label: "Min profil",
+        label: "Inställningar",
         href: "#",
         variant: "dropdown",
         useUserName: true,
@@ -45,6 +45,11 @@ export const siteConfig = {
             roles: ["SUPERADMIN"],
           },
           {
+            label: "Hantera priser",
+            href: "/superadmin/edit-prices",
+            roles: ["SUPERADMIN"],
+          },
+          {
             label: "Hantera sidor",
             href: "/superadmin/edit-pages",
             roles: ["SUPERADMIN"],
@@ -64,7 +69,7 @@ export const siteConfig = {
       { label: "Frågor & Svar", href: "/faq" },
       { label: "Kom igång", href: "/onboarding" },
       { label: "Dashboard", href: "/dashboard", roles: ["USER", "ADMIN"], showWhenLoggedIn: true },
-      { label: "Logga in", href: "/login", showWhenLoggedOut: true },
+      { label: "Logga in", href: `${import.meta.env.VITE_API_URL}/auth/google`, showWhenLoggedOut: true },
       {
         label: "Logga ut",
         href: "/logout",
@@ -159,6 +164,7 @@ export const siteConfig = {
         href: "#",
         variant: "dropdown",
         children: [
+          { label: "Hantera priser", href: "/superadmin/edit-prices" },
           { label: "Hantera sidor", href: "/superadmin/edit-pages" },
           { label: "Hantera kurser", href: "/superadmin/edit-courses" },
           { label: "Gratis material", href: "/superadmin/edit-free-resources" },

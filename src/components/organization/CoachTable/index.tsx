@@ -26,13 +26,14 @@ export default function CoachTable({
   onCoachChange,
 }: CoachTableProps) {
   const queryClient = useQueryClient();
-  const { assignSeat, removeSeat } = useSeatManager();
 
   const modalRef = useRef<GeneralModalRef>(null);
   const [selectedCoach, setSelectedCoach] = useState<IUser | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
 
   const {
+    assignSeat,
+    removeSeat,
     confirmAssignSeat,
     confirmRemoveSeat,
     assignSeatModalRef,

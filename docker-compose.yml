@@ -21,7 +21,6 @@ services:
         - traefik.http.routers.${NORMALIZED_STACK_NAME}.tls.domains[0].main=cc25.chasacademy.dev
         - traefik.http.routers.${NORMALIZED_STACK_NAME}.tls.domains[0].sans=*.cc25.chasacademy.dev
         - traefik.http.services.${STACK_NAME}.loadbalancer.server.port=5000
-
 networks:
   traefik-public:
     external: true
