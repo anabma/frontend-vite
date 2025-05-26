@@ -17,17 +17,12 @@ export default function LogoutPage() {
           "Content-Type": "application/json",
         },
       });
-      
-      if (response.ok) {
-        const data = await response.json();
 
-      }
+      return;
     } catch (error) {
       console.error("Error: ", error);
     }
-  }
-
-
+  };
 
   useEffect(() => {
     clearUser();
@@ -36,7 +31,6 @@ export default function LogoutPage() {
       navigate("/");
     }, 500);
 
-    
     return () => clearTimeout(timeout);
   }, [clearUser, navigate]);
 
