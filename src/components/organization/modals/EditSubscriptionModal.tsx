@@ -5,6 +5,7 @@ import { Select, SelectItem, Button, Form, addToast } from "@heroui/react";
 import { useApi } from "@/services/useApi";
 import useUserStore from "@/store/useUserStore";
 import PriceCalculatorCard from "@/components/PriceCalculatorCard";
+import { useQueryClient } from "@tanstack/react-query";
 
 interface SubscriptionFormValues {
   plan: string;
@@ -14,6 +15,7 @@ interface SubscriptionFormValues {
 export default function EditSubscriptionModal() {
   const api = useApi();
   const { user, refreshUser } = useUserStore();
+  const queryClient = useQueryClient();
   const orgId = user?.organizationId;
   const subscription = user?.organization?.subscription;
 
@@ -36,8 +38,6 @@ export default function EditSubscriptionModal() {
   } = api.subscriptions.useUpdate();
 
   const onSubmit = (data: SubscriptionFormValues) => {
-    // console.log("Form submitted", data);
-
     if (!orgId) {
       addToast({
         title: "Fel",
@@ -70,7 +70,12 @@ export default function EditSubscriptionModal() {
       },
       {
         onSuccess: async () => {
+          queryClient.invalidateQueries({ queryKey: ["organizations", orgId] });
+          queryClient.invalidateQueries({ queryKey: ["subscriptions"] });
+          queryClient.invalidateQueries({ queryKey: ["seats"] });
+
           await refreshUser();
+
           addToast({
             title: "Abonnemanget har uppdaterats",
             description: "",
