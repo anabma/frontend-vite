@@ -27,6 +27,8 @@ export default function LogoutPage() {
     }
   }
 
+
+
   useEffect(() => {
     clearUser();
     clearCookies();
