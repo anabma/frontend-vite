@@ -106,7 +106,7 @@ export default function PageContent({ pageId, pageData }: PageContentProps) {
             timeout: 5000,
           });
         },
-      }
+      },
     );
   };
 

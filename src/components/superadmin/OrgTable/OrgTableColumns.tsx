@@ -18,6 +18,7 @@ import logo from "@/assets/logo_02.svg";
 function UserCountCell({ orgId }: { orgId: string }) {
   const api = useApi();
   const { data: usersData } = api.organizations.useOrganizationUsers(orgId);
+
   return (
     <div className="flex items-center gap-2">
       <img src={logo} alt="Users" className="w-4 h-4" />
@@ -54,7 +55,7 @@ function LoginButton() {
 }
 
 export function createOrgTableColumns(
-  onEdit: (org: IOrganization) => void
+  onEdit: (org: IOrganization) => void,
 ): Column<IOrganization>[] {
   return [
     { name: "Namn", uid: "name", sortable: true },

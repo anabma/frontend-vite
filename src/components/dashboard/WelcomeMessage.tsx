@@ -105,7 +105,7 @@ export default function WelcomeMessage() {
           onSettled: () => {
             setIsSaving(false);
           },
-        }
+        },
       );
     } catch (error) {
       console.error("Error updating profile:", error);

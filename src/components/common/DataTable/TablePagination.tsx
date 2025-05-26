@@ -31,7 +31,9 @@ export default function TablePagination({
         onChange={setPage}
       />
       {selectionMode !== "none" && (
-        <span className={`text-small ${dark ? 'text-white' : 'text-default-400'} mt-2 sm:mt-0`}>
+        <span
+          className={`text-small ${dark ? "text-white" : "text-default-400"} mt-2 sm:mt-0`}
+        >
           {selectedKeys === "all"
             ? "Allt är markerat"
             : `${selectedKeys.size} av ${itemCount} markerade`}

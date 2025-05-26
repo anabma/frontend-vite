@@ -34,7 +34,7 @@ export default function AddTeamModal({
   // Generate year options based on current year
   const currentYear = new Date().getFullYear();
   const yearOptions = Array.from({ length: 20 }, (_, i) =>
-    (currentYear - i).toString()
+    (currentYear - i).toString(),
   );
 
   // Gender options
@@ -127,7 +127,7 @@ export default function AddTeamModal({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form className="space-y-4" onSubmit={handleSubmit}>
       <div>
         <label htmlFor="year" className="block text-sm font-medium mb-1">
           Årskull

@@ -1,4 +1,3 @@
-import { useNavigate } from "react-router-dom";
 import { Button, Tooltip } from "@heroui/react";
 import { Icon } from "@iconify/react";
 
@@ -21,7 +20,6 @@ function AssignedUsersCell({ courseId }: { courseId: string }) {
 }
 
 export function createCourseTableColumns(
-  navigate: ReturnType<typeof useNavigate>,
   modalRef: React.RefObject<GeneralModalRef>,
 ): Column<ICourse>[] {
   return [

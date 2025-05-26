@@ -22,7 +22,6 @@ interface CoachTableProps {
 
 export default function CoachTable({
   coaches,
-  isLoading,
   onCoachChange,
 }: CoachTableProps) {
   const queryClient = useQueryClient();
@@ -32,8 +31,6 @@ export default function CoachTable({
   const [refreshKey, setRefreshKey] = useState(0);
 
   const {
-    assignSeat,
-    removeSeat,
     confirmAssignSeat,
     confirmRemoveSeat,
     assignSeatModalRef,
@@ -42,7 +39,7 @@ export default function CoachTable({
     renderRemoveSeatModal,
   } = useSeatManager({
     onSuccess: onCoachChange,
-    onError: (error) => console.error("Seat operation failed:", error)
+    onError: (error) => console.error("Seat operation failed:", error),
   });
 
   //Setup table actions
@@ -88,7 +85,7 @@ export default function CoachTable({
         label: "Kursplats",
         id: "seat",
         field: "seat",
-        transform: (coach: IUser) => coach.seat ? "Ja" : "Nej",
+        transform: (coach: IUser) => (coach.seat ? "Ja" : "Nej"),
       },
     ],
   });
@@ -128,7 +125,6 @@ export default function CoachTable({
         sortFunction={sortCoaches}
         filterSelects={filterSelects}
         selectionActions={selectionActions}
-        // onSelectionChange={selectCoach}
         selectionMode="multiple"
       />
       <GeneralModal ref={modalRef} title="Hantera tränare" size="md">

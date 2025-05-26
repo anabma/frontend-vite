@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Button, Input, Textarea, addToast } from "@heroui/react";
+import { Button, Input, Textarea } from "@heroui/react";
 
 import { ICourse } from "@/types/models/course";
 
@@ -47,7 +47,9 @@ export default function CourseForm({
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <label className="font-medium" htmlFor="course-name-input">Titel:</label>
+        <label className="font-medium" htmlFor="course-name-input">
+          Titel:
+        </label>
         <Input
           id="course-name-input"
           value={name}
@@ -58,18 +60,22 @@ export default function CourseForm({
       </div>
 
       <div>
-        <label className="font-medium" htmlFor="course-description-input">Beskrivning:</label>
+        <label className="font-medium" htmlFor="course-description-input">
+          Beskrivning:
+        </label>
         <Textarea
           id="course-description-input"
           value={description}
-          onValueChange={setDescription}
           placeholder="Ange kursens beskrivning"
           className="w-full"
+          onValueChange={setDescription}
         />
       </div>
 
       <div>
-        <label className="font-medium" htmlFor="course-learnifierid-input">Learnifier ID:</label>
+        <label className="font-medium" htmlFor="course-learnifierid-input">
+          Learnifier ID:
+        </label>
         <Input
           id="course-learnifierid-input"
           value={learnifierId}

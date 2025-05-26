@@ -287,7 +287,7 @@ export default function DocumentForm({
                       onLoad={() => {
                         return () =>
                           URL.revokeObjectURL(
-                            URL.createObjectURL(selectedImage)
+                            URL.createObjectURL(selectedImage),
                           );
                       }}
                     />

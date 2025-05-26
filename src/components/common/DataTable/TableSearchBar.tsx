@@ -22,7 +22,6 @@ export default function TableSearchBar({
 
   // Sync local state with props when value changes from outside
 
-
   // Debounce the actual search
   useEffect(() => {
     if (inputValue === value) return; // Skip if unchanged

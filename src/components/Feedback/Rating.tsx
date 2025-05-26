@@ -1,4 +1,5 @@
 import { useState } from "react";
+
 import { RatingProps } from "@/types";
 
 export default function Rating({ value, onChange }: RatingProps) {

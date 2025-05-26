@@ -81,7 +81,7 @@ export default function MyAccount() {
         <Button>Gå till Learnifier</Button>
       </div>
       <GeneralModal ref={modalRef} title="Välj en profilbild">
-        {() => 
+        {() => (
           <div className="flex flex-col items-center">
             <div className="flex flex-wrap gap-4 justify-center p-4">
               {avatarOptions.map((avatar, index) => (
@@ -97,14 +97,14 @@ export default function MyAccount() {
               ))}
             </div>
             <Button
-              onPress={() => handleAvatarSelect(DefaultLogo)}
               className="w-8"
               color="danger"
+              onPress={() => handleAvatarSelect(DefaultLogo)}
             >
               Ta bort bild
             </Button>
           </div>
-        }
+        )}
       </GeneralModal>
     </div>
   );

@@ -3,16 +3,15 @@ import type { GeneralModalRef } from "@/components/common/Modal";
 import { useRef } from "react";
 import { Button } from "@heroui/react";
 
+import { useApi } from "@/services/useApi";
 import Section from "@/components/layout/Section";
 import DocumentCard from "@/components/superadmin/Documents/DocumentCard";
-import { useApi } from "@/services/useApi";
 import AddingDocumentForm from "@/components/superadmin/Documents/AddingDocumentForm";
 
 export default function Page() {
   const api = useApi();
   const modalRef = useRef<GeneralModalRef>(null);
 
-  //READ
   const {
     data: docResponse,
     isLoading,
@@ -30,13 +29,10 @@ export default function Page() {
         new Date(b.createdAt!).getTime() - new Date(a.createdAt!).getTime(),
     );
 
-  //-------------------------------------------
-
   //Öppna modal för lägga till dokument
   const openModalForAdding = () => {
     modalRef.current?.open();
   };
-  //---------------------------
 
   const isEmpty = document.length === 0;
 

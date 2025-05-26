@@ -1,18 +1,11 @@
-import { useEffect, useState } from "react";
-
 import Section from "@/components/layout/Section";
 import AvailableSeats from "@/components/organization/cards/AvailableSeats";
 import PaymentMethod from "@/components/organization/PaymentMethod";
 import PaymentsList from "@/components/organization/PaymentsList";
 import PaymentsListMobile from "@/components/organization/PaymentListMobile";
 import SubscriptionCost from "@/components/organization/cards/SubscriptionCost";
-import useUserStore from "@/store/useUserStore";
-import { IOrganization } from "@/types";
 
 export default function Page() {
-  const { user } = useUserStore();
-  const organization = user?.organization;
-
   return (
     <>
       <Section>

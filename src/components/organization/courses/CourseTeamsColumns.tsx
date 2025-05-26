@@ -15,7 +15,12 @@ export function createCourseTeamsColumns(
       sortable: true,
       renderCell: (team) => (
         <div className="flex items-center gap-3">
-          <img src={DefaultLogo} alt="lag" width="25" className="rounded-full" />
+          <img
+            src={DefaultLogo}
+            alt="lag"
+            width="25"
+            className="rounded-full"
+          />
           <div className="font-medium">{`${team.gender} ${team.year}`}</div>
         </div>
       ),
@@ -38,9 +43,9 @@ export function createCourseTeamsColumns(
         </div>
       ),
       // renderCell: (team) => (
-        // <div className="flex flex-col gap-1">
-        //   {team.coaches.length} st
-        // </div>
+      // <div className="flex flex-col gap-1">
+      //   {team.coaches.length} st
+      // </div>
       // ),
     },
     {

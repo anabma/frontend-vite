@@ -160,7 +160,7 @@ export default function ManageCoachModal({
               <Icon
                 className={clsx(
                   "text-3xl",
-                  user.seat ? "text-blue-600" : "text-emerald-600"
+                  user.seat ? "text-blue-600" : "text-emerald-600",
                 )}
                 icon={user.seat ? "game-icons:read" : "zondicons:add-solid"}
               />

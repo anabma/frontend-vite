@@ -22,7 +22,7 @@ export default function SwitchUser() {
             navigate(userType === "superadmin" ? "/superadmin" : "/dashboard");
           }
 
-          console.log(response.data)
+          console.log(response.data);
           break;
         }
         default:

@@ -9,7 +9,6 @@ import { IRegisterFormInput } from "@/types";
 export default function RegisterForm() {
   const navigate = useNavigate();
 
-  const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [selectedSeats, setSelectedSeats] = useState<string>("175");
   const { register, handleSubmit, reset, setValue } =
@@ -38,10 +37,8 @@ export default function RegisterForm() {
 
       if (response.ok) {
         const data = await response.json();
-
         console.log(data);
         reset();
-        setSubmitted(true);
         setError(null);
         refreshUser();
 
@@ -62,14 +59,6 @@ export default function RegisterForm() {
       <Form onSubmit={handleSubmit(onSubmit)}>
         <div className="flex flex-col gap-4 justify-center mb-10 w-full">
           <div className="flex flex-col sm:flex-row gap-4">
-            {/* <Input
-                isRequired
-                labelPlacement="outside"
-                label="Förnamn"
-                placeholder="Enter your first name"
-                type="text"
-                {...register("firstName")}
-              /> */}
             <Input
               value={user ? user.firstName : ""}
               label="Förnamn"
@@ -86,24 +75,8 @@ export default function RegisterForm() {
               type="text"
               isDisabled={true}
             />
-            {/* <Input
-                isRequired
-                label="Efternamn"
-                labelPlacement="outside"
-                placeholder="Enter your last name"
-                type="text"
-                {...register("lastName")}
-              /> */}
           </div>
           <div className="flex flex-col sm:flex-row gap-4">
-            {/* <Input
-                isRequired
-                label="Email"
-                labelPlacement="outside"
-                placeholder="Enter your email"
-                type="email"
-                {...register("email")}
-              /> */}
             <Input
               value={user ? user.email : ""}
               label="Email"
@@ -112,14 +85,6 @@ export default function RegisterForm() {
               type="text"
               isDisabled={true}
             />
-            {/* <Input
-                isRequired
-                label="Telefonnummer"
-                labelPlacement="outside"
-                placeholder="Enter your phone number"
-                type="tel"
-                {...register("phone")}
-              /> */}
           </div>
           <div className="flex flex-col sm:flex-row gap-4">
             <Input

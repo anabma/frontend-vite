@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { Card, CardBody, Chip } from "@heroui/react";
+
 import GeneralModal, { GeneralModalRef } from "@/components/common/Modal";
 import { IOrganization } from "@/types/models/organization";
 import { useApi } from "@/services/useApi";
@@ -96,6 +97,7 @@ export default function OrgTableModal({
       >
         {(data) => {
           const org = data as IOrganization;
+
           if (!org) return null;
 
           // Update ref and state
