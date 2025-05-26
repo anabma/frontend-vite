@@ -15,7 +15,7 @@ export default function AvailableSeats({ className }: { className?: string }) {
 
   const { user } = useUserStore();
   const seatStats = user?.organization?.seatStats;
-  const total = seatStats?.total || 0;
+  const seatLimit = seatStats?.total || 0;
   const usedSeats = seatStats?.used || 0;
   const availableSeats = seatStats?.available || 0;
 
@@ -40,7 +40,7 @@ export default function AvailableSeats({ className }: { className?: string }) {
           <div>
             <div className="text-xl font-bold">Kursplatser</div>
             <div>
-              <span className="font-semibold">Totalt:</span> {total} st
+              <span className="font-semibold">Totalt:</span> {seatLimit} st
             </div>
             <div>
               <span className="font-semibold">Använda:</span> {usedSeats} st
@@ -55,7 +55,7 @@ export default function AvailableSeats({ className }: { className?: string }) {
               svg: "w-28 h-28",
             }}
             strokeWidth={5}
-            value={Math.max(availableSeats, 0)}
+            value={(usedSeats / seatLimit) * 100}
             color="success"
             aria-label="Antal kursplatser"
           />
