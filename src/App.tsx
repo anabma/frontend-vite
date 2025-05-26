@@ -3,7 +3,6 @@ import { useRoutes } from "react-router-dom";
 
 import useUserStore from "./store/useUserStore";
 
-import { API_BASE_URL } from "@/config/api";
 import { routes } from "@/routes";
 
 function App() {
@@ -35,17 +34,6 @@ function App() {
   }, []);
 
   const element = useRoutes(routes);
-
-  useEffect(() => {
-    fetch(`${apiUrl}/api/data`)
-      .then((response) => response.json())
-      .then((data) => {
-        console.log("API Data:", data);
-      })
-      .catch((error) => {
-        console.error("Error fetching data:", error);
-      });
-  }, []);
 
   return element;
 }
