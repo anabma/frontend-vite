@@ -25,14 +25,13 @@ export default function MyAccount() {
   });
 
   const handleAvatarSelect = (img: string) => {
-    console.log(user);
     if (!user?.id) {
       console.error("Cannot update profile - user ID is missing");
+
       return;
     }
 
     updateProfileImage({
-      id: user.id,
       data: { profileImage: img },
     });
   };

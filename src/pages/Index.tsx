@@ -121,7 +121,7 @@ export default function IndexPage() {
             </div>
           </Hero>
           <Section classes={{ innerContainer: "mt-14 mb-14" }} maxWidth="5xl">
-            <div className="flex gap-8 flex-col md:flex-row md:gap-20">
+            <div className="flex gap-8 flex-col md:flex-row md:gap-20 text-center sm:text-left">
               <div className="flex flex-col">
                 <div className="flex flex-col gap-4">
                   <h2 className="text-branding1 text-4xl">
@@ -141,22 +141,28 @@ export default function IndexPage() {
               </div>
               <div>
                 <div className="flex flex-col">
-                  <h4 className="flex gap-2 items-center mb-2">
-                    <Icon className="text-branding3" icon="octicon:goal-24" />
-                    Spelaren i centrum
-                  </h4>
+                  <div className="flex items-center justify-center sm:justify-start gap-4">
+                    <Icon
+                      className="text-branding3 text-3xl"
+                      icon="octicon:goal-24"
+                    />
+                    <h3 className="text-3xl mb-2">Spelaren i centrum</h3>
+                  </div>
                   <p>
                     Vår vision är att utbilda starka och intelligenta
                     fotbollsspelare med en god teknisk plattform som är redo för
                     en elitsatsning eller seniorspel.
                   </p>
-                  <h4 className="flex gap-2 items-center mt-5 mb-2">
+                  <div className="flex items-center justify-center sm:justify-start gap-4">
                     <Icon
-                      className="text-branding3"
+                      className="text-branding3 text-3xl"
                       icon="ion:binoculars-outline"
                     />
-                    En helhetssyn på spelarutbildning
-                  </h4>
+                    <h3 className="text-3xl mt-5 mb-2">
+                      En helhetssyn på spelarutbildning
+                    </h3>
+                  </div>
+
                   <p>
                     Vi bygger vår spelarutbildning på vetenskaplig forskning
                     genom att skapa en utvecklingsmiljö där fysisk, teknisk och
@@ -223,7 +229,7 @@ export default function IndexPage() {
               }}
             >
               <div>
-                <h3>Från bollkul till seniorfotboll</h3>
+                <h2 className="text-4xl">Från bollkul till seniorfotboll</h2>
                 <p>Läs mer om hur vi skapar en röd tråd i spelarutveckling</p>
                 <Link to="/spelarutbildningsplan">
                   <Button className="bg-branding2 mt-4">Läs mer här</Button>

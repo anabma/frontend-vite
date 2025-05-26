@@ -2,10 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
-/* font-family: 'Inter Variable', sans-serif; */
-/* font-family: 'Fira Sans', sans-serif; */
 /* font-family: 'Barlow', sans-serif; */
 /* font-family: 'Barlow Semi Condensed', sans-serif; */
+
+* {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
 
 body {
   font-family: 'Barlow', sans-serif;

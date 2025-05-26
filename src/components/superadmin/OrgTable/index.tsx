@@ -15,7 +15,6 @@ import { GeneralModalRef } from "@/components/common/Modal";
 
 
 export default function OrgTable({ orgs }: { orgs: IOrganization[] }) {
-  const navigate = useNavigate();
   const modalRef = useRef<GeneralModalRef>(null);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
@@ -29,6 +28,7 @@ export default function OrgTable({ orgs }: { orgs: IOrganization[] }) {
   return (
     <>
       <DataTable<IOrganization>
+        dark
         items={orgs}
         columns={columns}
         getRowKey={(item) => item.id}
