@@ -19,7 +19,6 @@ export default function StatisticsCard() {
   // Get coaches
   const { data: usersResponse } = api.users.useFilterUsers({
     organizationId: user?.organizationId,
-    role: "USER",
   });
 
   // Get teams

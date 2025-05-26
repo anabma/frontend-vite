@@ -25,11 +25,7 @@ export default function TeamPage() {
   return (
     <>
       <Section>
-        <h1 className="mb-0">Våra lag</h1>
-        <p className="mb-4 font-bold">{user?.organization?.name}</p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 justify-center pb-6">
-          <TeamsCard />
-        </div>
+        <h1>Våra lag</h1>
       </Section>
       <Section className="bg-branding3">
         <div className="flex">

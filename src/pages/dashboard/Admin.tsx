@@ -1,7 +1,7 @@
 import WelcomeMessage from "@/components/dashboard/WelcomeMessage";
 import Section from "@/components/layout/Section";
 import StatisticsCard from "@/components/organization/cards/StatisticsCard";
-import AvailableSeats from "@/components/organization/cards/AvailableSeats";
+import SeatsCard from "@/components/organization/cards/SeatsCard";
 import ChangeRole from "@/components/MyAccount/ChangeRole";
 
 export default function AdminDashboard() {
@@ -15,7 +15,7 @@ export default function AdminDashboard() {
         <Section>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <StatisticsCard />
-            <AvailableSeats className="bg-white" />
+            <SeatsCard className="bg-white" />
           </div>
         </Section>
       </div>
