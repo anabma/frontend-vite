@@ -208,11 +208,6 @@ export default function SeatsModal() {
   // Create columns
   const columns = [
     {
-      name: "Kursplats ID",
-      uid: "seatId",
-      renderCell: (seat: ISeat) => seat.id,
-    },
-    {
       name: "Användare",
       uid: "userName",
       renderCell: (seat: ISeat) => seat.user?.fullName || "N/A",
