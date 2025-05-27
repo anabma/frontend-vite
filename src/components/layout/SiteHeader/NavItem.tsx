@@ -27,7 +27,7 @@ export default function NavItem({ item, bordered }: NavItemProps) {
       return (
         <Button
           as={Link}
-          href={item.href}
+          to={item.href}
           radius="sm"
           variant="bordered"
           className="nav-item bg-white text-black border-1 border-branding1"
