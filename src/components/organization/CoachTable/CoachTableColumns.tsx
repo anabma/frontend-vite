@@ -44,17 +44,29 @@ export function createCoachTableColumns(
       renderCell: (coach) => (
         <div className="flex flex-col gap-1">
           {coach.role !== "ADMIN" && coach.teams && coach.teams.length > 0 ? (
-            coach.teams.map((team, index) => (
-              <Chip
-                key={index}
-                size="sm"
-                variant="flat"
-                color={team.gender === "Pojkar" ? "danger" : "warning"}
-                className="text-xs"
-              >
-                {team.gender} {team.year}
-              </Chip>
-            ))
+            <>
+              {coach.teams.slice(0, 2).map((team, index) => (
+                <Chip
+                  key={index}
+                  size="sm"
+                  variant="flat"
+                  color={team.gender === "Pojkar" ? "danger" : "warning"}
+                  className="text-xs"
+                >
+                  {team.gender} {team.year}
+                </Chip>
+              ))}
+              {coach.teams.length > 3 && (
+                <Chip
+                  size="sm"
+                  variant="flat"
+                  color="default"
+                  className="text-xs"
+                >
+                  +{coach.teams.length - 2} till...
+                </Chip>
+              )}
+            </>
           ) : (
             <span className="text-gray-500">Inga lag</span>
           )}

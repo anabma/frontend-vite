@@ -1,4 +1,4 @@
-import { Link } from "@heroui/react";
+import { Link } from "react-router-dom";
 
 import Logo from "@/assets/logo_01.svg";
 
@@ -11,17 +11,17 @@ export default function Footer() {
       </div>
 
       <div className="flex flex-col gap-2 md:flex-row lg:gap-7">
-        <Link color="foreground" href="/faq" underline="hover">
+        <Link color="foreground" to="/faq" className="link dark">
           Frågor & Svar
         </Link>
         <Link
           color="foreground"
-          href="/spelarutbildningsplan"
-          underline="hover"
+          to="/spelarutbildningsplan"
+          className="link dark"
         >
           Vår Spelarutbildningsplan
         </Link>
-        <Link color="foreground" href="/free-resources" underline="hover">
+        <Link color="foreground" to="/free-resources" className="link dark">
           Gratis material
         </Link>
       </div>
