@@ -56,7 +56,7 @@ export default function AvailableSeats({ className }: { className?: string }) {
       </StatsCard>
 
       {/* Modal: Hantera kursplatser */}
-      <GeneralModal ref={seatsModalRef} title="Hantera kursplatser">
+      <GeneralModal ref={seatsModalRef} title="Hantera kursplatser" size="md">
         {() => <SeatsModal />}
       </GeneralModal>
     </>

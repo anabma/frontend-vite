@@ -60,25 +60,14 @@ export default function MyAccount() {
       </div>
       <div className="flex flex-col gap-3 md: w-full">
         <p className="font-semibold ">Namn</p>
-        <Input
-          isDisabled
-          className=""
-          defaultValue={user?.fullName}
-          type="text"
-        />
+        <Input isDisabled value={user?.fullName || "Namn"} type="text" />
         <p className="font-semibold ">Email</p>
-        <Input
-          isDisabled
-          className=""
-          defaultValue={user?.email}
-          type="email"
-        />
+        <Input isDisabled value={user?.email || "Email"} type="email" />
         <p className="font-semibold">Inloggning</p>
         <Button>
           <img src="/g_logo.svg" alt="Google logo" className="w-6" />
           Konto kopplat till Google
         </Button>
-        <Button>Gå till Learnifier</Button>
       </div>
       <GeneralModal ref={modalRef} title="Välj en profilbild">
         {() => (

@@ -2,12 +2,13 @@ import { useRef } from "react";
 import { CircularProgress } from "@heroui/react";
 import clsx from "clsx";
 
-import StatsCard from "./StatsCard";
 import GeneralModal, { GeneralModalRef } from "../Modals/Modal";
 import SeatsModal from "../../../app/organization/courses/SeatsModal";
 
+import StatsCard from "./StatsCard";
+
 import useUserStore from "@/store/useUserStore";
-import EditSubscriptionModal from "@/app/organization/courses/EditSubscriptionModal";
+import EditSubscriptionModal from "@/app/organization/settings/Subscription/EditSubscriptionModal";
 
 export default function AvailableSeats({ className }: { className?: string }) {
   const seatsModalRef = useRef<GeneralModalRef>(null);
@@ -63,7 +64,7 @@ export default function AvailableSeats({ className }: { className?: string }) {
       </StatsCard>
 
       {/* Modal: Hantera kursplatser */}
-      <GeneralModal ref={seatsModalRef} title="Hantera kursplatser">
+      <GeneralModal ref={seatsModalRef} title="Hantera kursplatser" size="md">
         {() => <SeatsModal />}
       </GeneralModal>
 

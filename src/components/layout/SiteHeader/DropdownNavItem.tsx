@@ -5,6 +5,7 @@ import {
   DropdownMenu,
   DropdownItem,
 } from "@heroui/react";
+import { Link } from "react-router-dom";
 import clsx from "clsx";
 import { Icon } from "@iconify/react/dist/iconify.js";
 
@@ -44,6 +45,7 @@ export default function DropdownNavItem({
         {item.children?.map((child: SiteHeaderNavItem, index: number) => (
           <DropdownItem
             key={`${item.label}-${child.href}-${child.label}-${index}`}
+            as={Link}
             href={child.href}
             className={clsx({
               "text-primary font-medium": child.variant === "highlight",

@@ -4,7 +4,7 @@ import StatsCard from "./StatsCard";
 
 import useUserStore from "@/store/useUserStore";
 import GeneralModal, { GeneralModalRef } from "@/components/common/Modals/Modal";
-import EditSubscriptionModal from "@/app/organization/courses/EditSubscriptionModal";
+import EditSubscriptionModal from "@/app/organization/settings/Subscription/EditSubscriptionModal";
 
 export default function SubscriptionCost() {
   const subscriptionModalRef = useRef<GeneralModalRef>(null);
