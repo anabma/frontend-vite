@@ -25,6 +25,7 @@ export default function LogoutPage() {
 
   useEffect(() => {
     clearUser();
+    refreshUser();
     clearCookies();
     const timeout = setTimeout(() => {
       navigate("/");
