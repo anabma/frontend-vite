@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { Input, Form, Button, Select, SelectItem } from "@heroui/react";
 
+import { API_BASE_URL } from "@/config/api";
 import useUserStore from "@/store/useUserStore";
 import { IRegisterFormInput } from "@/types";
 
@@ -18,11 +19,10 @@ export default function RegisterForm() {
   useEffect(() => {
     setValue("seats", Number(selectedSeats));
   }, [selectedSeats, setValue]);
-  const apiUrl = import.meta.env.VITE_API_URL;
 
   const onSubmit: SubmitHandler<IRegisterFormInput> = async (data) => {
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL}/demo`, {
+      const response = await fetch(`${API_BASE_URL}/demo`, {
         method: "POST",
         credentials: "include",
         headers: {
@@ -40,7 +40,7 @@ export default function RegisterForm() {
         console.log(data);
         reset();
         setError(null);
-        refreshUser();
+        await refreshUser();
 
         // Redirect
         navigate(user?.role === "SUPERADMIN" ? "/superadmin" : "/dashboard");
