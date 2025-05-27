@@ -7,7 +7,7 @@ import GeneralModal, { GeneralModalRef } from "../Modals/Modal";
 import SeatsModal from "../../../app/organization/courses/SeatsModal";
 
 import useUserStore from "@/store/useUserStore";
-import EditSubscriptionModal from "@/app/organization/courses/EditSubscriptionModal";
+import EditSubscriptionModal from "@/app/organization/settings/Subscription/EditSubscriptionModal";
 
 export default function AvailableSeats({ className }: { className?: string }) {
   const seatsModalRef = useRef<GeneralModalRef>(null);
