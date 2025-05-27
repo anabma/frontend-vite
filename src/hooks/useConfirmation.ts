@@ -1,6 +1,6 @@
 import { useRef, useState, useCallback, ReactNode } from "react";
 
-import { GeneralModalRef } from "@/components/common/Modal";
+import { GeneralModalRef } from "@/components/common/Modals/Modal";
 
 interface UseConfirmationOptions<T> {
   title?: string | ((data: T) => string);

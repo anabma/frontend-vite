@@ -1,5 +1,5 @@
-import UserSettings from "@/pages/my-account/UserSettings";
-import ConsumeInviteCode from "@/pages/auth/RegisterToOrg";
+import UserSettings from "@/app/my-account";
+import ConsumeInviteCode from "@/app/auth/InviteCode/RegisterToOrg";
 
 export const myAccountRoutes = [
   {

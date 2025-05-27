@@ -2,7 +2,7 @@ import { MutableRefObject } from "react";
 
 import { IFeedback } from "./models";
 
-import { GeneralModalRef } from "@/components/common/Modal";
+import { GeneralModalRef } from "@/components/common/Modals/Modal";
 
 export interface ITrainingCard {
   title: string;

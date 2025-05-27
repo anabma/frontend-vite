@@ -1,10 +1,10 @@
-import Index from "@/pages/Index";
-import Spelarutbildningsplan from "@/pages/frontpage/Spelarutbildningsplan";
-import Faq from "@/pages/frontpage/Faq";
-import Contact from "@/pages/frontpage/Contact";
-import FreeMaterial from "@/pages/frontpage/FreeMaterial";
-import Login from "@/pages/auth/Login";
-import Onboarding from "@/pages/auth/Onboarding";
+import Index from "@/app/public/Index";
+import Spelarutbildningsplan from "@/app/public/PlayerDevelopmentPlan";
+import Faq from "@/app/public/FAQ";
+import Contact from "@/app/public/Contact";
+import FreeMaterial from "@/app/public/FreeResources";
+import Login from "@/app/auth/Login";
+import Onboarding from "@/app/public/Onboarding";
 
 export const publicRoutes = [
   { index: true, element: <Index /> },
