@@ -19,7 +19,10 @@ export function createCoachTableColumns(
         <img
           src={user.profileImage || DefaultLogo}
           alt="profilbild"
-          width="35"
+          className="w-9 h-9 rounded-full object-cover"
+          onError={(e) => {
+            e.currentTarget.src = DefaultLogo;
+          }}
         />
       ),
     },
