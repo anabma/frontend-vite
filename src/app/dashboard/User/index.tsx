@@ -1,4 +1,4 @@
-import MyCourses from "./UserCourses";
+import MyCourses from "../UserCourses";
 
 import WelcomeMessage from "@/app/dashboard/WelcomeMessage";
 import Section from "@/components/layout/Section";

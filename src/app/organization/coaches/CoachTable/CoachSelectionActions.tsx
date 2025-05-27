@@ -1,8 +1,5 @@
-import { addToast } from "@heroui/react";
-
 import { SelectionAction } from "@/components/common/DataTable";
 import { IUser } from "@/types";
-import { useApi } from "@/services/useApi";
 import { exportToCSV } from "@/utils/exportUtils";
 
 /**
@@ -15,7 +12,6 @@ export function useCoachSelectionActions(options?: {
   onSuccess?: () => void;
   onError?: (error: Error) => void;
 }): SelectionAction<IUser>[] {
-  const api = useApi();
 
   return [
     {

@@ -1,9 +1,10 @@
 import { useCallback } from "react";
 
+import CoachTable from "./CoachTable";
+
 import useUserStore from "@/store/useUserStore";
 import { useApi } from "@/services/useApi";
 import Section from "@/components/layout/Section";
-import CoachTable from "@/components/organization/CoachTable";
 import CoachesCard from "@/components/common/Cards/CoachesCard";
 import SeatsCard from "@/components/common/Cards/SeatsCard";
 

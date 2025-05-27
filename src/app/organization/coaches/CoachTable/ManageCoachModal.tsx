@@ -4,13 +4,14 @@ import { Icon } from "@iconify/react";
 import clsx from "clsx";
 import { useQueryClient } from "@tanstack/react-query";
 
+import AddTeamModal from "./AddTeamToCoachModal";
+import AddCourseModal from "./AddCourseToCoachModal";
+
 import { useApi } from "@/services/useApi";
+import { ITeam, IUser, ICourse } from "@/types";
 import { useSeatManager } from "@/hooks/useSeatManager";
 import GeneralModal, { GeneralModalRef } from "@/components/common/Modals/Modal";
 import ConfirmationModal from "@/components/common/Modals/ConfirmationModal";
-import AddTeamModal from "@/components/organization/CoachTable/AddTeamToCoachModal";
-import AddCourseModal from "@/components/organization/CoachTable/AddCourseToCoachModal";
-import { ITeam, IUser, ICourse } from "@/types";
 import Logo from "@/assets/logo_02.svg";
 
 export default function ManageCoachModal({

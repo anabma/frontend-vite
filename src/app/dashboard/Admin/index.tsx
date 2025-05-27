@@ -3,7 +3,7 @@ import Section from "@/components/layout/Section";
 import StatisticsCard from "@/components/common/Cards/StatisticsCard";
 import SeatsCard from "@/components/common/Cards/SeatsCard";
 import ChangeRole from "@/components/testing/ChangeRole";
-import MyCourses from "@/app/dashboard/User/UserCourses";
+import MyCourses from "@/app/dashboard/UserCourses";
 
 export default function AdminDashboard() {
   return (

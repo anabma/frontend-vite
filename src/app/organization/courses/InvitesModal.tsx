@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Snippet, Button, addToast } from "@heroui/react";
 
 import { useApi } from "@/services/useApi";

@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 
-import ManageCoachModal from "../CoachTable/ManageCoachModal";
+import ManageCoachModal from "../coaches/CoachTable/ManageCoachModal";
 
 import { createCourseCoachesColumns } from "./CourseCoachesColumns";
 

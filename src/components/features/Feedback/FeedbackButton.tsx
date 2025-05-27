@@ -2,7 +2,7 @@ import { useState, useRef } from "react";
 import { Button } from "@heroui/react";
 import { MdFeedback } from "react-icons/md";
 
-import FeedbackFormModal from "@/components/Feedback/FeedbackFormModal";
+import FeedbackFormModal from "@/components/features/Feedback/FeedbackFormModal";
 import { GeneralModalRef } from "@/components/common/Modals/Modal";
 
 export default function FeedBackButton() {
