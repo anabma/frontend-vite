@@ -53,7 +53,7 @@ export default function MyCourses() {
               <CourseCard key={course.id || course.name} course={course} />
             ))
           ) : (
-            <div className="text-white">
+            <div className="text-white text-center">
               <p>
                 {!hasSeat
                   ? "Du är inte tilldelad en kursplats."
