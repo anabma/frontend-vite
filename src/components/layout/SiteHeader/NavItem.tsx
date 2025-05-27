@@ -15,8 +15,6 @@ interface NavItemProps {
 export default function NavItem({ item, bordered }: NavItemProps) {
   const { user } = useUserStore();
 
-  // Handle Navbar updating incorrectly
-  if (!user) item.variant = "button";
   // Handle dropdown variant
   if (item.variant === "dropdown" && item.children?.length) {
     return <DropdownNavItem item={item} bordered={bordered} />;
@@ -65,7 +63,7 @@ export default function NavItem({ item, bordered }: NavItemProps) {
         <Link
           className={clsx(
             linkStyles({ color: "foreground" }),
-            "data-[active=true]:text-branding1 data-[active=true]:font-medium"
+            "data-[active=true]:text-branding1 data-[active=true]:font-medium",
           )}
           color="foreground"
           href={item.href}
