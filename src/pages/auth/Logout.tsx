@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import useUserStore from "@/store/useUserStore";
 
 export default function LogoutPage() {
-  const { clearUser, refreshUser } = useUserStore();
+  const { clearUser, refreshUser, user } = useUserStore();
   const navigate = useNavigate();
   const apiUrl = import.meta.env.VITE_API_URL;
 
@@ -17,21 +17,24 @@ export default function LogoutPage() {
           "Content-Type": "application/json",
         },
       });
-
     } catch (error) {
       console.error("Error: ", error);
     }
   };
+  };
 
   useEffect(() => {
     clearUser();
-    clearCookies();
     refreshUser();
+    clearCookies();
     const timeout = setTimeout(() => {
+      clearUser();
       navigate("/");
-    }, 500);
+    }, 1000);
 
-    return () => clearTimeout(timeout);
+    return () => {
+      if (!user) clearTimeout(timeout);
+    };
   }, [clearUser, navigate]);
 
   return (

@@ -19,40 +19,33 @@ export default function Page() {
 
   return (
     <>
-      <Section classes={{ innerContainer: "" }} maxWidth="5xl">
-        <h1 className="text-branding1">
-          Vår Spelarutbildningsplan
-          {/* Vår filosofi */}
-          {/* {config ? backendHelper(config.spelarutbildningsplan.sections, "main")?.title : "Vår Spelarutbildningsplan"} */}
-        </h1>
-        <div className="flex flex-col md:flex-row gap-10">
-          <div className="flex flex-col">
-            <h3 className="text-branding3 mt-10">Vår filosofi</h3>
-            <div className="flex flex-col gap-10">
-              <p>
-                Vi hjälper föreningar att ge barn och ungdomar den
-                fotbollsutbildning de efterfrågar – mer fotboll, fler utmaningar
-                och en tydlig utvecklingsväg.
-                {/* {config ? backendHelper(config.spelarutbildningsplan.sections, "main")?.text : lorem.generateSentences(3)} */}
-              </p>
-              <p>
-                Förutom att utveckla spelarna höjer vi även lägstanivån på
-                föreningens tränare. Vi säkerställer att alla tränare följer en
-                tydlig plan där utbildningsnivån ökar inkrementellt varje år –
-                oavsett vem som står på sidlinjen. Detta ger föreningen en
-                hållbar modell för spelarutveckling och garanterar att varje
-                generation av spelare får rätt utmaningar vid rätt tidpunkt.
-              </p>
-              <p>
-                Med en metodik baserad på SvFF:s och UEFA:s utbildningsmodeller
-                tar vi teorin in i praktiken och skapar en utvecklingsmiljö där
-                spelarna kan växa tekniskt, taktiskt och mentalt över tid.
-              </p>
-              <div className="flex justify-around items-center">
-                <img className="w-12" src={svffImage} alt="svff logo" />
-                <img className="w-16" src={uefaImage} alt="uefa logo" />
-              </div>
+      <Section classes={{innerContainer: "" }}
+        maxWidth="5xl">
+          <h1 className="text-branding1">
+            Vår Spelarutbildningsplan
+          </h1>
+          <div className="flex flex-col md:flex-row gap-10">
+        
+          
+        <div className="flex flex-col">
+          
+          <h3 className="text-branding3 mt-10">Vår filosofi</h3>
+          <div className="flex flex-col gap-10">
+            <p>
+              Vi hjälper föreningar att ge barn och ungdomar den fotbollsutbildning de efterfrågar – mer fotboll, fler utmaningar och en tydlig utvecklingsväg.
+            </p>
+            <p>
+              Förutom att utveckla spelarna höjer vi även lägstanivån på föreningens tränare. 
+              Vi säkerställer att alla tränare följer en tydlig plan där utbildningsnivån ökar inkrementellt varje år – oavsett vem som står på sidlinjen. Detta ger föreningen en hållbar modell för spelarutveckling och garanterar att varje generation av spelare får rätt utmaningar vid rätt tidpunkt.
+            </p>
+            <p>
+              Med en metodik baserad på SvFF:s och UEFA:s utbildningsmodeller tar vi teorin in i praktiken och skapar en utvecklingsmiljö där spelarna kan växa tekniskt, taktiskt och mentalt över tid. 
+            </p>
+            <div className="flex justify-around items-center">
+              <img className="w-12" src={svffImage} alt="svff logo" />
+              <img className="w-16" src={uefaImage} alt="uefa logo" />
             </div>
+          </div>
           </div>
           <div className="flex items-center">
             <img className="rounded-lg" src={firstSectionImage} alt="team" />
@@ -112,7 +105,8 @@ export default function Page() {
           </div>
         </div>
       </Section>
-      <Section maxWidth="4xl">
+      <Section
+        maxWidth="4xl">
         <div>
           <h3 className="text-branding1 mb-2">Spelaren i centrum</h3>
           <p className="mb-6 font-medium">
@@ -199,39 +193,21 @@ export default function Page() {
               subtitle="(3v3 – 5v5)"
               icon="ph:soccer-ball-thin"
               textContent="Fokus på en-mot-en-situationer, individuell markering och grundläggande speldjup och spelbredd. "
-              // textContent={
-              //   config
-              //     ? backendHelper(config.landingpage.sections, "featureCard1")
-              //         ?.text
-              //     : lorem.generateSentences(1)
-              // }
-            />
-            <FeatureCard
+              />
+              <FeatureCard
               className="text-branding3"
               title="Mellanstora spelformer"
               subtitle="(7v7 – 9v9)"
               icon="icon-park-twotone:soccer-one"
               textContent="Introduktion av zonförsvar, understöd och samarbete för att skapa struktur i spelet."
-              // textContent={
-              //   config
-              //     ? backendHelper(config.landingpage.sections, "featureCard1")
-              //         ?.text
-              //     : lorem.generateSentences(1)
-              // }
-            />
-            <FeatureCard
+              />
+              <FeatureCard
               className="text-branding3"
               title="Större spelformer"
               subtitle="(11v11)"
               icon="game-icons:soccer-kick"
               textContent="Tydliga lagdelar, samverkan mellan försvar, mittfält och anfall samt taktiska principer som press, understöd och spelytor."
-              // textContent={
-              //   config
-              //     ? backendHelper(config.landingpage.sections, "featureCard1")
-              //         ?.text
-              //     : lorem.generateSentences(1)
-              // }
-            />
+              />
           </FeatureCardGroup>
         </div>
       </Section>
