@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import useUserStore from "@/store/useUserStore";
 
 export default function LogoutPage() {
-  const clearUser = useUserStore((state) => state.clearUser);
+  const { clearUser } = useUserStore();
   const navigate = useNavigate();
   const apiUrl = import.meta.env.VITE_API_URL;
 
