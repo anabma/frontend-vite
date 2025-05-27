@@ -16,7 +16,7 @@ export default function SubscriptionCost() {
 
   useEffect(() => {
     fetchTotalCost();
-  }, []);
+  }, [user]);
   const fetchTotalCost = async () => {
     try {
       // TODO: fetch URLen ska uppdateras senare och byta ut yearly mot någon var med det valet orgen har (yearly/monthly) när funktionalitet finns
