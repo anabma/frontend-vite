@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button, addToast } from "@heroui/react";
 
 import SectionList from "./SectionList";
@@ -25,6 +25,11 @@ export default function PageContent({ pageId, pageData }: PageContentProps) {
 
   // Get the sections from the page data
   const sections = pageData?.sections || [];
+
+  useEffect(() => {
+    setSelectedSection(null);
+    setIsCreatingSection(false);
+  }, [pageId]);
 
   const handleSectionSelect = (sectionId: string) => {
     setSelectedSection(sectionId);

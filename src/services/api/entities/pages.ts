@@ -59,7 +59,8 @@ export const createPagesApiHooks = (queryClient: QueryClient) => {
 
           return response.data;
         },
-        enabled: !!page,
+        enabled: !!page && !!sectionId && !!content,
+        staleTime: 0,
       });
     },
 

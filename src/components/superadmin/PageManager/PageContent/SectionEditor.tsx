@@ -79,7 +79,7 @@ export default function SectionEditor({
     setId("");
     setTitle("");
     setText("");
-  }, [sectionId, mode]);
+  }, [sectionId, mode, pageId]);
 
   // Update section mutation
   const handleSave = async () => {
