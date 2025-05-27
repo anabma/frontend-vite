@@ -7,7 +7,7 @@ import { API_BASE_URL } from "@/config/api";
 import { routes } from "@/routes";
 
 function App() {
-  const { setUser, refreshUser } = useUserStore();
+  const { setUser, refreshUser, clearUser } = useUserStore();
 
   useEffect(() => {
     const getUserDetails = async () => {
@@ -23,7 +23,9 @@ function App() {
 
         setUser(data);
         refreshUser();
-
+        if (!response.ok) {
+          clearUser();
+        }
         return data;
       } catch (error) {
         console.error("Error: ", error);
