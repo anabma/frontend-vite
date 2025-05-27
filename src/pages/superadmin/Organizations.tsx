@@ -25,7 +25,7 @@ export default function Page() {
   return (
     <>
       <Section>
-        <h1 className="mb-4">Föreningar</h1>
+        <h1>Föreningar</h1>
       </Section>
       <Section className="bg-branding3">
         <OrgTable orgs={orgs} />

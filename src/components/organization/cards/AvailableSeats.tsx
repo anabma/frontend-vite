@@ -48,9 +48,9 @@ export default function AvailableSeats({ className }: { className?: string }) {
               svg: "w-28 h-28",
             }}
             strokeWidth={5}
-            value={usedSeats / seatLimit * 100}
             color="success"
             aria-label="Antal kursplatser"
+            value={(usedSeats / seatLimit) * 100}
           />
         </div>
       </StatsCard>

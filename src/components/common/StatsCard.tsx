@@ -29,7 +29,12 @@ export default function StatsCard({
         className,
       )}
     >
-      <div className={clsx("flex-1 flex flex-col", centered && " justify-center items-center")}>
+      <div
+        className={clsx(
+          "flex-1 flex flex-col",
+          centered && " justify-center items-center",
+        )}
+      >
         {children}
       </div>
       {buttons && (
@@ -38,7 +43,7 @@ export default function StatsCard({
             "grid gap-2 mt-4",
             isSingleButton
               ? "grid-cols-1 mx-auto w-fit"
-              : "grid-cols-1 sm:grid-cols-2"
+              : "grid-cols-1 sm:grid-cols-2",
           )}
         >
           {buttons.map((btn) => (

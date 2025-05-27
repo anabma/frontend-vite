@@ -1,5 +1,0 @@
-import { title } from "@/components/primitives";
-
-export default function Page() {
-  return <h1 className={title()}>Payment</h1>;
-}

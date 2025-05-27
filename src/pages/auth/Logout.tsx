@@ -21,9 +21,7 @@ export default function LogoutPage() {
     } catch (error) {
       console.error("Error: ", error);
     }
-  }
-
-
+  };
 
   useEffect(() => {
     clearUser();
@@ -33,7 +31,6 @@ export default function LogoutPage() {
       navigate("/");
     }, 500);
 
-    
     return () => clearTimeout(timeout);
   }, [clearUser, navigate]);
 

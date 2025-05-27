@@ -1,23 +1,19 @@
-import { Button, Card } from "@heroui/react";
-import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { useParams } from "react-router-dom";
-import { Spinner, addToast } from "@heroui/react";
+import { useQuery } from "@tanstack/react-query";
+import { Button, Card, Spinner, addToast } from "@heroui/react";
 
 import useUserStore from "../../store/useUserStore";
 const apiUrl = import.meta.env.VITE_API_URL;
 
 const findOrg = async (code: string | undefined) => {
-  const request = await fetch(
-    `${apiUrl}/organizations/invites/org/${code}`,
-    {
-      method: "GET",
-      credentials: "include",
-      headers: {
-        "Content-Type": "application/json",
-      },
-    }
-  );
+  const request = await fetch(`${apiUrl}/organizations/invites/org/${code}`, {
+    method: "GET",
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
 
   if (!request.ok) return;
 
@@ -27,11 +23,10 @@ const findOrg = async (code: string | undefined) => {
 };
 
 export default function InvitationCodeInput() {
-  const apiUrl = import.meta.env.VITE_API_URL;
   const [active, setActive] = useState<boolean>(false);
   const { user } = useUserStore();
   const { inviteCode } = useParams<string>();
-  const { data, isLoading, isError, isSuccess } = useQuery({
+  const { data, isLoading, isSuccess } = useQuery({
     queryKey: ["auth", { inviteCode }],
     queryFn: () => findOrg(inviteCode),
     refetchOnMount: false,
@@ -51,16 +46,13 @@ export default function InvitationCodeInput() {
 
   const attachUser = async () => {
     setActive(true);
-    const request = await fetch(
-      `${apiUrl}/users/invite/${inviteCode}`,
-      {
-        method: "PUT",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-        },
-      }
-    );
+    const request = await fetch(`${apiUrl}/users/invite/${inviteCode}`, {
+      method: "PUT",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
 
     if (!request.ok) {
       addToast({

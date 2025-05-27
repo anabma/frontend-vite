@@ -3,7 +3,7 @@ import { Button } from "@heroui/react";
 export default function PaymentMethod() {
   return (
     <article className="flex flex-row gap-8 bg-white rounded-medium py-3 px-4 mb-16">
-      <div className=" bg-gray-200 h-36 w-5/12"></div>
+      <div className=" bg-gray-200 h-36 w-5/12" />
       <div className="flex flex-col justify-around">
         <div>
           <h5>Månadsabonnemang</h5>

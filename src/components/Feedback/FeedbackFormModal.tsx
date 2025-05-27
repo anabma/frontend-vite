@@ -6,7 +6,6 @@ import {
   SelectItem,
   Textarea,
   Button,
-  Checkbox,
 } from "@heroui/react";
 
 import Rating from "./Rating";

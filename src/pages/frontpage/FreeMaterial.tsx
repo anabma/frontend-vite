@@ -12,21 +12,21 @@ export default function Page() {
     error,
   } = api.documents.useList();
 
-  if (isLoading) return <>Laddar dokument...</>;
-  if (isError) return <>Fel: {error.message}</>;
+  if (isLoading) return <Section>Laddar dokument...</Section>;
+  if (isError) return <Section>Fel: {error.message}</Section>;
 
   const document = (docResponse?.data || [])
     .slice()
     .sort(
       (a, b) =>
-        new Date(b.createdAt!).getTime() - new Date(a.createdAt!).getTime()
+        new Date(b.createdAt!).getTime() - new Date(a.createdAt!).getTime(),
     );
 
   const isEmpty = document.length === 0;
 
   return (
     <>
-      <Section className="" maxWidth="3xl">
+      <Section maxWidth="3xl">
         <h1 className="text-branding1">Gratis material</h1>
         <p>
           Här kan du ta del av kostnadsfritt material att ladda ned – perfekt

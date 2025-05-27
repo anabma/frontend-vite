@@ -7,7 +7,7 @@ import AddCoachToTeamModal from "./AddCoachToTeamModal";
 
 import { useApi } from "@/services/useApi";
 import GeneralModal, { GeneralModalRef } from "@/components/common/Modal";
-import { ITeam, IUser } from "@/types";
+import { ITeam } from "@/types";
 import logo from "@/assets/logo_02.svg";
 
 interface ManageTeamModalProps {
@@ -20,7 +20,6 @@ export default function ManageTeamModal({
   onCoachChange,
 }: ManageTeamModalProps) {
   const api = useApi();
-  const queryClient = useQueryClient();
   const [isRemoving, setIsRemoving] = useState(false);
   const [loadingCoachId, setLoadingCoachId] = useState<string | null>(null);
 

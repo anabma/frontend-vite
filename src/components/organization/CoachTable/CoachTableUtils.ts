@@ -12,14 +12,5 @@ export const { filterFunction: filterCoaches, sortFunction: sortCoaches } =
         // teamName: (team) => `${team.gender} ${team.year}`,
       },
     },
-    sort: {
-      // Add custom sort handlers for specific columns
-      // columnHandlers: {
-      //   name: (a, b) => [`${a.gender} ${a.year}`, `${b.gender} ${b.year}`],
-      //   coaches: (a, b) => [a.coaches?.length || 0, b.coaches?.length || 0],
-      //   format: (a, b) => [a.format?.name || "", b.format?.name || ""],
-      // },
-      // Default sort field
-      defaultField: "name",
-    },
+    sort: { defaultField: "name" },
   });

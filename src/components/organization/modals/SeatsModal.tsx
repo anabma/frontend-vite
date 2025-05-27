@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback, useMemo } from "react";
+import { useRef, useCallback, useMemo } from "react";
 import { Button, addToast } from "@heroui/react";
 import { Icon } from "@iconify/react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -153,6 +153,7 @@ export default function SeatsModal() {
         return true;
       } catch (error) {
         console.error("Error assigning seat:", error);
+
         addToast({
           title: "Ett fel uppstod",
           description: "Kunde inte tilldela kursplats",

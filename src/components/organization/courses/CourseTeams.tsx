@@ -96,7 +96,7 @@ export default function CourseTeams({ course }: { course: IOrgCourse }) {
 
     console.log(
       "Team change detected - data refreshed, new key:",
-      refreshKey + 1
+      refreshKey + 1,
     );
   }, [queryClient, refetchTeams, selectedTeam, refreshKey]);
 

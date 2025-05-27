@@ -1,8 +1,8 @@
+import { Link } from "react-router-dom";
 import { Card, Button, CardBody, CardHeader } from "@heroui/react";
 
 import Image from "@/assets/images/kenny-eliason-AvcBDbR-LWc-unsplash.jpg";
 import { ICourse } from "@/types";
-import { Link } from "react-router-dom";
 
 export default function CourseCard({ course }: { course: ICourse }) {
   return (

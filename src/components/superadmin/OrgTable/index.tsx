@@ -1,21 +1,16 @@
-import { useNavigate } from "react-router-dom";
 import { useRef, useState } from "react";
 
 import { createOrgTableColumns } from "./OrgTableColumns";
 import { filterOrgs, sortOrgs } from "./OrgTableUtils";
-// import { useTeamSelectionActions } from "./TeamSelectionActions";
-
-import DataTable from "@/components/common/DataTable";
-import { IOrganization } from "@/types/models/organization";
-import { useTableActions } from "@/components/common/DataTable/hooks";
-
 import OrgTableModal from "./OrgTableModal";
 import CreateOrgModal from "./CreateOrgModal";
+
+import { IOrganization } from "@/types/models/organization";
+import DataTable from "@/components/common/DataTable";
+import { useTableActions } from "@/components/common/DataTable/hooks";
 import { GeneralModalRef } from "@/components/common/Modal";
 
-
 export default function OrgTable({ orgs }: { orgs: IOrganization[] }) {
-  const navigate = useNavigate();
   const modalRef = useRef<GeneralModalRef>(null);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
@@ -29,6 +24,7 @@ export default function OrgTable({ orgs }: { orgs: IOrganization[] }) {
   return (
     <>
       <DataTable<IOrganization>
+        dark
         items={orgs}
         columns={columns}
         getRowKey={(item) => item.id}

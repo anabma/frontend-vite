@@ -57,7 +57,7 @@ export default function Hero({
           top: top,
         },
         minHeight && minHeightClasses[minHeight],
-        className
+        className,
       )}
     >
       {bgImg && (

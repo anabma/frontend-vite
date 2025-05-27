@@ -50,8 +50,8 @@ const GeneralModal = forwardRef<GeneralModalRef, GeneralModalProps>(
       <Modal
         isOpen={isOpen}
         size={size}
-        onClose={() => setIsOpen(false)}
         scrollBehavior="inside"
+        onClose={() => setIsOpen(false)}
       >
         <ModalContent>
           <ModalHeader>{modalTitle}</ModalHeader>
@@ -62,7 +62,7 @@ const GeneralModal = forwardRef<GeneralModalRef, GeneralModalProps>(
         </ModalContent>
       </Modal>
     );
-  }
+  },
 );
 
 GeneralModal.displayName = "GeneralModal";

@@ -135,9 +135,9 @@ export default function ManageCoachModal({
           alt="Profile"
           className="circle-img max-w-[50px]"
         />
-        <div className="flex-1">
-          <div className="font-bold text-xl">{user.fullName}</div>
-          <div className="text-gray-500">{user.email}</div>
+        <div className="flex-1 min-w-0">
+          <div className="font-bold text-xl truncate">{user.fullName}</div>
+          <div className="text-gray-500 text-sm truncate">{user.email}</div>
         </div>
         <div className="flex flex-col items-center gap-2">
           <Chip size="sm" color={user.seat ? "primary" : "danger"}>
@@ -160,7 +160,7 @@ export default function ManageCoachModal({
               <Icon
                 className={clsx(
                   "text-3xl",
-                  user.seat ? "text-blue-600" : "text-emerald-600"
+                  user.seat ? "text-blue-600" : "text-emerald-600",
                 )}
                 icon={user.seat ? "game-icons:read" : "zondicons:add-solid"}
               />

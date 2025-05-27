@@ -1,34 +1,35 @@
-import { useNavigate } from "react-router-dom";
-import { Button, Selection, TableRow, TableCell } from "@heroui/react";
+import { Button, Selection } from "@heroui/react";
 import { useRef, useState } from "react";
-import { GeneralModalRef } from "@/components/common/Modal";
+
 import { createCourseTableColumns } from "./CourseTableColumns";
-import DataTable from "@/components/common/DataTable/DataTable";
-import { ICourse } from "@/types/models/course";
 import CourseTableModal from "./CourseTableModal";
 import CourseDetailsCard from "./CourseDetailsCard";
 import CourseStatsCard from "./CourseStatsCard";
 
+import { ICourse } from "@/types/models/course";
+import { GeneralModalRef } from "@/components/common/Modal";
+import DataTable from "@/components/common/DataTable/DataTable";
+
 function useCoursesColumns(modalRef: React.RefObject<GeneralModalRef>) {
-  const navigate = useNavigate();
-  return () => createCourseTableColumns(navigate, modalRef);
+  return () => createCourseTableColumns(modalRef);
 }
 
 export default function CourseTable({ courses }: { courses: ICourse[] }) {
-  const navigate = useNavigate();
   const modalRef = useRef<GeneralModalRef>(null);
   const getColumns = useCoursesColumns(modalRef);
   const [selectedCourse, setSelectedCourse] = useState<ICourse | null>(
-    courses.length > 0 ? courses[0] : null
+    courses.length > 0 ? courses[0] : null,
   );
 
   const handleSelectionChange = (selection: Selection) => {
     if (selection === "all" || selection.size === 0) {
       setSelectedCourse(null);
+
       return;
     }
     const selectedId = Array.from(selection)[0];
     const course = courses.find((c) => c.id === selectedId);
+
     setSelectedCourse(course || null);
   };
 
@@ -44,24 +45,25 @@ export default function CourseTable({ courses }: { courses: ICourse[] }) {
         </div>
       )}
       <DataTable<ICourse>
+        dark
         items={courses}
         columns={getColumns()}
         getRowKey={(item) => item.id}
         selectionMode="single"
-        onSelectionChange={handleSelectionChange}
         title="Kurser"
         searchPlaceholder="Sök kurser..."
         noDataContent="Inga kurser hittades"
         loadingContent="Laddar kurser..."
         actionButtons={
           <Button
-            color="success"
+            color="warning"
             variant="solid"
             onPress={() => modalRef.current?.open()}
           >
             + Lägg till kurs
           </Button>
         }
+        onSelectionChange={handleSelectionChange}
       />
       <CourseTableModal modalRef={modalRef} />
     </>

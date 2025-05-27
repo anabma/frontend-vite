@@ -1,10 +1,14 @@
 import { Card, CardBody, CardHeader } from "@heroui/react";
+
 import { OpenMessageProps } from "@/types";
 
-export default function OpenMessage ({ feedback }: OpenMessageProps) {
+export default function OpenMessage({ feedback }: OpenMessageProps) {
   return (
     <>
-      <Card key={feedback.id} className="w-96 p-4 hidden md:flex border-small border-red-800">
+      <Card
+        key={feedback.id}
+        className="w-96 p-4 hidden md:flex border-small border-red-800"
+      >
         <CardHeader className="flex justify-between">
           <h4 className="flex gap-2 items-center text-lg">
             <img
@@ -20,4 +24,4 @@ export default function OpenMessage ({ feedback }: OpenMessageProps) {
       </Card>
     </>
   );
-};
+}

@@ -3,16 +3,15 @@ import type { GeneralModalRef } from "@/components/common/Modal";
 import { useRef } from "react";
 import { Button } from "@heroui/react";
 
+import { useApi } from "@/services/useApi";
 import Section from "@/components/layout/Section";
 import DocumentCard from "@/components/superadmin/Documents/DocumentCard";
-import { useApi } from "@/services/useApi";
 import AddingDocumentForm from "@/components/superadmin/Documents/AddingDocumentForm";
 
 export default function Page() {
   const api = useApi();
   const modalRef = useRef<GeneralModalRef>(null);
 
-  //READ
   const {
     data: docResponse,
     isLoading,
@@ -27,16 +26,13 @@ export default function Page() {
     .slice()
     .sort(
       (a, b) =>
-        new Date(b.createdAt!).getTime() - new Date(a.createdAt!).getTime()
+        new Date(b.createdAt!).getTime() - new Date(a.createdAt!).getTime(),
     );
-
-  //-------------------------------------------
 
   //Öppna modal för lägga till dokument
   const openModalForAdding = () => {
     modalRef.current?.open();
   };
-  //---------------------------
 
   const isEmpty = document.length === 0;
 
@@ -44,13 +40,13 @@ export default function Page() {
     <>
       <Section>
         <h1>Hantera dokument</h1>
-        <p className="">
+        <p>
           Här kan du ladda upp, redigera och ta bort gratismaterial som ska vara
           tillgängligt för alla besökare på hemsidan. Se till att innehållet är
           aktuellt och relevant.
         </p>
         <div className="flex justify-end mt-8">
-          <Button className="bg-green-600" onPress={openModalForAdding}>
+          <Button className="bg-warning" onPress={openModalForAdding}>
             + Lägg till dokument
           </Button>
         </div>

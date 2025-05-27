@@ -10,25 +10,31 @@ export default function PriceCalculatorCard() {
   useEffect(() => {
     monthlyPriceFetch();
     yearlyPriceFetch();
-  }, [period, seats])
+  }, [period, seats]);
   const monthlyPriceFetch = async () => {
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL}/prices/monthly`)
-      const {data} = await response.json();
+      const response = await fetch(
+        `${import.meta.env.VITE_API_URL}/prices/monthly`,
+      );
+      const { data } = await response.json();
+
       setMonthlyPrice(Number(data));
     } catch (err) {
-      console.log(err)
+      console.log(err);
     }
-  }
+  };
   const yearlyPriceFetch = async () => {
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL}/prices/yearly`)
-      const {data} = await response.json();
+      const response = await fetch(
+        `${import.meta.env.VITE_API_URL}/prices/yearly`,
+      );
+      const { data } = await response.json();
+
       setYearlyPrice(Number(data));
     } catch (err) {
-      console.log(err)
+      console.log(err);
     }
-  }
+  };
   const seatPrice = period === "monthly" ? monthlyPrice : yearlyPrice;
   const priceToDisplay = seats * seatPrice;
 
@@ -47,17 +53,20 @@ export default function PriceCalculatorCard() {
         </div>
         <div className="flex flex-col justify-around items-end md:w-2/5  ">
           <p className="flex flex-col items-end">
-            {priceToDisplay ? 
-            <>
-              <span className="text-4xl font-semibold">
-                {priceToDisplay.toLocaleString("sv-SE") + "kr"}
+            {priceToDisplay ? (
+              <>
+                <span className="text-4xl font-semibold">
+                  {priceToDisplay.toLocaleString("sv-SE") + "kr"}
+                </span>
+                <span className="text-red-700 text-2xl font-medium mb-6 md:m-0">
+                  /månad
+                </span>
+              </>
+            ) : (
+              <span className="text-4xl text-red-700 font-semibold">
+                Kunde inte hämta priser
               </span>
-              <span className="text-red-700 text-2xl font-medium mb-6 md:m-0">
-                /månad
-              </span>
-            </> : 
-            <span className="text-4xl text-red-700 font-semibold">Kunde inte hämta priser</span>
-            }
+            )}
           </p>
           <div className="flex flex-col gap-1">
             <Select

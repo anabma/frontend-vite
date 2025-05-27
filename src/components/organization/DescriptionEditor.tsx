@@ -28,9 +28,9 @@ export default function DescriptionEditor({
       <textarea
         id="description"
         value={description}
-        onChange={handleChange}
         className="border border-gray-300 rounded-lg p-3 h-40 resize-y"
         placeholder="Skriv din text här..."
+        onChange={handleChange}
       />
     </div>
   );
