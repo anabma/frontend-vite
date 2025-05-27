@@ -21,7 +21,6 @@ export default function LogoutPage() {
       console.error("Error: ", error);
     }
   };
-  };
 
   useEffect(() => {
     clearUser();
