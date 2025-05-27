@@ -30,8 +30,8 @@ export function createCourseCoachesColumns(
       name: "Lag",
       sortable: true,
       renderCell: (coach) => (
-        <div className="flex gap-1">
-          {coach.teams?.length
+        <div className="flex gap-1 max-w-[200px] truncate">
+          {coach.role !== "ADMIN" && coach.teams?.length
             ? coach.teams.map((team, index) => (
                 <Chip
                   key={index}

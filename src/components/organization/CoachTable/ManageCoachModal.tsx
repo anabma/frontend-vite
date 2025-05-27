@@ -201,7 +201,7 @@ export default function ManageCoachModal({
           Lägg till
         </Button>
       </div>
-      {user.teams && user.teams.length > 0 ? (
+      {user.role !== "ADMIN" && user.teams && user.teams.length > 0 ? (
         <div className="flex flex-col gap-1">
           {user.teams.map((team: ITeam) => (
             <div key={team.id} className="list-card flex gap-2 items-center">
