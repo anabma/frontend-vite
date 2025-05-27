@@ -6,10 +6,10 @@ import { superadminRoutes } from "./superadmin.routes";
 
 import DefaultLayout from "@/layouts/DefaultLayout";
 import DashboardLayout from "@/layouts/DashboardLayout";
-import Dashboard from "@/pages/dashboard";
-import Logout from "@/pages/auth/Logout";
-import Register from "@/pages/auth/Register";
-import PageNotFound from "@/pages/PageNotFound";
+import Dashboard from "@/app/dashboard";
+import Logout from "@/app/auth/Logout";
+import Register from "@/app/auth/Register";
+import PageNotFound from "@/app/PageNotFound";
 
 export const routes = [
   {

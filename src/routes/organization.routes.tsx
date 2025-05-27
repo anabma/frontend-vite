@@ -1,8 +1,8 @@
-import Coaches from "@/pages/organization/Coaches";
-import Teams from "@/pages/organization/Teams";
-import Subscription from "@/pages/organization/Subscription";
-import Settings from "@/pages/organization/Settings";
-import Courses from "@/pages/organization/Courses";
+import Coaches from "@/app/organization/coaches";
+import Teams from "@/app/organization/teams";
+import Subscription from "@/app/organization/settings/Subscription";
+import Settings from "@/app/organization/settings/Profile";
+import Courses from "@/app/organization/courses";
 
 export const organizationRoutes = [
   {

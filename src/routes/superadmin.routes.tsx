@@ -1,10 +1,10 @@
-import SuperAdminDashboard from "@/pages/superadmin/Dashboard";
-import EditCourses from "@/pages/superadmin/EditCourses";
-import EditPrices from "@/pages/superadmin/EditPrices";
-import EditPages from "@/pages/superadmin/EditPages";
-import Organizations from "@/pages/superadmin/Organizations";
-import Inbox from "@/pages/superadmin/Inbox";
-import EditFreeResources from "@/pages/superadmin/EditFreeResources";
+import SuperAdminDashboard from "@/app/superadmin/Dashboard";
+import EditCourses from "@/app/superadmin/EditCourses";
+import EditPrices from "@/app/superadmin/EditPrices";
+import EditPages from "@/app/superadmin/EditPages";
+import Organizations from "@/app/superadmin/Organizations";
+import Inbox from "@/app/superadmin/Inbox";
+import EditFreeResources from "@/app/superadmin/Documents";
 
 export const superadminRoutes = [
   {
