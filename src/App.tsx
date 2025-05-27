@@ -7,7 +7,7 @@ import { API_BASE_URL } from "@/config/api";
 import { routes } from "@/routes";
 
 function App() {
-  const { setUser, refreshUser, clearUser } = useUserStore();
+  const { setUser, refreshUser } = useUserStore();
 
   useEffect(() => {
     const getUserDetails = async () => {
