@@ -62,12 +62,14 @@ export default function CourseCard({
           <div className="flex-1 flex flex-col justify-between">
             <div className="flex justify-between items-start">
               <h3 className="text-xl font-semibold">{title}</h3>
-              <Button
-                className="bg-green-500 hover:bg-green-600"
-                onPress={onManage}
-              >
-                Hantera kursen
-              </Button>
+              {!isAllAccess && (
+                <Button
+                  className="bg-green-500 hover:bg-green-600"
+                  onPress={onManage}
+                >
+                  Hantera kursen
+                </Button>
+              )}
             </div>
 
             <p className="text-gray-700 mt-2 line-clamp-3 overflow-hidden">
@@ -112,9 +114,6 @@ export default function CourseCard({
                 className="rounded-lg object-cover w-full h-40"
               />
             )}
-            <Button className="mt-4 bg-yellow-400 hover:bg-yellow-500 w-full">
-              Visa kursen
-            </Button>
           </div>
         </div>
       </Card>

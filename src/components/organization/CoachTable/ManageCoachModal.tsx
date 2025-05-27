@@ -2,6 +2,7 @@ import { useState, useRef, useCallback } from "react";
 import { Button, Chip, Tooltip, addToast } from "@heroui/react";
 import { Icon } from "@iconify/react";
 import clsx from "clsx";
+import { useQueryClient } from "@tanstack/react-query";
 
 import { useApi } from "@/services/useApi";
 import { useSeatManager } from "@/hooks/useSeatManager";
@@ -19,6 +20,7 @@ export default function ManageCoachModal({
   user: IUser;
   onTeamChange?: () => void;
 }) {
+  const queryClient = useQueryClient();
   const api = useApi();
   const [isRemoving, setIsRemoving] = useState(false);
 
@@ -57,6 +59,13 @@ export default function ManageCoachModal({
         { teamId, userId: user.id },
         {
           onSuccess: async () => {
+            queryClient.invalidateQueries({ queryKey: ["users"] });
+            queryClient.invalidateQueries({ queryKey: ["filtered-users"] });
+            queryClient.invalidateQueries({ queryKey: ["current-user"] });
+            queryClient.invalidateQueries({ queryKey: ["courses"] });
+            queryClient.invalidateQueries({ queryKey: ["course-stats"] });
+            queryClient.invalidateQueries({ queryKey: ["orgcourses"] });
+
             addToast({
               title: "Tränare borttagen",
               description: `${user.fullName} har tagits bort från laget.`,
@@ -88,6 +97,17 @@ export default function ManageCoachModal({
         { courseId, userId: user.id },
         {
           onSuccess: async () => {
+            queryClient.invalidateQueries({ queryKey: ["users"] });
+            queryClient.invalidateQueries({ queryKey: ["filtered-users"] });
+            queryClient.invalidateQueries({ queryKey: ["current-user"] });
+            queryClient.invalidateQueries({ queryKey: ["courses"] });
+            queryClient.invalidateQueries({ queryKey: ["course-stats"] });
+            queryClient.invalidateQueries({ queryKey: ["orgcourses"] });
+
+            queryClient.invalidateQueries({
+              queryKey: ["users", "course", courseId],
+            });
+
             addToast({
               title: "Kurs borttagen",
               description: `Kursen har tagits bort från ${user.fullName || user.firstName}.`,
