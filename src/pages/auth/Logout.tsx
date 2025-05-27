@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import useUserStore from "@/store/useUserStore";
 
 export default function LogoutPage() {
-  const { clearUser } = useUserStore();
+  const { clearUser, refreshUser } = useUserStore();
   const navigate = useNavigate();
   const apiUrl = import.meta.env.VITE_API_URL;
 
@@ -28,6 +28,7 @@ export default function LogoutPage() {
   useEffect(() => {
     clearUser();
     clearCookies();
+    refreshUser();
     const timeout = setTimeout(() => {
       navigate("/");
     }, 500);
