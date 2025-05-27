@@ -17,11 +17,7 @@ export default function LogoutPage() {
           "Content-Type": "application/json",
         },
       });
-      
-      if (response.ok) {
-        const data = await response.json();
 
-      }
     } catch (error) {
       console.error("Error: ", error);
     }
