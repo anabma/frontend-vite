@@ -88,80 +88,92 @@ export default function Page() {
 
   return (
     <>
+      {/* Header Section - Always visible */}
       <Section>
         <h1>Inkorg</h1>
-        <p className="">
+        <p>
           Här hittar du all feedback från användare. Klicka på ett meddelande
           för att läsa mer.
         </p>
+        {isEmpty && (
+          <p className="text-gray-400 italic py-6">
+            Inga meddelanden i inkorgen ännu.
+          </p>
+        )}
+
+        {/* Loading and Error States */}
         {isLoading && <p>Laddar inkorg...</p>}
-        {isError && <p>Fel: {error.message}</p>}
+        {isError && <p>Fel: {error?.message}</p>}
       </Section>
 
+      {/* Content Section - Conditional based on loading, error, and message count */}
       {!isLoading && !isError && (
-        <Section className="bg-branding3">
-          <div className="flex flex-col md:flex-row ">
-            <MessageList
-              feedback={paginatedFeedback}
-              selected={selected}
-              onOpen={handleOpen}
-            />
-
-            <div className="hidden md:block flex-1 ml-5">
-              {selected && <OpenMessage feedback={selected} />}
-            </div>
-
-            <GeneralModal ref={modalRef} title="Meddelande">
-              {(data) => {
-                const index = data as number | null;
-
-                if (index === null || index < 0 || index >= feedback.length)
-                  return null;
-                const currentFeedback = feedback[index];
-
-                return (
-                  <div className="flex flex-col">
-                    <OpenMessageModal feedback={currentFeedback} />
-                    <div className="flex justify-between items-center mb-4">
-                      <button
-                        disabled={index === 0}
-                        className="text-sm text-gray-500 disabled:opacity-30"
-                        onClick={handlePrev}
-                      >
-                        ← Föregående
-                      </button>
-                      <button
-                        disabled={index === feedback.length - 1}
-                        className="text-sm text-gray-500 disabled:opacity-30"
-                        onClick={handleNext}
-                      >
-                        Nästa →
-                      </button>
-                    </div>
-                  </div>
-                );
-              }}
-            </GeneralModal>
-          </div>
+        <>
           {!isEmpty && (
-            <div className="flex w-full p-2 mt-4">
-              <Pagination
-                showControls
-                showShadow
-                color="warning"
-                page={page}
-                total={pages}
-                onChange={(page) => setPage(page)}
-              />
-            </div>
+            // Red background section - only when there are messages
+            <Section className="bg-branding3">
+              <div className="flex flex-col md:flex-row">
+                <MessageList
+                  feedback={paginatedFeedback}
+                  selected={selected}
+                  onOpen={handleOpen}
+                />
+
+                <div className="hidden md:block flex-1 ml-5">
+                  {selected && <OpenMessage feedback={selected} />}
+                </div>
+              </div>
+
+              {/* Pagination - only show when there are messages */}
+              <div className="flex w-full p-2 mt-4">
+                <Pagination
+                  showControls
+                  showShadow
+                  color="warning"
+                  page={page}
+                  total={pages}
+                  onChange={(page) => setPage(page)}
+                />
+              </div>
+            </Section>
           )}
-          {isEmpty && (
-            <p className=" text-gray-500 italic">
-              Inga meddelanden i inkorgen ännu.
-            </p>
-          )}
-        </Section>
+        </>
       )}
+
+      {/* Message modal for mobile */}
+      <GeneralModal ref={modalRef} title="Meddelande">
+        {(data) => {
+          const index = data as number | null;
+
+          if (index === null || index < 0 || index >= feedback.length) {
+            return null;
+          }
+
+          const currentFeedback = feedback[index];
+
+          return (
+            <div className="flex flex-col">
+              <OpenMessageModal feedback={currentFeedback} />
+              <div className="flex justify-between items-center mb-4">
+                <button
+                  disabled={index === 0}
+                  className="text-sm text-gray-500 disabled:opacity-30"
+                  onClick={handlePrev}
+                >
+                  ← Föregående
+                </button>
+                <button
+                  disabled={index === feedback.length - 1}
+                  className="text-sm text-gray-500 disabled:opacity-30"
+                  onClick={handleNext}
+                >
+                  Nästa →
+                </button>
+              </div>
+            </div>
+          );
+        }}
+      </GeneralModal>
     </>
   );
 }

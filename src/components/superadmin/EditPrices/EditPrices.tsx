@@ -17,6 +17,7 @@ export default function EditPrices() {
   const [error, setError] = useState<string | undefined>("");
   const [editPlan, setEditPlan] = useState<string>("");
   const [price, setPrice] = useState("");
+
   useEffect(() => {
     fetchPrices();
   }, []);
@@ -30,15 +31,18 @@ export default function EditPrices() {
           headers: {
             "Content-Type": "application/json",
           },
-        }
+        },
       );
       const { data, error }: { data: PriceConfig; error?: string } =
         await response.json();
+
       if (!response.ok) {
         setError(error);
+
         return;
       }
       setConfig(data);
+
       return;
     } catch (error) {
       console.error("Error: ", error);
@@ -56,9 +60,9 @@ export default function EditPrices() {
           body: JSON.stringify({
             newPrice: Number(price),
           }),
-        }
+        },
       );
-      const { error } = await response.json();
+
       if (!response.ok) {
         addToast({
           title: "Något gick fel",
@@ -67,6 +71,7 @@ export default function EditPrices() {
           variant: "solid",
           timeout: 3000,
         });
+
         return;
       }
       addToast({
@@ -79,11 +84,13 @@ export default function EditPrices() {
       setEditPlan("");
       setPrice("");
       fetchPrices();
+
       return;
     } catch (error) {
       console.error("Error: ", error);
     }
   };
+
   return (
     <div className="flex flex-col items-center gap-3 sm:flex-row justify-center">
       {error ? (

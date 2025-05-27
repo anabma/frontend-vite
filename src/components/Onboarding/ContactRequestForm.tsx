@@ -7,7 +7,6 @@ export default function ContactRequestForm() {
   const { register, handleSubmit, reset } = useForm<IFormInput>();
 
   const onSubmit: SubmitHandler<IFormInput> = (data) => {
-    console.log(data);
     reset();
   };
 

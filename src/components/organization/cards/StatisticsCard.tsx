@@ -19,11 +19,12 @@ export default function StatisticsCard() {
   // Get coaches
   const { data: usersResponse } = api.users.useFilterUsers({
     organizationId: user?.organizationId,
-    role: "USER",
   });
 
   // Get teams
-  const { data: teamsResponse } = api.teams.useByOrganization({ organizationId: orgId });
+  const { data: teamsResponse } = api.teams.useByOrganization({
+    organizationId: orgId,
+  });
 
   // Get invite codes
   const { data: invitesResponse } = api.invites.useOrganizationInvites(orgId);
@@ -51,7 +52,8 @@ export default function StatisticsCard() {
           <span className="font-semibold">Tränare:</span> {coachesAmount} st
         </div>
         <div>
-          <span className="font-semibold">Inbjudningar:</span> {invitesAmount} st
+          <span className="font-semibold">Inbjudningar:</span> {invitesAmount}{" "}
+          st
         </div>
         <div>
           <span className="font-semibold">Lag:</span> {teamsAmount} st
@@ -60,12 +62,12 @@ export default function StatisticsCard() {
 
       {/* Modal: Inbjudningar */}
       <GeneralModal ref={invitesModalRef} title="Inbjudningar">
-        {(data) => <InvitesModal />}
+        {() => <InvitesModal />}
       </GeneralModal>
 
       {/* Modal: Skicka inbjudningar */}
       <GeneralModal ref={sendInviteModalRef} title="Bjud in till föreningen">
-        {(data) => <SendInviteModal />}
+        {() => <SendInviteModal />}
       </GeneralModal>
     </>
   );

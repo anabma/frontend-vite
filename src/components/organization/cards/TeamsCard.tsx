@@ -8,7 +8,9 @@ export default function TeamsCard() {
   const orgId = user?.organizationId;
 
   // Get teams
-  const { data: teamsResponse } = api.teams.useByOrganization({ organizationId: orgId });
+  const { data: teamsResponse } = api.teams.useByOrganization({
+    organizationId: orgId,
+  });
 
   const teamsAmount = teamsResponse?.meta?.total || 0;
   const girlTeamsAmount = teamsResponse?.meta?.genderStats?.girls || 0;
@@ -17,16 +19,16 @@ export default function TeamsCard() {
   return (
     <>
       <StatsCard
-        // buttons={[
-        //   {
-        //     label: "Bjud in tränare",
-        //     action: () => sendInviteModalRef.current?.open(),
-        //   },
-        //   {
-        //     label: "Visa inbjudningar",
-        //     action: () => invitesModalRef.current?.open(),
-        //   },
-        // ]}
+      // buttons={[
+      //   {
+      //     label: "Bjud in tränare",
+      //     action: () => sendInviteModalRef.current?.open(),
+      //   },
+      //   {
+      //     label: "Visa inbjudningar",
+      //     action: () => invitesModalRef.current?.open(),
+      //   },
+      // ]}
       >
         <div className="text-xl font-bold">Lagantal</div>
         <div>

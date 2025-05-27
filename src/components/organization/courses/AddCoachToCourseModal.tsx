@@ -48,7 +48,7 @@ export default function AddCoachToCourseModal({
             console.error("Error assigning coach to course:", err);
             reject(err);
           },
-        }
+        },
       );
     });
   };
@@ -59,7 +59,7 @@ export default function AddCoachToCourseModal({
       // Must have a seat to access courses
       user.seat &&
       // Must not already be assigned to this course
-      !user.courses?.some((userCourse) => userCourse.id === course.id)
+      !user.courses?.some((userCourse) => userCourse.id === course.id),
   );
 
   return (

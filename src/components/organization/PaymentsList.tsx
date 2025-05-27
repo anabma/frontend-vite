@@ -1,5 +1,4 @@
 import { useState, useMemo } from "react";
-
 import {
   Button,
   Table,
@@ -77,24 +76,8 @@ export default function PaymentsList() {
   }, [page, payments]);
 
   return (
-    <div className="flex flex-col gap-4 hidden md:flex">
-      <Table
-        aria-label="Example table with client side pagination"
-        // bottomContent={
-        //   <div className="flex w-full justify-center">
-        //     <Pagination
-        //       isCompact
-        //       showControls
-        //       showShadow
-        //       color="success"
-        //       page={page}
-        //       total={pages}
-        //       onChange={(page) => setPage(page)}
-        //     />
-        //   </div>
-        // }
-        className=""
-      >
+    <div className="flex-col gap-4 hidden md:flex">
+      <Table aria-label="Example table with client side pagination">
         <TableHeader>
           <TableColumn className="bg-white border-b-2">Datum</TableColumn>
           <TableColumn className="bg-white border-b-2">Beskrivning</TableColumn>

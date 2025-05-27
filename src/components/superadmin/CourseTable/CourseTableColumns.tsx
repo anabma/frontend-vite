@@ -1,16 +1,16 @@
-import { useNavigate } from "react-router-dom";
 import { Button, Tooltip } from "@heroui/react";
 import { Icon } from "@iconify/react";
-import { GeneralModalRef } from "@/components/common/Modal";
-import { ICourse } from "@/types/models/course";
-import { useApi } from "@/services/useApi";
-import logo from "@/assets/logo_02.svg";
 
+import { useApi } from "@/services/useApi";
+import { ICourse } from "@/types/models/course";
+import { GeneralModalRef } from "@/components/common/Modal";
 import { Column } from "@/components/common/DataTable";
+import logo from "@/assets/logo_02.svg";
 
 function AssignedUsersCell({ courseId }: { courseId: string }) {
   const api = useApi();
   const { data: usersData } = api.courses.useCourseUsers({ courseId });
+
   return (
     <div className="flex items-center gap-2">
       <img src={logo} alt="Trainer" className="w-4 h-4" />
@@ -20,13 +20,12 @@ function AssignedUsersCell({ courseId }: { courseId: string }) {
 }
 
 export function createCourseTableColumns(
-  navigate: ReturnType<typeof useNavigate>,
-  modalRef: React.RefObject<GeneralModalRef>
+  modalRef: React.RefObject<GeneralModalRef>,
 ): Column<ICourse>[] {
   return [
     { name: "Namn", uid: "name", sortable: true },
     {
-      name: "Tränare",
+      name: "Tilldelade tränare",
       uid: "trainerCount",
       sortable: true,
       renderCell: (item) => <AssignedUsersCell courseId={item.id} />,

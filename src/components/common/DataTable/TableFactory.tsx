@@ -25,7 +25,7 @@ interface TableTextOptions {
 
 /**
  * Complete configuration for generating a data table component
- * 
+ *
  * @template T - The entity type displayed in the table, must include an id field
  */
 interface TableFactoryConfig<T extends EntityWithId> {

@@ -13,7 +13,7 @@ export default function AddTeamModal({
   const orgId = user?.organizationId;
 
   const { data: teamsResponse, isLoading: isLoadingTeams } =
-    api.teams.useByOrganization({organizationId: orgId});
+    api.teams.useByOrganization({ organizationId: orgId });
 
   const { mutate: addCoach } = api.teams.useAddCoach();
 

@@ -1,7 +1,8 @@
-import { Card, CardBody, Button } from "@heroui/react";
-import { ICourse } from "@/types/models/course";
-import { useApi } from "@/services/useApi";
 import { useEffect, useState } from "react";
+import { Card, CardBody, Button } from "@heroui/react";
+
+import { useApi } from "@/services/useApi";
+import { ICourse } from "@/types/models/course";
 
 interface CourseStatsCardProps {
   course: ICourse;
@@ -41,8 +42,9 @@ export default function CourseStatsCard({
   useEffect(() => {
     if (orgCoursesData?.data) {
       const courseOrgs = orgCoursesData.data.filter(
-        (orgCourse) => orgCourse.courseId === course.id
+        (orgCourse) => orgCourse.courseId === course.id,
       );
+
       setOrgCount(courseOrgs.length);
     }
   }, [orgCoursesData, course.id]);

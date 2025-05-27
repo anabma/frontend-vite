@@ -36,7 +36,7 @@ export default function AddCoachModal({ isOpen, onClose, onAdd }: Props) {
 
   const toggleSelect = (id: string) => {
     setSelectedCoachIds((prev) =>
-      prev.includes(id) ? prev.filter((c) => c !== id) : [...prev, id]
+      prev.includes(id) ? prev.filter((c) => c !== id) : [...prev, id],
     );
   };
 
@@ -47,6 +47,7 @@ export default function AddCoachModal({ isOpen, onClose, onAdd }: Props) {
       name: newName.trim(),
       team: newTeam.trim() || "Ej tilldelat",
     };
+
     setCoaches((prev) => [...prev, newCoach]);
     setSelectedCoachIds((prev) => [...prev, newCoach.id]);
     setNewName("");
@@ -55,14 +56,15 @@ export default function AddCoachModal({ isOpen, onClose, onAdd }: Props) {
 
   const handleConfirmAdd = () => {
     const selectedCoaches = coaches.filter((c) =>
-      selectedCoachIds.includes(c.id)
+      selectedCoachIds.includes(c.id),
     );
+
     onAdd(selectedCoaches);
     onClose();
   };
 
   const filteredCoaches = coaches.filter((coach) =>
-    coach.name.toLowerCase().includes(search.toLowerCase())
+    coach.name.toLowerCase().includes(search.toLowerCase()),
   );
 
   return (
@@ -74,8 +76,8 @@ export default function AddCoachModal({ isOpen, onClose, onAdd }: Props) {
           <Input
             placeholder="Sök tränare"
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
             className="mb-4"
+            onChange={(e) => setSearch(e.target.value)}
           />
 
           {/* Lista med tränare */}
@@ -100,19 +102,19 @@ export default function AddCoachModal({ isOpen, onClose, onAdd }: Props) {
             <Input
               placeholder="Namn"
               value={newName}
-              onChange={(e) => setNewName(e.target.value)}
               className="mb-2"
+              onChange={(e) => setNewName(e.target.value)}
             />
             <Input
               placeholder="Lag (valfritt)"
               value={newTeam}
-              onChange={(e) => setNewTeam(e.target.value)}
               className="mb-2"
+              onChange={(e) => setNewTeam(e.target.value)}
             />
             <Button
-              onPress={handleAddNewCoach}
               className="bg-green-500 text-white w-full"
               isDisabled={!newName.trim()}
+              onPress={handleAddNewCoach}
             >
               ➕ Lägg till tränare
             </Button>

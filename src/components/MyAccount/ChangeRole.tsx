@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button, PressEvent } from "@heroui/react";
-import { addToast, Alert, Card } from "@heroui/react";
+import { addToast, Alert } from "@heroui/react";
 
 import useUserStore from "@/store/useUserStore";
 
@@ -21,7 +21,7 @@ export default function ChangeRole() {
           headers: {
             "Content-Type": "application/json",
           },
-        }
+        },
       );
       const { data } = await response.json();
 

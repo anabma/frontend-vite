@@ -12,8 +12,6 @@ export default function Page() {
   const api = useApi();
   const [totalMonthlyRevenue, setTotalMonthlyRevenue] = useState<number>(0);
 
-  // TODO: Hämta faktiskt antal slutförda kursplatser om möjligt från backend
-
   const {
     data: userResponse,
     isLoading: isUsersLoading,
@@ -44,6 +42,7 @@ export default function Page() {
           `${import.meta.env.VITE_API_URL}/prices/monthly/${totalSeats}`
         );
         const { data } = await res.json();
+
         setTotalMonthlyRevenue(Number(data));
       } catch (err) {
         console.error("Kunde inte hämta månadsinkomst:", err);

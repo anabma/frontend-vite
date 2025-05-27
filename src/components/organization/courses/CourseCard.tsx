@@ -8,10 +8,9 @@ import AddCoachToCourseModal from "./AddCoachToCourseModal";
 
 import GeneralModal, { GeneralModalRef } from "@/components/common/Modal";
 import image from "@/assets/images/tobias-flyckt-5yNJx9NO3Yc-unsplash.jpg";
-import { ICourse, IOrgCourse } from "@/types";
+import { ICourse } from "@/types";
 
 interface CourseCardProps {
-  id: string;
   courseId: string;
   title: string;
   description: string;
@@ -26,7 +25,6 @@ interface CourseCardProps {
 }
 
 export default function CourseCard({
-  id,
   courseId,
   title,
   description: initialDescription,

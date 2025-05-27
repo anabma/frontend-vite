@@ -53,12 +53,12 @@ export default function CoachesCard() {
 
       {/* Modal: Inbjudningar */}
       <GeneralModal ref={invitesModalRef} title="Inbjudningar">
-        {(data) => <InvitesModal />}
+        {() => <InvitesModal />}
       </GeneralModal>
 
       {/* Modal: Skicka inbjudningar */}
       <GeneralModal ref={sendInviteModalRef} title="Bjud in till föreningen">
-        {(data) => <SendInviteModal />}
+        {() => <SendInviteModal />}
       </GeneralModal>
     </>
   );

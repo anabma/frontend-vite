@@ -10,7 +10,6 @@ import SeatsCard from "@/components/organization/cards/SeatsCard";
 export default function Page() {
   const api = useApi();
   const { user } = useUserStore();
-  const orgId = user?.organizationId;
 
   // Get coaches
   const {
@@ -22,10 +21,6 @@ export default function Page() {
     organizationId: user?.organizationId,
   });
   const coaches = usersResponse?.data || [];
-
-  // // Old useState
-  // const [courseFilter, setCourseFilter] = useState<string>();
-  // const [seatFilter, setSeatFilter] = useState<boolean | null>(null);
 
   const handleCoachChange = useCallback(() => {
     console.log("Refreshing coaches list...");

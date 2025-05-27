@@ -1,10 +1,10 @@
 import { useEffect } from "react";
+import { Link } from "@heroui/react";
 
 import { useApi } from "@/services/useApi";
+import useConfigStore from "@/store/useConfigStore";
 import Accordion from "@/components/common/Accordion";
 import Section from "@/components/layout/Section";
-import useConfigStore from "@/store/useConfigStore";
-import { Link } from "@heroui/react";
 
 export default function Page() {
   const { config, setConfig } = useConfigStore();

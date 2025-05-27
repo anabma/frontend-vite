@@ -48,7 +48,7 @@ export default function TableHeader<T extends Record<string, any>>({
         <SelectItem key={option.value}>{option.label}</SelectItem>
       ));
     },
-    []
+    [],
   );
 
   // Debounce the search change handler
@@ -56,7 +56,7 @@ export default function TableHeader<T extends Record<string, any>>({
     debounce((value: string) => {
       onSearchChange(value);
     }, 250),
-    [onSearchChange]
+    [onSearchChange],
   );
 
   /**
@@ -82,7 +82,7 @@ export default function TableHeader<T extends Record<string, any>>({
         onSelectionChange(value);
       }, 0);
     },
-    []
+    [],
   );
 
   // Memoize filter selects to prevent unnecessary re-renders

@@ -9,7 +9,6 @@ export default function InvitesModal() {
   const api = useApi();
   const { user } = useUserStore();
   const orgId = user?.organizationId;
-  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const { data: inviteResponse, refetch: refetchInvites } =
     api.invites.useOrganizationInvites(orgId);
@@ -19,8 +18,6 @@ export default function InvitesModal() {
     api.invites.useDeleteOrganizationInvite(orgId);
 
   function handleDelete(invite: IInvitationCode) {
-    setDeletingId(invite.id);
-
     deleteInvite(
       { inviteId: invite.id },
       {
@@ -33,8 +30,6 @@ export default function InvitesModal() {
           });
 
           refetchInvites();
-
-          setDeletingId(null);
         },
         onError: (error) => {
           addToast({
@@ -44,10 +39,8 @@ export default function InvitesModal() {
             timeout: 5000,
             color: "danger",
           });
-
-          setDeletingId(null);
         },
-      }
+      },
     );
   }
 

@@ -3,7 +3,6 @@ import { Icon } from "@iconify/react/dist/iconify.js";
 
 import { Column } from "@/components/common/DataTable/types";
 import { IUser } from "@/types/models/user";
-import { ITeam } from "@/types/models/team";
 import DefaultLogo from "@/assets/logo_02.svg";
 
 export function createCourseCoachesColumns(

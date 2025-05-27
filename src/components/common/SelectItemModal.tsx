@@ -8,7 +8,6 @@ import {
   addToast,
 } from "@heroui/react";
 
-import { useApi } from "@/services/useApi";
 import useUserStore from "@/store/useUserStore";
 import { IUser } from "@/types";
 
@@ -151,7 +150,6 @@ export default function SelectItemModal<T extends SelectableItem>({
           selectedItem ? getItemValue(selectedItem) : undefined
         }
         onSelectionChange={handleSelectionChange}
-
       >
         {(item) => (
           <AutocompleteItem key={item.value}>{item.label}</AutocompleteItem>

@@ -1,4 +1,5 @@
 import { Card, CardBody } from "@heroui/react";
+
 import { ICourse } from "@/types/models/course";
 
 interface CourseDetailsCardProps {

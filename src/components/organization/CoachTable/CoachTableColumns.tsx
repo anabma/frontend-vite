@@ -9,7 +9,7 @@ import DefaultLogo from "@/assets/logo_02.svg";
 export function createCoachTableColumns(
   onEdit: (user: IUser) => void,
   onAssignSeat: (user: IUser) => void,
-  onRemoveSeat: (user: IUser) => void
+  onRemoveSeat: (user: IUser) => void,
 ): Column<IUser>[] {
   return [
     {
@@ -19,7 +19,10 @@ export function createCoachTableColumns(
         <img
           src={user.profileImage || DefaultLogo}
           alt="profilbild"
-          width="35"
+          className="w-9 h-9 rounded-full object-cover"
+          onError={(e) => {
+            e.currentTarget.src = DefaultLogo;
+          }}
         />
       ),
     },
@@ -78,7 +81,7 @@ export function createCoachTableColumns(
               <Icon
                 className={clsx(
                   "text-xl",
-                  user.seat ? "text-blue-600" : "text-emerald-600"
+                  user.seat ? "text-blue-600" : "text-emerald-600",
                 )}
                 icon={user.seat ? "game-icons:read" : "zondicons:add-solid"}
               />
