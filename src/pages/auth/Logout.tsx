@@ -27,6 +27,7 @@ export default function LogoutPage() {
     refreshUser();
     clearCookies();
     const timeout = setTimeout(() => {
+      clearUser();
       navigate("/");
     }, 1000);
 
