@@ -20,7 +20,7 @@ export const createPagesApiHooks = (queryClient: QueryClient) => {
         queryKey: ["pages", "config"],
         queryFn: async () => {
           const response = await apiClient<{ data: Record<string, IPage> }>(
-            "pages/config",
+            "pages/config"
           );
 
           return response.data;
@@ -34,7 +34,7 @@ export const createPagesApiHooks = (queryClient: QueryClient) => {
         queryKey: ["pages", "iterable"],
         queryFn: async () => {
           const response = await apiClient<{ data: string[] }>(
-            "pages/iterable",
+            "pages/iterable"
           );
 
           return response.data;
@@ -43,17 +43,23 @@ export const createPagesApiHooks = (queryClient: QueryClient) => {
     },
 
     // Get specific page content by section and content type
-    usePageContent: (page: string, sectionId: string, content: string) => {
+    usePageContent: (page: string, sectionId?: string, content?: string) => {
       return useQuery({
         queryKey: ["pages", page, sectionId, content],
         queryFn: async () => {
-          const response = await apiClient<{ data: string }>(
-            `pages/${page}/content?content=${content}&id=${sectionId}`,
-          );
+          const params = new URLSearchParams();
+
+          if (content) params.append("content", content);
+          if (sectionId) params.append("id", sectionId);
+
+          const queryString = params.toString();
+          const url = `pages/${page}${queryString ? `?${queryString}` : ""}`;
+
+          const response = await apiClient<{ data: string }>(url);
 
           return response.data;
         },
-        enabled: !!page && !!sectionId && !!content,
+        enabled: !!page,
       });
     },
 
@@ -68,11 +74,11 @@ export const createPagesApiHooks = (queryClient: QueryClient) => {
           section: { sectionId: string; title: string; text: string };
         }) => {
           const response = await apiClient<{ data: ISection }>(
-            `pages/${page}/section`,
+            `pages/${page}`,
             {
               method: "POST",
               body: JSON.stringify(section),
-            },
+            }
           );
 
           return response.data;
@@ -96,14 +102,14 @@ export const createPagesApiHooks = (queryClient: QueryClient) => {
         }: {
           page: string;
           sectionId: string;
-          update: PageSectionUpdatePayload;
+          update: { content: string; updatedData: string };
         }) => {
           const response = await apiClient<{ data: ISection }>(
-            `pages/${page}/section/${sectionId}`,
+            `pages/${page}/${sectionId}`, // This matches your backend route
             {
               method: "PUT",
               body: JSON.stringify(update),
-            },
+            }
           );
 
           return response.data;
@@ -131,7 +137,7 @@ export const createPagesApiHooks = (queryClient: QueryClient) => {
           sectionId: string;
         }) => {
           const response = await apiClient<{ data: string }>(
-            `pages/${page}/section/${sectionId}`,
+            `pages/${page}/${sectionId}`,
             {
               method: "DELETE",
             },
@@ -143,6 +149,22 @@ export const createPagesApiHooks = (queryClient: QueryClient) => {
           queryClient.invalidateQueries({
             queryKey: ["pages", variables.page],
           });
+          queryClient.invalidateQueries({ queryKey: ["pages", "config"] });
+        },
+      });
+    },
+
+    useDeletePage: () => {
+      return useMutation({
+        mutationFn: async ({ page }: { page: string }) => {
+          const response = await apiClient<{ data: string }>(`pages/${page}`, {
+            method: "DELETE",
+          });
+
+          return response.data;
+        },
+        onSuccess: () => {
+          queryClient.invalidateQueries({ queryKey: ["pages"] });
           queryClient.invalidateQueries({ queryKey: ["pages", "config"] });
         },
       });

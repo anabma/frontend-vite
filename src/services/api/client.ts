@@ -77,11 +77,11 @@ const apiClient = async <T>(
   }
 
   try {
-    // Log the request for debugging
-    console.log(`API Request: ${endpoint}`, {
-      method: config.method,
-      body: config.body,
-    });
+    // // Log the request for debugging
+    // console.log(`API Request: ${endpoint}`, {
+    //   method: config.method,
+    //   body: config.body,
+    // });
 
     // Remove the retryFetch and use native fetch directly
     const response = await fetch(
@@ -89,8 +89,8 @@ const apiClient = async <T>(
       config,
     );
 
-    // Log response for debugging
-    console.log(`API Response: ${response.status} ${response.statusText}`);
+    // // Log response for debugging
+    // console.log(`API Response: ${response.status} ${response.statusText}`);
 
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({
@@ -110,12 +110,12 @@ const apiClient = async <T>(
     try {
       // Try to parse as JSON
       const json = JSON.parse(responseText);
-      console.log("API Response body:", json);
+      // console.log("API Response body:", json);
 
       return json;
     } catch (e) {
       // If it's not valid JSON, return the text
-      console.log("API Response body (non-JSON):", responseText);
+      // console.log("API Response body (non-JSON):", responseText);
 
       return responseText as unknown as T;
     }
