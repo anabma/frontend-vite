@@ -23,9 +23,7 @@ function App() {
 
         setUser(data);
         refreshUser();
-        if (!response.ok) {
-          clearUser();
-        }
+
         return data;
       } catch (error) {
         console.error("Error: ", error);
