@@ -51,10 +51,9 @@ export default function IndexPage() {
                   : siteConfig.name}
               </h1>
               <p className="text-xl">
-                Strukturerad spelarutveckling för föreningar med ambition
-                {/* {config
+                {config
                     ? backendHelper(config.landingpage.sections, "hero")?.text
-                    : "Strukturerad spelarutveckling för föreningar med ambition"} */}
+                    : "Strukturerad spelarutveckling för föreningar med ambition"}
               </p>
             </Section>
           </Hero>
@@ -67,36 +66,27 @@ export default function IndexPage() {
             <FeatureCardGroup className="flex flex-col">
               <FeatureCard
                 className="shadow-md shadow-stone-300 text-branding3 border-small border-branding3 bg-branding5 w-72 sm:w-80 md:w-full justify-self-center"
-                title="STRUKTURERADE TRÄNINGSPROGRAM"
+                title={config
+                    ? backendHelper(config.landingpage.sections, "featureCard1")
+                        ?.title
+                    : "STRUKTURERADE TRÄNINGSPROGRAM"}
                 icon="carbon:soccer"
-                // textContent={
-                //   config
-                //     ? backendHelper(config.landingpage.sections, "featureCard1")
-                //         ?.text
-                //     : "STRUKTURERADE TRÄNINGSPROGRAM"
-                // }
               />
               <FeatureCard
                 className="shadow-md shadow-stone-300 text-branding3 border-small border-branding3 bg-branding5 w-72 sm:w-80 md:w-full  justify-self-center"
-                title="TYDLIGA STEG"
+                title={config
+                    ? backendHelper(config.landingpage.sections, "featureCard2")
+                        ?.title
+                    : "TYDLIGA STEG"}
                 icon="fluent:text-word-count-20-regular"
-                // textContent={
-                //   config
-                //     ? backendHelper(config.landingpage.sections, "featureCard2")
-                //         ?.text
-                //     : "TYDLIGA STEG"
-                // }
               />
               <FeatureCard
                 className="shadow-md shadow-stone-300 text-branding3 border-small border-branding3 bg-branding5 w-72 sm:w-80 md:w-full justify-self-center"
-                title="INDIVIDUELLA UTVECKLINGSMÅL"
+                title={config
+                    ? backendHelper(config.landingpage.sections, "featureCard3")
+                        ?.title
+                    : "INDIVIDUELLA UTVECKLINGSMÅL"}
                 icon="game-icons:goal-keeper"
-                // textContent={
-                //   config
-                //     ? backendHelper(config.landingpage.sections, "featureCard3")
-                //         ?.text
-                //     : "INDIVIDUELLA UTVECKLINGSMÅL"
-                // }
               />
             </FeatureCardGroup>
           </Section>
@@ -181,39 +171,45 @@ export default function IndexPage() {
             <FeatureCardGroup>
               <FeatureCard
                 className="text-branding3"
-                title="Enkel utvecklingsväg"
+                title={config 
+                  ? backendHelper(config.landingpage.sections, "featureCard4")
+                      ?.title
+                  : "Enkel utvecklingsväg"
+                }
                 icon="hugeicons:chart-up"
-                textContent="En tydlig väg för spelare att utvecklas genom strukturerade träningsprogram och individuella mål."
-                // textContent={
-                //   config
-                //     ? backendHelper(config.landingpage.sections, "featureCard1")
-                //         ?.text
-                //     : lorem.generateSentences(1)
-                // }
+                textContent={config
+                    ? backendHelper(config.landingpage.sections, "featureCard4")
+                        ?.text
+                    : "En tydlig väg för spelare att utvecklas genom strukturerade träningsprogram och individuella mål."
+                    }
               />
               <FeatureCard
                 className="text-branding3"
-                title="Inspirerande utmaningar"
+                title={config 
+                  ? backendHelper(config.landingpage.sections, "featureCard5")
+                      ?.title
+                  : "Inspirerande utmaningar"
+                }
                 icon="game-icons:stairs-goal"
-                textContent="Vi erbjuder spelarna utmanande och roliga träningsmoment som främjar kontinuerlig utveckling."
-                // textContent={
-                //   config
-                //     ? backendHelper(config.landingpage.sections, "featureCard1")
-                //         ?.text
-                //     : "Vi erbjuder spelarna utmanande och roliga träningsmoment som främjar kontinuerlig utveckling."
-                // }
+                textContent={config
+                    ? backendHelper(config.landingpage.sections, "featureCard5")
+                        ?.text
+                    : "Vi erbjuder spelarna utmanande och roliga träningsmoment som främjar kontinuerlig utveckling."
+                    }
               />
               <FeatureCard
                 className="text-branding3"
-                title="Vetenskaplig grund"
+                title={config 
+                  ? backendHelper(config.landingpage.sections, "featureCard6")
+                      ?.title
+                  : "Vetenskaplig grund"
+                }
                 icon="la:chalkboard-teacher"
-                textContent="Genom SvFF:s och UEFA:s metoder säkerställer vi långsiktig och rätt utveckling för både spelare och tränare."
-                // textContent={
-                //   config
-                //     ? backendHelper(config.landingpage.sections, "featureCard1")
-                //         ?.text
-                //     : "Genom SvFF:s och UEFA:s metoder säkerställer vi långsiktig och rätt utveckling för både spelare och tränare."
-                // }
+                textContent={config
+                    ? backendHelper(config.landingpage.sections, "featureCard6")
+                        ?.text
+                    : "Genom SvFF:s och UEFA:s metoder säkerställer vi långsiktig och rätt utveckling för både spelare och tränare."
+                    }
               />
             </FeatureCardGroup>
           </Section>
