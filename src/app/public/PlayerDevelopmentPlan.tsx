@@ -2,7 +2,6 @@ import { Icon } from "@iconify/react";
 import { Link } from "react-router-dom";
 import { Button } from "@heroui/react";
 
-import useConfigStore from "@/store/useConfigStore";
 import Section from "@/components/layout/Section";
 import Hero from "@/components/layout/Hero";
 import FeatureCardGroup from "@/components/common/Cards/FeatureCardGroup";
