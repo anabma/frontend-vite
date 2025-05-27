@@ -52,8 +52,8 @@ export default function IndexPage() {
               </h1>
               <p className="text-xl">
                 {config
-                    ? backendHelper(config.landingpage.sections, "hero")?.text
-                    : "Strukturerad spelarutveckling för föreningar med ambition"}
+                  ? backendHelper(config.landingpage.sections, "hero")?.text
+                  : "Strukturerad spelarutveckling för föreningar med ambition"}
               </p>
             </Section>
           </Hero>
@@ -66,26 +66,32 @@ export default function IndexPage() {
             <FeatureCardGroup className="flex flex-col">
               <FeatureCard
                 className="shadow-md shadow-stone-300 text-branding3 border-small border-branding3 bg-branding5 w-72 sm:w-80 md:w-full justify-self-center"
-                title={config
+                title={
+                  config
                     ? backendHelper(config.landingpage.sections, "featureCard1")
                         ?.title
-                    : "STRUKTURERADE TRÄNINGSPROGRAM"}
+                    : "STRUKTURERADE TRÄNINGSPROGRAM"
+                }
                 icon="carbon:soccer"
               />
               <FeatureCard
                 className="shadow-md shadow-stone-300 text-branding3 border-small border-branding3 bg-branding5 w-72 sm:w-80 md:w-full  justify-self-center"
-                title={config
+                title={
+                  config
                     ? backendHelper(config.landingpage.sections, "featureCard2")
                         ?.title
-                    : "TYDLIGA STEG"}
+                    : "TYDLIGA STEG"
+                }
                 icon="fluent:text-word-count-20-regular"
               />
               <FeatureCard
                 className="shadow-md shadow-stone-300 text-branding3 border-small border-branding3 bg-branding5 w-72 sm:w-80 md:w-full justify-self-center"
-                title={config
+                title={
+                  config
                     ? backendHelper(config.landingpage.sections, "featureCard3")
                         ?.title
-                    : "INDIVIDUELLA UTVECKLINGSMÅL"}
+                    : "INDIVIDUELLA UTVECKLINGSMÅL"
+                }
                 icon="game-icons:goal-keeper"
               />
             </FeatureCardGroup>
@@ -102,11 +108,13 @@ export default function IndexPage() {
                   med en tydlig{" "}
                   <span className="font-semibold">utvecklingplan</span>
                 </div>
-                <Link to="/onboarding">
-                  <Button className="bg-branding3 text-white mt-4">
-                    Kom igång
-                  </Button>
-                </Link>
+                <Button
+                  as={Link}
+                  to="/onboarding"
+                  className="bg-branding3 text-white mt-4"
+                >
+                  Kom igång
+                </Button>
               </div>
             </div>
           </Hero>
@@ -122,11 +130,14 @@ export default function IndexPage() {
                     spela fotboll länge – och ge dem chansen att nå sin fulla
                     potential.
                   </p>
-                  <Link to="/spelarutbildningsplan">
-                    <Button className="bg-branding2">
-                      Läs mer om tanken bakom allt
-                    </Button>
-                  </Link>
+
+                  <Button
+                    as={Link}
+                    to="/spelarutbildningsplan"
+                    className="bg-branding2"
+                  >
+                    Läs mer om tanken bakom allt
+                  </Button>
                 </div>
               </div>
               <div>
@@ -171,45 +182,51 @@ export default function IndexPage() {
             <FeatureCardGroup>
               <FeatureCard
                 className="text-branding3"
-                title={config 
-                  ? backendHelper(config.landingpage.sections, "featureCard4")
-                      ?.title
-                  : "Enkel utvecklingsväg"
+                title={
+                  config
+                    ? backendHelper(config.landingpage.sections, "featureCard4")
+                        ?.title
+                    : "Enkel utvecklingsväg"
                 }
                 icon="hugeicons:chart-up"
-                textContent={config
+                textContent={
+                  config
                     ? backendHelper(config.landingpage.sections, "featureCard4")
                         ?.text
                     : "En tydlig väg för spelare att utvecklas genom strukturerade träningsprogram och individuella mål."
-                    }
+                }
               />
               <FeatureCard
                 className="text-branding3"
-                title={config 
-                  ? backendHelper(config.landingpage.sections, "featureCard5")
-                      ?.title
-                  : "Inspirerande utmaningar"
+                title={
+                  config
+                    ? backendHelper(config.landingpage.sections, "featureCard5")
+                        ?.title
+                    : "Inspirerande utmaningar"
                 }
                 icon="game-icons:stairs-goal"
-                textContent={config
+                textContent={
+                  config
                     ? backendHelper(config.landingpage.sections, "featureCard5")
                         ?.text
-                    : "Vi erbjuder spelarna utmanande och roliga träningsmoment som främjar kontinuerlig utveckling."
-                    }
+                    : "Vi erbjuder spelarna uztmanande och roliga träningsmoment som främjar kontinuerlig utveckling."
+                }
               />
               <FeatureCard
                 className="text-branding3"
-                title={config 
-                  ? backendHelper(config.landingpage.sections, "featureCard6")
-                      ?.title
-                  : "Vetenskaplig grund"
+                title={
+                  config
+                    ? backendHelper(config.landingpage.sections, "featureCard6")
+                        ?.title
+                    : "Vetenskaplig grund"
                 }
                 icon="la:chalkboard-teacher"
-                textContent={config
+                textContent={
+                  config
                     ? backendHelper(config.landingpage.sections, "featureCard6")
                         ?.text
                     : "Genom SvFF:s och UEFA:s metoder säkerställer vi långsiktig och rätt utveckling för både spelare och tränare."
-                    }
+                }
               />
             </FeatureCardGroup>
           </Section>
@@ -227,9 +244,14 @@ export default function IndexPage() {
               <div>
                 <h2 className="text-4xl">Från bollkul till seniorfotboll</h2>
                 <p>Läs mer om hur vi skapar en röd tråd i spelarutveckling</p>
-                <Link to="/spelarutbildningsplan">
-                  <Button className="bg-branding2 mt-4">Läs mer här</Button>
-                </Link>
+
+                <Button
+                  as={Link}
+                  to="/spelarutbildningsplan"
+                  className="bg-branding2 mt-4"
+                >
+                  Läs mer här
+                </Button>
               </div>
             </Section>
           </Hero>
