@@ -1,4 +1,5 @@
-import { NavbarMenu, NavbarMenuItem, Link } from "@heroui/react";
+import { NavbarMenu, NavbarMenuItem } from "@heroui/react";
+import { Link } from "react-router-dom";
 
 import { SiteHeaderNavItem } from "@/types";
 
@@ -35,9 +36,8 @@ export default function MobileNav({
                       ? "danger"
                       : "foreground"
                 }
-                href={child.href}
-                size="lg"
-                onPress={onLinkClick}
+                to={child.href}
+                onClick={onLinkClick}
               >
                 {child.label}
               </Link>
@@ -58,9 +58,8 @@ export default function MobileNav({
                 ? "danger"
                 : "foreground"
           }
-          href={item.href}
-          size="lg"
-          onPress={onLinkClick}
+          to={item.href}
+          onClick={onLinkClick}
         >
           {item.label}
         </Link>

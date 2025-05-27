@@ -1,4 +1,5 @@
-import { Link, Button } from "@heroui/react";
+import { Button } from "@heroui/react";
+import { Link } from "react-router-dom";
 import { link as linkStyles } from "@heroui/theme";
 import clsx from "clsx";
 
@@ -38,7 +39,7 @@ export default function NavItem({ item, bordered }: NavItemProps) {
       return (
         <Link
           className={clsx(linkStyles({ color: "primary" }), "font-medium")}
-          href={item.href}
+          to={item.href}
         >
           {item.label}
         </Link>
@@ -47,7 +48,7 @@ export default function NavItem({ item, bordered }: NavItemProps) {
       return (
         <Link
           className={clsx(linkStyles({ color: "danger" }), "font-medium")}
-          href={item.href}
+          to={item.href}
         >
           {item.label}
         </Link>
@@ -66,7 +67,7 @@ export default function NavItem({ item, bordered }: NavItemProps) {
             "data-[active=true]:text-branding1 data-[active=true]:font-medium",
           )}
           color="foreground"
-          href={item.href}
+          to={item.href}
         >
           {item.label}
         </Link>
