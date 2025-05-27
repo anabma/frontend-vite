@@ -52,7 +52,9 @@ export default function AddTeamModal({
       addToast({
         title: "Fel",
         description: "Föreningen kunde inte hittas",
-        icon: "mingcute:close-circle-fill",
+        icon: "mingcute:alert-fill",
+        timeout: 5000,
+        color: "danger"
       });
 
       return;
@@ -65,7 +67,9 @@ export default function AddTeamModal({
       addToast({
         title: "Fel",
         description: "Årskull måste vara ett giltigt nummer",
-        icon: "mingcute:close-circle-fill",
+        icon: "mingcute:alert-fill",
+        timeout: 5000,
+        color: "danger"
       });
 
       return;
@@ -86,6 +90,8 @@ export default function AddTeamModal({
           title: "Lag skapat",
           description: "Laget har skapats framgångsrikt",
           icon: "mingcute:check-circle-fill",
+          timeout: 5000,
+          color: "success"
         });
 
         // Call success callback
@@ -105,13 +111,17 @@ export default function AddTeamModal({
                 : error.data?.error ||
                   error.message ||
                   "Ett fel uppstod när laget skulle skapas",
-            icon: "mingcute:close-circle-fill",
+            icon: "mingcute:alert-fill",
+            timeout: 5000,
+            color: "danger"
           });
         } else {
           addToast({
             title: "Fel",
             description: "Ett fel uppstod när laget skulle skapas",
             icon: "mingcute:close-circle-fill",
+            color: "danger",
+            timeout: 5000
           });
         }
       },

@@ -36,6 +36,8 @@ export default function DocumentCard({
           title: "Dokumentet raderat",
           description: "Dokumentet har raderats",
           timeout: 5000,
+          color: "success",
+          icon: "mingcute:check-circle-fill"
         });
 
         queryClient.invalidateQueries({ queryKey: ["documents"] });
@@ -48,6 +50,7 @@ export default function DocumentCard({
           description: "Ett fel uppstod när dokumentet skulle raderas",
           color: "danger",
           timeout: 5000,
+          icon: "mingcute:alert-fill"
         });
       },
     });

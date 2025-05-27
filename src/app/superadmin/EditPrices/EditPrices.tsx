@@ -68,8 +68,8 @@ export default function EditPrices() {
           title: "Något gick fel",
           description: `Error: ${error}`,
           color: "danger",
-          variant: "solid",
-          timeout: 3000,
+          timeout: 5000,
+          icon: "mingcute:alert-fill"
         });
 
         return;
@@ -78,8 +78,8 @@ export default function EditPrices() {
         title: "Sparad",
         description: `${plan} är nu uppdaterad!`,
         color: "success",
-        variant: "solid",
-        timeout: 3000,
+        timeout: 5000,
+        icon: "mingcute:check-circle-fill"
       });
       setEditPlan("");
       setPrice("");

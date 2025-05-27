@@ -124,6 +124,7 @@ export default function SectionEditor({
                         description: "Sektionen har uppdaterats",
                         color: "success",
                         timeout: 5000,
+                        icon: "mingcute:check-circle-fill"
                       });
                       onSave();
                       resolve();
@@ -135,6 +136,7 @@ export default function SectionEditor({
                         description: "Kunde inte uppdatera sektionens text",
                         color: "danger",
                         timeout: 5000,
+                        icon: "mingcute:alert-fill"
                       });
                       reject(error);
                     },
@@ -148,6 +150,7 @@ export default function SectionEditor({
                   description: "Kunde inte uppdatera sektionens titel",
                   color: "danger",
                   timeout: 5000,
+                  icon: "mingcute:alert-fill"
                 });
                 reject(error);
               },

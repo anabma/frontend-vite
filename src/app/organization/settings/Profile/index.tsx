@@ -31,6 +31,8 @@ export default function Page() {
         title: "Error",
         description: "Föreningens ID kunde inte hittas",
         color: "danger",
+        timeout: 5000,
+        icon: "mingcute:alert-fill"
       });
 
       return;
@@ -46,6 +48,8 @@ export default function Page() {
       addToast({
         title: "Finns inget att spara",
         color: "warning",
+        timeout: 5000,
+        icon: "mingcute:alert-fill"
       });
 
       return;
@@ -76,8 +80,9 @@ export default function Page() {
           onSuccess: (result) => {
             addToast({
               title: "Inställningar sparade",
-              timeout: 3000,
+              timeout: 5000,
               icon: "mingcute:check-circle-fill",
+              color: "success"
             });
 
             // Reset state after successful update
@@ -106,8 +111,9 @@ export default function Page() {
             addToast({
               title: "Misslyckades att spara inställningar",
               description: error instanceof Error ? error.message : "Okänt fel",
-              timeout: 3000,
+              timeout: 5000,
               color: "danger",
+              icon: "mingcute:alert-fill"
             });
             console.error("Failed to update settings:", error);
           },
