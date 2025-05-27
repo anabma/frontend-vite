@@ -37,6 +37,27 @@ export const createUserApiHooks = (queryClient: QueryClient) => {
       });
     },
 
+    // Get coaches by course ID
+    useByCourse: (courseId?: string, organizationId?: string) => {
+      return useQuery({
+        queryKey: ["users", "course", courseId, organizationId],
+        queryFn: async () => {
+          if (!courseId) return { data: [] };
+
+          const params = new URLSearchParams();
+
+          if (organizationId) params.append("organizationId", organizationId);
+
+          const queryString = params.toString();
+          const url = `users/course/${courseId}${queryString ? `?${queryString}` : ""}`;
+
+          return apiClient<{ data: IUser[]; meta: any }>(url);
+        },
+        enabled: !!courseId,
+        staleTime: 5 * 60 * 1000, // 5 minutes
+      });
+    },
+
     useUpdate: (options?: {
       onSuccess?: (data: any) => void;
       onError?: (error: any) => void;

@@ -43,7 +43,7 @@ export function createCoachTableColumns(
       sortable: true,
       renderCell: (coach) => (
         <div className="flex flex-col gap-1">
-          {coach.teams && coach.teams.length > 0 ? (
+          {coach.role !== "ADMIN" && coach.teams && coach.teams.length > 0 ? (
             coach.teams.map((team, index) => (
               <Chip
                 key={index}

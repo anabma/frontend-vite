@@ -1,19 +1,22 @@
+import { Icon } from "@iconify/react";
+import { Link } from "react-router-dom";
+import { Button } from "@heroui/react";
+
+import useConfigStore from "@/store/useConfigStore";
+// import backendHelper from "@/utils/backendConfigHelper"
 import Section from "@/components/layout/Section";
 import Hero from "@/components/layout/Hero";
-import firstSectionImage from "@/assets/images/team.jpg"
-import svffImage from "@/assets/images/SVFF.png"
-import uefaImage from "@/assets/images/UEFA.png"
-import thirdSectionImage from "@/assets/images/players_player.png"
-import fourthSectionImage from "@/assets/images/emilio-garcia-AWdCgDDedH0-unsplash.jpg"
-
-import { Icon } from "@iconify/react/dist/iconify.js";
 import FeatureCardGroup from "@/components/common/FeatureCardGroup";
 import FeatureCard from "@/components/common/FeatureCard";
-import { Button } from "@heroui/react";
-import { Link } from "react-router-dom";
+import firstSectionImage from "@/assets/images/team.jpg";
+import svffImage from "@/assets/images/SVFF.png";
+import uefaImage from "@/assets/images/UEFA.png";
+import thirdSectionImage from "@/assets/images/players_player.png";
+import fourthSectionImage from "@/assets/images/emilio-garcia-AWdCgDDedH0-unsplash.jpg";
 
 export default function Page() {
-  
+  const { config } = useConfigStore();
+
   return (
     <>
       <Section classes={{innerContainer: "" }}
@@ -102,7 +105,8 @@ export default function Page() {
           </div>
         </div>
       </Section>
-      <Section maxWidth="4xl">
+      <Section
+        maxWidth="4xl">
         <div>
           <h3 className="text-branding1 mb-2">Spelaren i centrum</h3>
           <p className="mb-6 font-medium">

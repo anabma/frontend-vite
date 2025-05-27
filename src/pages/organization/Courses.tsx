@@ -2,9 +2,9 @@ import { useRef, useMemo } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Tab, Tabs } from "@heroui/react";
 
+import { useApi } from "@/services/useApi";
 import useUserStore from "@/store/useUserStore";
 import { IOrgCourse } from "@/types";
-import { useApi } from "@/services/useApi";
 import Section from "@/components/layout/Section";
 import CourseCard from "@/components/organization/courses/CourseCard";
 import GeneralModal, { GeneralModalRef } from "@/components/common/Modal";
@@ -28,12 +28,11 @@ function CourseTabs({ course }: { course: IOrgCourse }) {
 }
 
 export default function Courses() {
-  const modalRef = useRef<GeneralModalRef>(null);
-
   const { user } = useUserStore();
   const queryClient = useQueryClient();
   const api = useApi();
   const orgId = user?.organization?.id;
+  const modalRef = useRef<GeneralModalRef>(null);
 
   const {
     data: courseResponse,
@@ -99,6 +98,10 @@ export default function Courses() {
               onManage={() => handleOpenCourse(course)}
               onCoachAdded={() => {
                 queryClient.invalidateQueries({ queryKey: ["course-stats"] });
+                queryClient.invalidateQueries({
+                  queryKey: ["users", "course"],
+                });
+                queryClient.invalidateQueries({ queryKey: ["filtered-users"] });
               }}
             />
           ))}

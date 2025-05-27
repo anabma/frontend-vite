@@ -21,6 +21,7 @@ export default function AddCoachToCourseModal({
   const { data: usersResponse, isLoading: isLoadingUsers } =
     api.users.useFilterUsers({
       organizationId,
+      include: "courses",
     });
 
   // Get mutation for assigning a user to a course
@@ -34,12 +35,18 @@ export default function AddCoachToCourseModal({
         {
           onSuccess: () => {
             // Invalidate queries to refresh data
-            queryClient.invalidateQueries({
-              queryKey: ["courses", courseId, "users"],
-            });
-            queryClient.invalidateQueries({ queryKey: ["users", userId] });
+            queryClient.invalidateQueries({ queryKey: ["users"] });
             queryClient.invalidateQueries({ queryKey: ["filtered-users"] });
+            queryClient.invalidateQueries({ queryKey: ["courses"] });
             queryClient.invalidateQueries({ queryKey: ["course-stats"] });
+            queryClient.invalidateQueries({ queryKey: ["orgcourses"] });
+
+            queryClient.invalidateQueries({
+              queryKey: ["users", "course", courseId],
+            });
+            queryClient.invalidateQueries({
+              queryKey: ["users", "course", courseId, organizationId],
+            });
 
             resolve(true);
             if (onSuccess) onSuccess();
