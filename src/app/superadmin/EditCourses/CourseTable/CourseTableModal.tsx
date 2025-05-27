@@ -37,7 +37,8 @@ export default function CourseTableModal({
           title: "Kursen uppdaterad!",
           description: "Ändringarna har sparats",
           color: "success",
-          timeout: 3000,
+          timeout: 5000,
+          icon: "mingcute:check-circle-fill"
         });
       } else {
         // Create new course
@@ -53,7 +54,8 @@ export default function CourseTableModal({
           title: "Ny kurs skapad!",
           description: "Kursen har skapats",
           color: "success",
-          timeout: 3000,
+          timeout: 5000,
+          icon: "mingcute:check-circle-fill"
         });
       }
 
@@ -64,7 +66,8 @@ export default function CourseTableModal({
         title: "Fel vid sparande",
         description: "Något gick fel. Försök igen.",
         color: "danger",
-        timeout: 3000,
+        timeout: 5000,
+        icon: "mingcute:alert-fill"
       });
     }
   };

@@ -66,6 +66,7 @@ export default function WelcomeMessage() {
               title: "Välkomsttexten uppdaterad",
               description: "Din välkomsttext har sparats",
               icon: "mingcute:check-circle-fill",
+              color: "success",
               timeout: 5000,
             });
 
@@ -98,7 +99,7 @@ export default function WelcomeMessage() {
               title: "Fel vid uppdatering",
               description: "Det gick inte att spara välkomsttexten",
               color: "danger",
-              icon: "mingcute:close-circle-fill",
+              icon: "mingcute:alert-fill",
               timeout: 5000,
             });
           },
@@ -115,7 +116,7 @@ export default function WelcomeMessage() {
         title: "Fel vid uppdatering",
         description: "Det gick inte att spara välkomsttexten",
         color: "danger",
-        icon: "mingcute:close-circle-fill",
+        icon: "mingcute:alert-fill",
         timeout: 5000,
       });
     } finally {

@@ -60,6 +60,7 @@ export default function InvitationCodeInput() {
         description: "Något gick fel",
         timeout: 5000,
         color: "danger",
+        icon: "mingcute:alert-fill"
       });
       setActive(false);
 
@@ -70,6 +71,7 @@ export default function InvitationCodeInput() {
       title: "Konto kopplat",
       description: `Du är nu kopplad till ${data.name}`,
       timeout: 5000,
+      color: "success",
       icon: "mingcute:check-circle-fill",
     });
 

@@ -70,6 +70,8 @@ export default function ManageCoachModal({
             addToast({
               title: "Tränare borttagen",
               description: `${user.fullName} har tagits bort från laget.`,
+              color: "success",
+              icon: "mingcute:check-circle-fill",
               timeout: 5000,
             });
             setIsRemoving(false);
@@ -80,6 +82,7 @@ export default function ManageCoachModal({
               title: "Fel",
               description: "Kunde inte ta bort tränaren från laget.",
               color: "danger",
+              icon: "mingcute:alert-fill",
               timeout: 5000,
             });
             setIsRemoving(false);
@@ -112,6 +115,8 @@ export default function ManageCoachModal({
             addToast({
               title: "Kurs borttagen",
               description: `Kursen har tagits bort från ${user.fullName || user.firstName}.`,
+              color: "success",
+              icon: "mingcute:check-circle-fill",
               timeout: 5000,
             });
             setIsRemoving(false);
@@ -123,6 +128,7 @@ export default function ManageCoachModal({
               title: "Fel",
               description: "Kunde inte ta bort kursen från tränaren.",
               color: "danger",
+              icon: "mingcute:alert-fill",
               timeout: 5000,
             });
             setIsRemoving(false);

@@ -39,6 +39,7 @@ export default function EditSubscriptionModal() {
         description: "Organisationsdata saknas",
         timeout: 5000,
         color: "danger",
+        icon: "mingcute:alert-fill"
       });
 
       return;
@@ -50,6 +51,7 @@ export default function EditSubscriptionModal() {
         description: "Abonnemangsdata saknas",
         timeout: 5000,
         color: "danger",
+        icon: "mingcute:alert-fill"
       });
 
       return;
@@ -76,6 +78,7 @@ export default function EditSubscriptionModal() {
             description: "",
             timeout: 5000,
             icon: "mingcute:check-circle-fill",
+            color: "success"
           });
         },
         onError: (err) => {
@@ -84,6 +87,7 @@ export default function EditSubscriptionModal() {
             description: err.message || "Ett okänt fel uppstod",
             timeout: 5000,
             color: "danger",
+            icon: "mingcute:alert-fill"
           });
         },
       },

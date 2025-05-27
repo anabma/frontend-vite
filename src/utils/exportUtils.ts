@@ -75,9 +75,10 @@ export function exportToCSV<T>(config: CSVExportConfig<T>): void {
       addToast({
         title: "Export slutförd",
         description: `${data.length} poster har exporterats`,
-        timeout: 3000,
+        timeout: 5000,
         shouldShowTimeoutProgress: true,
         icon: "mingcute:check-circle-fill",
+        color: "success"
       });
     }
   } catch (error) {
@@ -89,7 +90,8 @@ export function exportToCSV<T>(config: CSVExportConfig<T>): void {
         title: "Export misslyckades",
         description: "Ett fel uppstod vid export av data",
         color: "danger",
-        icon: "mingcute:close-circle-fill",
+        icon: "mingcute:alert-fill",
+        timeout: 5000
       });
     }
   }

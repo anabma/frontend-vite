@@ -54,6 +54,7 @@ export default function ChangeRole() {
         description: "Lyckades inte byta roll, testa igen",
         timeout: 5000,
         color: "danger",
+        icon: "mingcute:alert-fill"
       });
 
       return;
@@ -64,6 +65,7 @@ export default function ChangeRole() {
       description: `Din roll är nu ${role}`,
       timeout: 5000,
       icon: "mingcute:check-circle-fill",
+      color: "success"
     });
     await getUserDetails();
     setActive(false);

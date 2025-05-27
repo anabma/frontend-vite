@@ -39,6 +39,8 @@ export function useSeatManager(options?: UseSeatManagerOptions) {
         title: "Fel",
         description: "Ingen förening hittad",
         color: "danger",
+        timeout: 5000,
+        icon: "mingcute:alert-fill"
       });
 
       return null;
@@ -73,6 +75,8 @@ export function useSeatManager(options?: UseSeatManagerOptions) {
           title: "Fel",
           description: "Ingen förening hittad",
           color: "danger",
+          timeout: 5000,
+          icon: "mingcute:alert-fill"
         });
 
         return false;
@@ -83,6 +87,9 @@ export function useSeatManager(options?: UseSeatManagerOptions) {
         addToast({
           title: "Information",
           description: `${user.firstName} ${user.lastName} har redan en kursplats`,
+          color: "warning",
+          timeout: 5000,
+          icon: "mingcute:alert-fill"
         });
 
         return false;
@@ -96,7 +103,9 @@ export function useSeatManager(options?: UseSeatManagerOptions) {
           addToast({
             title: "Inga lediga platser",
             description: "Alla kursplatser är redan upptagna",
-            color: "warning",
+            color: "danger",
+            timeout: 5000,
+            icon: "mingcute:alert-fill"
           });
 
           return false;
@@ -118,7 +127,9 @@ export function useSeatManager(options?: UseSeatManagerOptions) {
         addToast({
           title: "Kursplats tilldelad",
           description: `${user.firstName} ${user.lastName} har tilldelats en kursplats`,
-          color: "primary",
+          color: "success",
+          timeout: 5000,
+          icon: "mingcute:check-circle-fill"
         });
 
         return true;
@@ -128,6 +139,8 @@ export function useSeatManager(options?: UseSeatManagerOptions) {
           title: "Fel vid tilldelning",
           description: "Kunde inte tilldela kursplats",
           color: "danger",
+          icon: "mingcute:alert-fill",
+          timeout: 5000
         });
 
         return false;
@@ -155,7 +168,9 @@ console.log("User seat ID:", user.seat?.id);
         addToast({
           title: "Fel",
           description: "Ingen förening hittad",
-          color: "danger",
+          color: "warning",
+          timeout: 5000,
+          icon: "mingcute:alert-fill"
         });
 
         return false;
@@ -166,6 +181,9 @@ console.log("User seat ID:", user.seat?.id);
         addToast({
           title: "Information",
           description: `${user.firstName} ${user.lastName} har ingen tilldelad kursplats`,
+          timeout: 5000,
+          color: "warning",
+          icon: "mingcute:alert-fill"
         });
 
         return false;
@@ -192,7 +210,9 @@ console.log("User seat ID:", user.seat?.id);
         addToast({
           title: "Kursplats borttagen",
           description: `${user.firstName} ${user.lastName} har förlorat sin kursplats`,
-          color: "primary",
+          color: "success",
+          timeout: 5000,
+          icon: "mingcute:check-circle-fill"
         });
 
         return true;
@@ -205,6 +225,8 @@ console.log("User seat ID:", user.seat?.id);
           title: "Fel vid borttagning",
           description: "Kunde inte ta bort kursplats",
           color: "danger",
+          timeout: 5000,
+          icon: "mingcute:alert-fill"
         });
 
         return false;

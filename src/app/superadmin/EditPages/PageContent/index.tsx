@@ -58,6 +58,7 @@ export default function PageContent({ pageId, pageData }: PageContentProps) {
             description: "Sektionen har lagts till på sidan",
             color: "success",
             timeout: 5000,
+            icon: "mingcute:check-circle-fill"
           });
           setIsCreatingSection(false);
         },
@@ -68,6 +69,7 @@ export default function PageContent({ pageId, pageData }: PageContentProps) {
             description: "Ett fel uppstod när sektionen skulle skapas",
             color: "danger",
             timeout: 5000,
+            icon: "mingcute:alert-fill"
           });
         },
       },
@@ -82,6 +84,7 @@ export default function PageContent({ pageId, pageData }: PageContentProps) {
         description: "Ingen sektion är vald",
         color: "danger",
         timeout: 5000,
+        icon: "mingcute:alert-fill"
       });
 
       return;
@@ -99,6 +102,7 @@ export default function PageContent({ pageId, pageData }: PageContentProps) {
             description: "Sektionen har tagits bort från sidan",
             color: "success",
             timeout: 5000,
+            icon: "mingcute:check-circle-fill"
           });
           setSelectedSection(null);
         },
@@ -109,6 +113,7 @@ export default function PageContent({ pageId, pageData }: PageContentProps) {
             description: "Ett fel uppstod när sektionen skulle tas bort",
             color: "danger",
             timeout: 5000,
+            icon: "mingcute:alert-fill"
           });
         },
       },

@@ -49,6 +49,7 @@ export default function ManageTeamModal({
             description: "Tränaren har tagits bort från laget",
             icon: "mingcute:check-circle-fill",
             timeout: 5000,
+            color: "success"
           });
           setIsRemoving(false);
           setLoadingCoachId(null);
