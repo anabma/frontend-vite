@@ -1,4 +1,3 @@
-import { useNavigate } from "react-router-dom";
 import { Button, Selection } from "@heroui/react";
 import { useRef, useState } from "react";
 
@@ -12,9 +11,7 @@ import { GeneralModalRef } from "@/components/common/Modal";
 import DataTable from "@/components/common/DataTable/DataTable";
 
 function useCoursesColumns(modalRef: React.RefObject<GeneralModalRef>) {
-  const navigate = useNavigate();
-
-  return () => createCourseTableColumns(navigate, modalRef);
+  return () => createCourseTableColumns(modalRef);
 }
 
 export default function CourseTable({ courses }: { courses: ICourse[] }) {
