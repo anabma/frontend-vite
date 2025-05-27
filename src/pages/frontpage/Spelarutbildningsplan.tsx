@@ -43,6 +43,7 @@ export default function Page() {
               <img className="w-16" src={uefaImage} alt="uefa logo" />
             </div>
           </div>
+          </div>
           <div className="flex items-center">
             <img className="rounded-lg" src={firstSectionImage} alt="team" />
           </div>
