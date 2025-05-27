@@ -4,8 +4,8 @@ import {
   NavbarContent,
   NavbarMenuToggle,
   NavbarBrand,
-  Link,
 } from "@heroui/react";
+import { Link } from "react-router-dom";
 import clsx from "clsx";
 
 import { useNavigation } from "./useNavigation";
@@ -47,7 +47,7 @@ export default function SiteHeader({
     >
       <NavbarContent className="basis-1/5 sm:basis-full" justify="start">
         <NavbarBrand as="li" className="gap-3 max-w-fit">
-          <Link className="flex justify-start items-center gap-4" href="/">
+          <Link className="flex justify-start items-center gap-4" to="/">
             <img src={Logo} alt="Logga" className="w-8" />
             <p className="hidden lg:block font-semibold text-branding1">
               {siteConfig.name}
