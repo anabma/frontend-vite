@@ -3,6 +3,7 @@ import Section from "@/components/layout/Section";
 import StatisticsCard from "@/components/organization/cards/StatisticsCard";
 import SeatsCard from "@/components/organization/cards/SeatsCard";
 import ChangeRole from "@/components/MyAccount/ChangeRole";
+import MyCourses from "@/components/dashboard/User/UserCourses";
 
 export default function AdminDashboard() {
   return (
@@ -11,14 +12,15 @@ export default function AdminDashboard() {
       <Section>
         <ChangeRole />
       </Section>
-      <div className="bg-branding3">
-        <Section>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <StatisticsCard />
-            <SeatsCard className="bg-white" />
-          </div>
-        </Section>
-      </div>
+      <Section className="bg-branding3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <StatisticsCard />
+          <SeatsCard className="bg-white" />
+        </div>
+      </Section>
+      <Section className="bg-branding3">
+        <MyCourses />
+      </Section>
     </>
   );
 }

@@ -22,15 +22,12 @@ export default function CourseCoaches({ course }: { course: IOrgCourse }) {
   const { user } = useUserStore();
 
   const {
-    data: usersResponse,
+    data: coachesResponse,
     isLoading,
     refetch: refetchCoaches,
-  } = api.users.useFilterUsers({
-    organizationId: user?.organizationId,
-    courseId: course.course.id,
-  });
+  } = api.users.useByCourse(course.course.id, user?.organizationId);
 
-  const coaches = usersResponse?.data || [];
+  const coaches = coachesResponse?.data || [];
 
   useEffect(() => {
     if (selectedCoach) {
@@ -46,7 +43,11 @@ export default function CourseCoaches({ course }: { course: IOrgCourse }) {
   }, [coaches, selectedCoach?.id]);
 
   const handleTeamCourseChange = useCallback(() => {
+    queryClient.invalidateQueries({ queryKey: ["users", "course"] });
     queryClient.invalidateQueries({ queryKey: ["filtered-users"] });
+    queryClient.invalidateQueries({ queryKey: ["teams"] });
+    queryClient.invalidateQueries({ queryKey: ["course-stats"] });
+    queryClient.invalidateQueries({ queryKey: ["orgcourses"] });
 
     refetchCoaches();
 
