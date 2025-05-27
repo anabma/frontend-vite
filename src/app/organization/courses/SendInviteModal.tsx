@@ -50,6 +50,7 @@ export default function InvitesModal() {
             description: `En inbjudan har skickats till ${data.email}`,
             timeout: 5000,
             icon: "mingcute:check-circle-fill",
+            color: "success"
           });
 
           formRef.current?.reset();
@@ -64,6 +65,7 @@ export default function InvitesModal() {
               error instanceof Error ? error.message : "Något gick fel",
             timeout: 5000,
             color: "danger",
+            icon: "mingcute:alert-fill"
           });
         },
       },

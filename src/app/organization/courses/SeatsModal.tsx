@@ -91,6 +91,7 @@ export default function SeatsModal() {
           description: "Det finns inga användare utan kursplats att tilldela",
           color: "warning",
           timeout: 5000,
+          icon: "mingcute:alert-fill"
         });
       } else {
         assignUserModalRef.current?.open();
@@ -101,6 +102,7 @@ export default function SeatsModal() {
         description: "Det finns inga lediga kursplatser att tilldela",
         color: "warning",
         timeout: 5000,
+        icon: "mingcute:alert-fill"
       });
     }
   }, [availableSeatsCount, availableUsers.length]);
@@ -115,6 +117,7 @@ export default function SeatsModal() {
             description: "Kunde inte hitta förening",
             color: "danger",
             timeout: 5000,
+            icon: "mingcute:alert-fill"
           });
 
           return false;
@@ -145,6 +148,7 @@ export default function SeatsModal() {
           description: "Användaren har tilldelats en kursplats",
           color: "success",
           timeout: 5000,
+          icon: "mingcute:check-circle-fill"
         });
 
         refetchSeats();
@@ -159,6 +163,7 @@ export default function SeatsModal() {
           description: "Kunde inte tilldela kursplats",
           color: "danger",
           timeout: 5000,
+          icon: "mingcute:alert-fill"
         });
 
         return false;
@@ -180,8 +185,9 @@ export default function SeatsModal() {
         addToast({
           title: "Kan inte ta bort",
           description: "Denna kursplats har ingen användare",
-          color: "warning",
+          color: "danger",
           timeout: 5000,
+          icon: "mingcute:alert-fill"
         });
       }
     },

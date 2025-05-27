@@ -84,6 +84,7 @@ export default function DocumentForm({
           : "Dokumentet har uppdaterats",
       icon: "mingcute:check-circle-fill",
       timeout: 5000,
+      color: "success"
     });
 
     resetForm();
@@ -105,6 +106,7 @@ export default function DocumentForm({
           : "Kunde inte uppdatera dokumentet. Vänligen försök igen.",
       color: "danger",
       timeout: 5000,
+      icon: "mingcute:alert-fill"
     });
   }
 
@@ -154,8 +156,9 @@ export default function DocumentForm({
       addToast({
         title: "Titel saknas",
         description: "Vänligen ange en titel för dokumentet",
-        color: "danger",
-        timeout: 3000,
+        color: "warning",
+        timeout: 5000,
+        icon: "mingcute:alert-fill"
       });
 
       return;
@@ -166,8 +169,9 @@ export default function DocumentForm({
       addToast({
         title: "Dokument saknas",
         description: "Vänligen välj ett dokument att ladda upp",
-        color: "danger",
-        timeout: 3000,
+        color: "warning",
+        timeout: 5000,
+        icon: "mingcute:alert-fill"
       });
 
       return;

@@ -2,9 +2,10 @@ import { useRef } from "react";
 import { CircularProgress } from "@heroui/react";
 import clsx from "clsx";
 
-import StatsCard from "./StatsCard";
 import GeneralModal, { GeneralModalRef } from "../Modals/Modal";
 import SeatsModal from "../../../app/organization/courses/SeatsModal";
+
+import StatsCard from "./StatsCard";
 
 import useUserStore from "@/store/useUserStore";
 import EditSubscriptionModal from "@/app/organization/settings/Subscription/EditSubscriptionModal";

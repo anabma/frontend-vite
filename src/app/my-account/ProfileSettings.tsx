@@ -4,9 +4,7 @@ import { Input, Button } from "@heroui/react";
 import useUserStore from "@/store/useUserStore";
 import { avatars } from "@/config/avatar";
 import { useApi } from "@/services/useApi";
-import GeneralModal, {
-  GeneralModalRef,
-} from "@/components/common/Modals/Modal";
+import GeneralModal, { GeneralModalRef } from "@/components/common/Modals/Modal";
 import { IUser } from "@/types";
 import DefaultLogo from "@/assets/logo_02.svg";
 

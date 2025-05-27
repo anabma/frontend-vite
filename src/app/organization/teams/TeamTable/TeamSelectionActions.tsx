@@ -46,6 +46,7 @@ export function useTeamSelectionActions(options?: {
                     title: "Lag borttagna",
                     description: `${selectedTeams.length} lag har tagits bort`,
                     icon: "mingcute:check-circle-fill",
+                    color: "success"
                   };
                 })
                 .catch((error) => {
@@ -55,7 +56,8 @@ export function useTeamSelectionActions(options?: {
                   return {
                     title: "Fel",
                     description: "Ett fel uppstod när lagen skulle tas bort",
-                    icon: "mingcute:close-circle-fill",
+                    icon: "mingcute:alert-fill",
+                    color: "danger"
                   };
                 }),
             });

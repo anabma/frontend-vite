@@ -49,7 +49,9 @@ export default function CreateOrgModal({
       addToast({
         title: "Fel",
         description: "Alla fält måste fyllas i",
-        color: "danger",
+        color: "warning",
+        icon: "mingcute:alert-fill",
+        timeout: 5000
       });
 
       return;

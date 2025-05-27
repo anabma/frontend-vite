@@ -26,6 +26,7 @@ export default function InvitesModal() {
             title: "Inbjudan har tagits bort",
             timeout: 5000,
             icon: "mingcute:check-circle-fill",
+            color: "success"
           });
 
           refetchInvites();
@@ -37,6 +38,7 @@ export default function InvitesModal() {
               error instanceof Error ? error.message : "Något gick fel",
             timeout: 5000,
             color: "danger",
+            icon: "mingcute:alert-fill"
           });
         },
       },
