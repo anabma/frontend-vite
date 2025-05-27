@@ -89,7 +89,6 @@ export default function Courses() {
           {courses.map((course: IOrgCourse) => (
             <CourseCard
               key={`course-${course.id}`}
-              id={course.id}
               courseId={course.course.id}
               title={course.course.name}
               description={course.introText}
